@@ -30,7 +30,7 @@ struct HomeView: View {
     private let defaultPosition: CGFloat = -150.0
     
     var body: some View {
-        AuthenticatedView(role: .visitor) { _ in
+        Group {
             ScrollViewReader { scrollView in
                 ScrollView {
                     VStack {

@@ -5,17 +5,13 @@
 //  Created by Szymon Wnuk on 19/07/2023.
 //
 
-import SwiftUI
-
-
+import Foundation
 
 struct User: Identifiable, Decodable {
     var id: UUID
-    var username: String?
-    var email: String?
+    var username: String
+    var email: String
     var language: Language
-    //TODO: Add back when SSO will be implemented
-//    var provider: AuthType
     var role: Role
 }
 
@@ -25,29 +21,11 @@ extension User {
         username: "john_doe",
         email: "john.doe@example.com",
         language: .english,
-        role: .visitor
+        role: .user
     )]
 }
 
-struct VisitorCreate:  Encodable {
-    let language: Language = Language.deviceLanguage
-    let deviceId: String = UIDevice.current.identifierForVendor!.uuidString
-}
-
-struct UserCreate: Encodable {
-    var email: String
-    var password: String
-    var language: Language
-    let deviceId: String = UIDevice.current.identifierForVendor!.uuidString
-}
-
-struct UserIn: Codable {
-    var email: String?
-    var password: String?
-    var deviceId: String?
-}
 struct UserUpdate: Encodable {
-    var email: String?
-    var newPassword: String?
+    var username: String?
     var language: Language?
 }

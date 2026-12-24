@@ -54,11 +54,8 @@ fun NavGraphBuilder.messagesNavGraph(
 
             ConversationsScreen(
                 state = state,
-                onCreateAccountClick = {
-                    navController.navigate(Screen.SignUp.route)
-                },
                 onLoginClick = {
-                    navController.navigate(Screen.SignIn.route)
+                    navController.navigate(SIGN_GRAPH_ROUTE)
                 },
                 onConversationClicked = { conversationId, userId ->
                     navController.navigate(
@@ -146,11 +143,8 @@ fun NavGraphBuilder.messagesNavGraph(
                         }
                     }
                 },
-                onCreateAccountClick = {
-                    navController.navigate(Screen.SignUp.route)
-                },
                 onLoginClick = {
-                    navController.navigate(Screen.SignIn.route)
+                    navController.navigate(SIGN_GRAPH_ROUTE)
                 }
             )
         }

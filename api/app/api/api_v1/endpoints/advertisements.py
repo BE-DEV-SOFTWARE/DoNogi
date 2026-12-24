@@ -1,7 +1,7 @@
-from typing import Annotated, List, Optional, Union
+from typing import Annotated, List, Optional, TypeVar, Union
 
 from fastapi import APIRouter, File, Query, UploadFile, status
-from pydantic import UUID4
+from pydantic import UUID4, BeforeValidator
 
 from app import crud, models, schemas
 from app.api.deps import DB, CurrentUser, OptionalUser, Staff
@@ -10,6 +10,10 @@ from app.models import AdStatus, AdType, Breed, Color, Gender, PetSize, PetType
 from app.services import storage
 
 router = APIRouter()
+
+T = TypeVar("T")
+# The mobile apps send the filters that are not used as empty values
+Filter = Annotated[Optional[T], BeforeValidator(lambda value: value or None)]
 
 MAX_PICTURES = 5
 # (min lat, max lat, min lng, max lng)
@@ -67,14 +71,14 @@ def read_advertisements(
     user: OptionalUser,
     page: Annotated[int, Query(ge=1)] = 1,
     limit: Annotated[int, Query(ge=1, le=50)] = 10,
-    ad_type: Annotated[Optional[AdType], Query(alias="adType")] = None,
-    pet_type: Annotated[Optional[PetType], Query(alias="petType")] = None,
-    pet_size: Annotated[Optional[PetSize], Query(alias="petSize")] = None,
-    gender: Optional[Gender] = None,
-    breed: Optional[Breed] = None,
+    ad_type: Annotated[Filter[AdType], Query(alias="adType")] = None,
+    pet_type: Annotated[Filter[PetType], Query(alias="petType")] = None,
+    pet_size: Annotated[Filter[PetSize], Query(alias="petSize")] = None,
+    gender: Filter[Gender] = None,
+    breed: Filter[Breed] = None,
     colors: Annotated[Optional[List[Color]], Query()] = None,
-    lat: Optional[float] = None,
-    lng: Optional[float] = None,
+    lat: Filter[float] = None,
+    lng: Filter[float] = None,
     with_found_pets: Annotated[bool, Query(alias="withFoundPets")] = False,
     with_unverified: Annotated[bool, Query(alias="withUnverified")] = False,
     archived: bool = False,

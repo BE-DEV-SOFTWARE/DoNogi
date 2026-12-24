@@ -47,7 +47,6 @@ enum class InputSelector {
 fun ConversationsScreen(
     state: ConversationScreenState,
     modifier: Modifier = Modifier,
-    onCreateAccountClick: () -> Unit,
     onLoginClick: () -> Unit,
     onConversationClicked: (adId: String, currentUserId: String?) -> Unit
 ) {
@@ -57,7 +56,6 @@ fun ConversationsScreen(
         showAuthError = state.isUserLoggedIn.not() || state.isAuthError,
         backButtonVisible = false,
         navBarShown = true,
-        onCreateAccountClick = onCreateAccountClick,
         onLoginClick = onLoginClick
     ) {
         if (!state.isLoading) {
@@ -199,7 +197,6 @@ fun ConversationScreenPreview() {
                 )
             ),
             onLoginClick = {},
-            onCreateAccountClick = {}
         ) { _, _ -> }
     }
 }

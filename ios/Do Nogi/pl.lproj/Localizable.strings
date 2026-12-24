@@ -159,7 +159,6 @@
 "Would you like to" = "Czy chciałbyś";
 "support us?" = "nas wesprzeć?";
 "Support the app" = "Wesprzyj naszą apkę";
-"After deleting your account, you will have 1 month to reactivate your account. You can do it by login with your deleted account." = "**Po** usunięciu konta będziesz mieć \n**1 miesiąc** na **reaktywację** swojego konta. Możesz to zrobić, logując się przy użyciu usuniętego konta.";
 "So... you won’t help me?" = "Więc... nie pomożesz mi?";
 "Your ad is submitted!" = "Twoje ogłoszenie zostało wysłane!";
 "Your ad is currently under moderation, it will be online as soon as possible" = "Twoje ogłoszenie jest przetwarzane - niedługo zostanie opublikowane!";
@@ -214,7 +213,6 @@
 "Log in" = "Zaloguj się";
 "Login to publish your lost pet ad" = "Zaloguj się aby opublikować ogłoszenie";
 "We are sorry!" = "Przepraszamy!";
-"In case you want to reactivate a deleted account you can simply login again." = "Jeśli chcesz reaktywować usunięte konto, zaloguj się na nie ponownie.";
 "If you want to see this page, you need first to log in or create an account." = "Aby zobaczyć tę stronę, musisz najpierw się zalogować lub utworzyć konto.";
 "Continue without details" = "Kontynuuj bez szczegółów";
 "OR" = "ALBO";
@@ -260,7 +258,6 @@
 "Cat" = "Kot";
 "Parrot" = "Papuga";
 "Pet" = "Zwierzę";
-"Create my account" = "Utwórz konto";
 "Edition of your profile is coming soon 🐾" = "Edycja profilu wkrótce dostępna 🐾";
 "More settings are coming soon 🐾" = "Więcej opcji ustawień wkrótce 🐾";
 "There are no pets matching your filters. If you are looking for an owner or a pet, you can always add your own ad!" = "Brak zwierząt spełniających Twoje kryteria. Jeśli szukasz właściciela lub zwierzaka, zawsze możesz dodać własne ogłoszenie!";
@@ -278,15 +275,8 @@
 "View pet" = "Zobacz zwierzaka";
 "Back to conversation" = "Wróć do rozmowy";
 "Recently lost" = "Niedawno zgubione";
-"You need to **create an account** to publish an ad of lost pet." = "Musisz się **zarejestrować** aby opublikować ogłoszenie";
 "Your ads" = "Twoje ogłoszenia";
 "Must be at least 8 characters" = "Musi zawierać co najmniej 8 znaków";
-"Must contain at least one uppercase" = "Musi zawierać co najmniej jedną wielką literę";
-"Must contain at least one lowercase" = "Musi zawierać co najmniej jedną małą literę";
-"Must contain at least one character" = "Musi zawierać co najmniej jeden znak";
-"Must contain at least one number" = "Musi zawierać co najmniej jedną liczbę";
-"This email address is already taken" = "Ten adres email jest już zajęty";
-"Wrong email or password" = "Nieprawidłowy adres email lub hasło";
 "Follow us!"="Bądź na bieżąco!";
 "Check our social media!"="Zaobserwuj nas!";
 "There is no pets matching your categories. If you are looking for owner or for a pet, you can always add your own ad!" = "Nie ma zwierząt pasujących do Twoich kategorii. Jeśli szukasz właściciela lub zwierzaka, zawsze możesz dodać własne ogłoszenie!";
@@ -313,3 +303,14 @@
 "Ask a question" = "Zadaj pytanie";
 "Are you sure you want to block this user?" = "Jesteś pewny, że chcesz zablokować użytkownika?";
 "Block" = "Zablokuj";
+"Log in or sign up" = "Zaloguj się lub utwórz konto";
+"Your email is enough: we will send you a code. No password needed." = "Wystarczy Twój email: wyślemy Ci kod. Hasło nie jest potrzebne.";
+"Send me a code" = "Wyślij mi kod";
+"Enter the 6 digit code sent to %@" = "Wpisz 6-cyfrowy kod wysłany na adres %@";
+"6 digit code" = "6-cyfrowy kod";
+"Use another email" = "Użyj innego adresu email";
+"Invalid or expired code" = "Nieprawidłowy lub nieaktualny kod";
+"Wait a moment before asking for a new code" = "Odczekaj chwilę, zanim poprosisz o nowy kod";
+"This account is blocked" = "To konto jest zablokowane";
+"By continuing you accept our [terms and conditions](https://donogi.app/terms-and-conditions) and our [privacy policy](https://donogi.app/privacy-policy)." = "Kontynuując, akceptujesz nasz [regulamin](https://donogi.app/terms-and-conditions) i [politykę prywatności](https://donogi.app/privacy-policy).";
+"Your ads will be removed and you will not be able to recover your account." = "Twoje ogłoszenia zostaną usunięte, a konta nie będzie można odzyskać.";

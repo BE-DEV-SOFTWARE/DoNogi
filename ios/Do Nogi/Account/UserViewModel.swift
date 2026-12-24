@@ -7,120 +7,88 @@
 
 import SwiftUI
 
-enum AuthError: Error {
-    case userDoesNotExist
-    case errorCreatingRequest
-    case decodingError
-}
-
 class UserViewModel: ObservableObject {
     @AppStorage("lang") private var lang: String = Language.deviceLanguage.rawValue
     @AppStorage("numberAdsWatched") var numberAdsWatched: Int = 0
+    /// nil when nobody is logged in: most of the app works without an account
     @Published private(set) var currentUser: User? = nil
-    @Published private(set) var isSignedIn: Bool = false
+    /// True once we know if somebody is logged in
+    @Published private(set) var isReady: Bool = false
+    private var sessionExpiredObserver: NSObjectProtocol?
 
+    var isSignedIn: Bool { currentUser != nil }
     var appLanguage: Language { .init(rawValue: lang) ?? .polish }
     @Published private(set) var appPublishedLanguage: Language = .polish
     
+    init() {
+        sessionExpiredObserver = NotificationCenter.default.addObserver(
+            forName: .sessionExpired,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.currentUser = nil
+        }
+    }
+    
+    deinit {
+        if let sessionExpiredObserver {
+            NotificationCenter.default.removeObserver(sessionExpiredObserver)
+        }
+    }
+    
     @MainActor
-    func initialLogin() async throws {
+    func restoreSession() async {
         if KeychainManager.shared.hasToken() {
-            // Try to login user with currently stored credentials from Keychain
             do {
-                //Refresh the token on every app launch
-                try await refresh()
+                setCurrentUser(try await UserService().getCurrentUser())
             } catch {
-                // Refresh token expired or is invalid
-                // Sign in the current user with the deviceId
-                do {
-                    try await signIn(LoginCredentials())
-                } catch {
-                    // This case happen only if the user got deleted and used the app
-                    // Most likely only during development
-                    throw AuthError.userDoesNotExist
-                }
-            }
-        } else {
-            do {
-                // Try to login the user as a visitor with current deviceId
-                try await signIn(LoginCredentials())
-            } catch {
-                throw AuthError.userDoesNotExist
+                // The app opens without an account. The network manager already removed the
+                // tokens if they are not valid anymore, otherwise we will try again next time.
+                print("Session not restored: \(error)")
             }
         }
+        isReady = true
     }
     
     @MainActor
-    func visitorSignUp() async throws {
-        let loginResponse = try await AuthService().registerVisitorUser()
-        updateAuthData(loginResponse)
+    func requestCode(email: String) async throws {
+        try await AuthService().requestCode(CodeRequest(email: email, language: appLanguage))
     }
     
     @MainActor
-    func userSignUp(_ userIn: UserCreate) async throws {
-        let loginResponse = try await AuthService().registerUser(userIn: userIn)
-        updateAuthData(loginResponse)
-        
+    func signIn(email: String, code: String) async throws {
+        let loginResponse = try await AuthService().verifyCode(
+            CodeVerification(email: email, code: code, language: appLanguage)
+        )
+        _ = KeychainManager.shared.saveToken(token: Token(from: loginResponse))
+        setCurrentUser(loginResponse.user)
     }
     
     @MainActor
-    func refresh() async throws {
-        if let token = KeychainManager.shared.getToken() {
-            let refreshBody = RefreshBody(refreshToken: token.refreshToken)
-            let loginResponse = try await AuthService().refresh(refreshBody: refreshBody)
-            updateAuthData(loginResponse)
-        }
-    }
-    
-    @MainActor
-    private func updateAuthData(_ loginResponse: LoginResponse) {
-        let token = Token(from: loginResponse)
-        _ = KeychainManager.shared.saveToken(token: token)
-        let currentUser = loginResponse.user
-        self.currentUser = currentUser
-        self.isSignedIn = true
-        self.lang = currentUser.language.rawValue
-    }
-    
-    @MainActor
-    func updateCurrentUser(userIn: UserUpdate) async throws {
-        self.currentUser = try await UserService().updateUser(userIn: userIn)
-    }
-    
-    @MainActor
-    func updateCurrentUserLanguage(_ language: Language) async throws {
-        let userIn = UserUpdate(language: language)
-        //Hotfix for a BE issue when visitor update his language this expose a user not a visitor
-        let _ = try await UserService().updateUserLanguage(userIn: userIn)
-        self.lang = language.rawValue
-        print("New language: \(lang)")
-        self.appPublishedLanguage = appLanguage
-    }
-    
-    @MainActor
-    func updatePassword(userIn: UserUpdate) async throws {
-        self.currentUser = try await UserService().updateUserPassword(userIn: userIn)
-    }
-    
-    @MainActor
-    func signIn(_ credentials: LoginCredentials) async throws {
-        let loginResponse = try await AuthService().login(credentials: credentials)
-        self.updateAuthData(loginResponse)
-    }
-    
-    @MainActor
-    func getCurrenUser() async throws {
-        let user = try await UserService().getCurrentUser()
+    private func setCurrentUser(_ user: User) {
         currentUser = user
-        self.lang = user.language.rawValue
+        lang = user.language.rawValue
     }
     
     @MainActor
-    func signOut() async throws {
-        isSignedIn = false
-        try await AuthService().logout()
+    func updateLanguage(_ language: Language) async throws {
+        lang = language.rawValue
+        appPublishedLanguage = appLanguage
+        if isSignedIn {
+            currentUser = try await UserService().updateUser(userIn: UserUpdate(language: language))
+        }
+    }
+    
+    @MainActor
+    func signOut() {
         _ = KeychainManager.shared.deleteToken()
         currentUser = nil
+    }
+    
+    @MainActor
+    func deleteAccount() async throws {
+        try await UserService().deleteUser()
+        signOut()
     }
     
     func incrementAdsWatched() {

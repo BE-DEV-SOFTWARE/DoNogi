@@ -64,9 +64,7 @@ class MessagesViewModel @Inject constructor(
         savedStateHandle.get<String>("conversationId")
     }
 
-    private val userId by lazy {
-        savedStateHandle.get<String>("userId")
-    }
+    private var userId: String = ""
 
     private val _state = MutableStateFlow(MessagesScreenState())
     val state = _state.asStateFlow()
@@ -94,6 +92,7 @@ class MessagesViewModel @Inject constructor(
         viewModelScope.launch {
             suspendRunCatching {
                 val user = userRepository.fetchUser()
+                userId = user.id
                 _state.update { oldState ->
                     oldState.copy(
                         isUserLoggedIn = user.isUser()
@@ -130,7 +129,7 @@ class MessagesViewModel @Inject constructor(
                     val result = messagesRepository.sendMessage(
                         currentConversationId,
                         content,
-                        userId!!
+                        userId
                     )
                     _state.value.conversation.onNewMessage(
                         result.copy(
@@ -176,7 +175,7 @@ class MessagesViewModel @Inject constructor(
                 val newConversation = messagesRepository.createEmptyConversation(advertisementId)
                 currentConversationId = newConversation.id
                 // check for existing messages if we have already created conversation before
-                val existingMessages = messagesRepository.fetchConversationMessages(newConversation.id, userId!!)
+                val existingMessages = messagesRepository.fetchConversationMessages(newConversation.id, userId)
                 _state.update {
                     it.copy(
                         isLoading = false,
@@ -225,7 +224,7 @@ class MessagesViewModel @Inject constructor(
     private suspend fun fetchMessages(conversationId: String) {
         suspendRunCatching {
             val conversation = messagesRepository
-                .fetchConversationMessages(conversationId, userId!!)
+                .fetchConversationMessages(conversationId, userId)
             val conversationMapped = withContext(dispatcherHolder.Default) {
                 conversation.copy(
                     initialMessages = conversation.initialMessages.map {

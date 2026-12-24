@@ -29,27 +29,37 @@ class TokenRefreshAuthenticator @Inject constructor(
         }
 
         synchronized(this) {
-            val refreshToken = runBlocking {
-                tokenHandler.getRefreshToken()?.takeIf { it.isNotEmpty() }
-            } ?: return null // if no refresh token, skip the retry
+            val token = tokenHandler.getToken()?.takeIf { it.isNotEmpty() }
+            val refreshToken = tokenHandler.getRefreshToken()?.takeIf { it.isNotEmpty() }
+            if (token == null || refreshToken == null) return null
 
+            // Another request already refreshed the token while this one was waiting
+            if (response.request.header(HEADER_AUTHORIZATION) != "$HEADER_BEARER $token") {
+                return response.request.withToken(token)
+            }
             return runBlocking {
-                runCatching {
-                    val newToken = doNogiApi.refreshToken(
-                        RefreshTokenRequest(refreshToken)
-                    ).checkError()
-                    tokenHandler.updateToken(newToken.token, newToken.refreshToken)
-                    response.request.newBuilder()
-                        .header(HEADER_AUTHORIZATION, "$HEADER_BEARER ${newToken.token}")
-                        .build()
-
-                }.onFailure {
-                    Timber.e(it, "Failed to refresh token")
-                    // tokenHandler.updateToken("", "")
-                }.getOrNull()
+                try {
+                    val result = doNogiApi.refreshToken(RefreshTokenRequest(refreshToken))
+                    if (result.code() == 401 || result.code() == 403) {
+                        // The session is over: continue without an account
+                        tokenHandler.updateToken("", "")
+                        response.request.newBuilder().removeHeader(HEADER_AUTHORIZATION).build()
+                    } else {
+                        val newToken = result.checkError()
+                        tokenHandler.updateToken(newToken.accessToken, newToken.refreshToken)
+                        response.request.withToken(newToken.accessToken)
+                    }
+                } catch (e: Exception) {
+                    Timber.e(e, "Failed to refresh token")
+                    null
+                }
             }
         }
     }
+
+    private fun Request.withToken(token: String) = newBuilder()
+        .header(HEADER_AUTHORIZATION, "$HEADER_BEARER $token")
+        .build()
 
     private companion object {
         private const val HEADER_AUTHORIZATION = "Authorization"

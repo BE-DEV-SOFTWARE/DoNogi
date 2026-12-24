@@ -6,8 +6,9 @@ import android.content.res.Configuration
 import com.bereydev.donogi.data.domain.mapper.LanguagesMapper
 import com.bereydev.donogi.data.domain.model.LanguageModel
 import com.bereydev.donogi.data.network.DoNogiApi
-import com.bereydev.donogi.data.network.checkError
-import com.bereydev.donogi.data.network.model.UpdateUserLanguageDto
+import com.bereydev.donogi.data.network.checkSuccess
+import com.bereydev.donogi.data.network.model.UpdateUserDto
+import com.bereydev.donogi.data.storage.TokenHandler
 import com.bereydev.donogi.di.AppModule
 import com.bereydev.donogi.di.CoroutineDispatcherHolder
 import com.bereydev.donogi.utils.LocaleHelper
@@ -22,6 +23,7 @@ class LanguageRepository @Inject constructor(
     private val languagesMapper: LanguagesMapper,
     private val sharedPreferences: SharedPreferences,
     @AppModule.FullDoNogiApi private val doNogiApi: DoNogiApi,
+    private val tokenHandler: TokenHandler,
     private val dispatcherHolder: CoroutineDispatcherHolder
 ) {
 
@@ -36,13 +38,11 @@ class LanguageRepository @Inject constructor(
         LocaleHelper.defaultLocale()
     }
 
+    /** Saves the language in the account, so the API and the emails use it too */
     suspend fun updateUserLanguage(language: String) = withContext(dispatcherHolder.IO) {
-        val result = doNogiApi.updateUserLanguage(
-            updateUserDto = UpdateUserLanguageDto(
-                language = language.uppercase()
-            )
-        )
-        return@withContext result.checkError().language
+        if (!tokenHandler.getToken().isNullOrEmpty()) {
+            doNogiApi.updateUser(UpdateUserDto(language = language.uppercase())).checkSuccess()
+        }
     }
 
     suspend fun getLanguages(): List<LanguageModel> = withContext(dispatcherHolder.IO) {

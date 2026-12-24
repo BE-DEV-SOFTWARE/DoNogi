@@ -72,11 +72,8 @@ fun NavGraphBuilder.bottomBarNavGraph(
                 state = state,
                 onEvent = homeViewModel::onEvent,
                 advertisementPagingItems = homeViewModel.advertisements.collectAsLazyPagingItems(),
-                onCreateAccountClick = {
-                    navController.navigate(Screen.SignUp.route)
-                },
                 onLoginClick = {
-                    navController.navigate(Screen.SignIn.route)
+                    navController.navigate(SIGN_GRAPH_ROUTE)
                 },
                 onAdvertisementClick = {  advertisementId ->
                     navController.navigate(Screen.Advertisement.passArgs(advertisementId))
@@ -119,11 +116,8 @@ fun NavGraphBuilder.bottomBarNavGraph(
             NotificationsScreen(
                 state = state,
                 onEvent = notificationsViewModel::onEvent,
-                onCreateAccountClick = {
-                    navController.navigate(Screen.SignUp.route)
-                },
                 onLoginClick = {
-                    navController.navigate(Screen.SignIn.route)
+                    navController.navigate(SIGN_GRAPH_ROUTE)
                 },
                 onNotificationClick = { notificationId ->
                     navController.navigate(Screen.Advertisement.passArgs(notificationId))

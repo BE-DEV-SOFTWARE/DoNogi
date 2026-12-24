@@ -28,8 +28,9 @@ struct DetailedPetAdView: View {
     @State private var isShowingDeleteAlert = false
     var isOpenedFromChatView = false
     @State var petAd: Ad
-    var isMoreActionDisplayed: Bool {
-        petAd.author?.username == userVM.currentUser?.username
+    var isAuthor: Bool {
+        guard let currentUser = userVM.currentUser else { return false }
+        return petAd.author?.id == currentUser.id
     }
     
     var lastSeenLocationAddress: String {
@@ -41,13 +42,13 @@ struct DetailedPetAdView: View {
     }
     
     var body: some View {
-        AuthenticatedView(role: .visitor) { currentUser in
+        Group {
             DetailedCustomToolbar(
                 backAction: {
                     dismiss()}, moreAction: {
                         isShowingOptionMenu.toggle()
                     },
-                isMoreActionDisplayed:  isMoreActionDisplayed
+                isMoreActionDisplayed: isAuthor
             ) {
                 ScrollView {
                     VStack {
@@ -153,7 +154,7 @@ struct DetailedPetAdView: View {
                 isShowingOptionMenu = false
             }
             .overlay(
-                SendMessageButton(currentUser: currentUser)
+                SendMessageButton()
             )
             .overlay (
                 VStack {
@@ -164,7 +165,7 @@ struct DetailedPetAdView: View {
                                 petAdGotDeleted: $petAdGotDeleted,
                                 isShowingFoundConfirmView: $isShowingFoundConfirmView,
                                 isShowingDeleteConfirmation: $isShowingDeleteAlert,
-                                isPetAdAuthor: petAd.author?.username == currentUser.username,
+                                isPetAdAuthor: isAuthor,
                                 petAd: petAd
                             )
                         }
@@ -186,7 +187,7 @@ struct DetailedPetAdView: View {
                 }
             }
             .fullScreenCover(isPresented: $isShowingSignUpView) {
-                UserAuthView(mode: .signUp, openedFromInviteToSugnUpView: true)
+                UserAuthView()
             }
             .task {
                 do {
@@ -199,14 +200,13 @@ struct DetailedPetAdView: View {
         }
     }
     
-    //TODO: Add condition, only if the ad was created by someone, not by user
     @ViewBuilder
-    private func SendMessageButton(currentUser: User) -> some View {
-        if petAd.author?.username != currentUser.username {
+    private func SendMessageButton() -> some View {
+        if !isAuthor {
             VStack {
                 Spacer()
                 Button(isOpenedFromChatView ? "Back to conversation" : "Send a message") {
-                    sendMessage(currentUser: currentUser)
+                    sendMessage()
                 }
                 .regularShadow(color: .ctaButtonBrown.opacity(0.4), radius: 8)
                 .padding(.horizontal)
@@ -229,8 +229,8 @@ struct DetailedPetAdView: View {
         }
     }
     
-    private func sendMessage(currentUser: User) {
-        guard currentUser.role == .user else {
+    private func sendMessage() {
+        guard userVM.isSignedIn else {
             isShowingSignUpView = true
             return
         }

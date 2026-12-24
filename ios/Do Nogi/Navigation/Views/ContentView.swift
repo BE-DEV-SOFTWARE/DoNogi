@@ -21,7 +21,7 @@ struct ContentView: View {
     var body: some View {
         NavigationView {
             Group {
-                if userVM.isSignedIn && animationVM.isAnimationFinished {
+                if userVM.isReady && animationVM.isAnimationFinished {
                     AppNavigation()
                 } else {
                     SplashScreenView()

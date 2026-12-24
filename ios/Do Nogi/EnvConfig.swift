@@ -77,7 +77,7 @@ enum EnvConfig: String {
     static var port: Int? {
         switch EnvConfig.current {
         case .debug:
-            return 3000
+            return 80
         case .staging, .production:
             return nil
         }

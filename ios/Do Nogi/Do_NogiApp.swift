@@ -22,8 +22,7 @@ struct Do_NogiApp: App {
     @StateObject private var splashViewAnimationVM = SplashViewAnimationViewModel()
     @StateObject private var networkConnection = NetworkConnection()
     private var spyBugAuthor: String? {
-        guard let currentUser = userVM.currentUser else  { return "Not logged in user" }
-        return currentUser.email ?? currentUser.id.uuidString
+        userVM.currentUser?.email ?? "Not logged in user"
     }
     
     

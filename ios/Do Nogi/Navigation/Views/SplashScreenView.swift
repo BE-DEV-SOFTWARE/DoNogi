@@ -10,13 +10,11 @@ import UIKit
 
 struct SplashScreenView: View {
     @EnvironmentObject private var userVM: UserViewModel
-    @EnvironmentObject private var errorVM: ErrorViewModel
     @EnvironmentObject private var animationVM: SplashViewAnimationViewModel
     @EnvironmentObject var networkConnection: NetworkConnection
 
     @State private var showMaintenanceView = false
     @State private var showNewVersionView = false
-    @State private var isShowingTermsAndPrivacyView = false
     
     var body: some View {
         ZStack {
@@ -72,7 +70,7 @@ struct SplashScreenView: View {
             if animationVM.isAnimationFinished {
                 animationVM.resetAnimation()
             }
-            await authenticateAndAnimate()
+            await restoreSessionAndAnimate()
         }
         .fullScreenCover(isPresented: $showMaintenanceView) {
             MaintenanceView()
@@ -80,37 +78,19 @@ struct SplashScreenView: View {
         .fullScreenCover(isPresented: $showNewVersionView) {
             NewVersionView()
         }
-        .fullScreenCover(isPresented: $isShowingTermsAndPrivacyView, onDismiss: {
-            animationVM.startAnimation()
-        }) {
-            TermsAndPrivacyView()
-        }
         .onChange(of: networkConnection.connection) { isConnected in
             if isConnected {
-                Task { await authenticateAndAnimate() }
+                Task { await restoreSessionAndAnimate() }
             }
         }
     }
     
     //MARK: Auth function
-    private func authenticateAndAnimate() async {
+    private func restoreSessionAndAnimate() async {
         guard networkConnection.connection else { return }
-
-        do {
-            try await userVM.initialLogin()
-            animationVM.startAnimation()
-        } catch AuthError.userDoesNotExist{
-            //Show the TermsAndPrivacy view for the user to accept them
-            //From this view a visitor account with the current deviceID will be created
-            isShowingTermsAndPrivacyView.toggle()
-        } catch {
-            errorVM.setContent(error)
-            errorVM.showBanner()
-            try? await userVM.signOut()
-        }
+        await userVM.restoreSession()
+        animationVM.startAnimation()
     }
-    
-    
     
     //MARK: ViewBuilders
     

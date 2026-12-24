@@ -14,11 +14,8 @@ const val MESSAGES_GRAPH_ROUTE = "messages_graph"
 const val ROUTE_SPLASH = "splash"
 const val ROUTE_MAINTENANCE = "maintenance"
 const val ROUTE_UPDATE = "update"
-const val ROUTE_AGREEMENTS = "agreements"
 
 const val ROUTE_SIGN_IN = "sign_in"
-const val ROUTE_SIGN_UP = "sign_up"
-const val ROUTE_NICKNAME = "nickname"
 
 const val ROUTE_ARGUMENT_PET_TYPE_VALUE = "pet_type_value"
 const val ROUTE_ARGUMENT_BREED_VALUE = "breed_value"
@@ -42,7 +39,6 @@ const val ROUTE_BACK_ARGUMENT_MAP_LATITUDE = "latitude"
 const val ROUTE_BACK_ARGUMENT_MAP_LONGITUDE = "longitude"
 
 const val ROUTE_ADD_AD = "add_ad"
-const val ROUTE_ADD_LAST_STEP = "add_last_step"
 const val ROUTE_ADD_CONFIRM_AD = "add_confirm_ad"
 
 const val ROUTE_PROFILE_SCREEN = "profile_screen"
@@ -64,10 +60,7 @@ sealed class Screen(
     data object Splash : Screen(ROUTE_SPLASH)
     data object Maintenance : Screen(ROUTE_MAINTENANCE)
     data object Update : Screen(ROUTE_UPDATE)
-    data object Agreements : Screen(ROUTE_AGREEMENTS)
     data object SignIn : Screen(ROUTE_SIGN_IN)
-    data object SignUp : Screen(ROUTE_SIGN_UP)
-    data object Nickname : Screen(ROUTE_NICKNAME)
     data object SelectBreed : Screen(ROUTE_SELECT_BREED) {
         fun passArgs(petType: PetType, breed: Breed): String {
             return "$ROUTE_SELECT_BREED_WITHOUT_ARGUMENT/${petType.value}/${breed.value}"
@@ -106,7 +99,6 @@ sealed class Screen(
         }
     }
     data object AddAd : Screen(ROUTE_ADD_AD)
-    data object AddLastStep : Screen(ROUTE_ADD_LAST_STEP)
     data object AddConfirmAd : Screen(ROUTE_ADD_CONFIRM_AD)
     data object Profile : Screen(ROUTE_PROFILE_SCREEN)
     data object ProfilePrivacySettings : Screen(ROUTE_PROFILE_PRIVACY_SETTINGS)

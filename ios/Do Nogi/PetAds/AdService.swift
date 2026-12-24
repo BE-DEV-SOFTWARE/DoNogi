@@ -30,7 +30,7 @@ struct AdService {
     }
 
     func uploadPictures(adId: UUID, pictures: [Data]) async throws -> Ad {
-        let request = try NetworkManager.shared.createDataRequest(endpoint: "advertisements/\(adId.uuidString)/picture/")
+        let request = try NetworkManager.shared.createDataRequest(endpoint: "advertisements/\(adId.uuidString)/picture")
         for picture in pictures {
             request.addDataField(named: "file", filename: "pet.jpeg", data: picture, mimeType: "image/jpeg")
         }
@@ -50,7 +50,7 @@ struct AdService {
             URLQueryItem(name: "petSize", value: filters.petSize?.rawValue),
             URLQueryItem(name: "petType", value: filters.petType?.rawValue),
             URLQueryItem(name: "lat", value: filters.lat != nil ? String(filters.lat!) : nil),
-            URLQueryItem(name: "lon", value: filters.lng != nil ? String(filters.lng!) : nil),
+            URLQueryItem(name: "lng", value: filters.lng != nil ? String(filters.lng!) : nil),
         ]
         //Avoid filtering by breed in case the selected petType does not support it
         //TODO: This should also be enforced by the backend

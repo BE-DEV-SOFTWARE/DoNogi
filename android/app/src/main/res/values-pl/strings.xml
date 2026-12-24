@@ -180,7 +180,7 @@
     <string name="you_dont_have_account_sign_up">Nie masz konta? Zarejestruj Się</string>
     <string name="sign_up_span">Zarejestruj Się</string>
 
-    <string name="sign_in_screen_info">Zaloguj się aby opublikować ogłoszenie</string>
+    <string name="sign_in_screen_info">Wystarczy Twój email: wyślemy Ci kod. Hasło nie jest potrzebne.</string>
     <string name="sign_up_screen_info">Musisz utworzyć konto, aby opublikować ogłoszenie o zgubie.</string>
     <string name="your_nickname_info">Wybierz pseudonim aby zachować prywatność.</string>
     <string name="already_have_account_login">Masz już konto? Zaloguj Się</string>
@@ -294,7 +294,6 @@
     <string name="error_message">Coś poszło nie tak, daj naszemu zespołowi chwilkę i spróbuj ponownie później!</string>
     <string name="we_are_sorry">Przepraszamy!</string>
     <string name="not_registered_error_log_in_to_see_this_page">Aby zobaczyć tę stronę, musisz najpierw się zalogować lub utworzyć konto.</string>
-    <string name="not_registered_error_deleted_account">Jeśli chcesz reaktywować usunięte konto, zaloguj się na nie ponownie.</string>
     <string name="create_account">Stwórz konto</string>
     <string name="maintenance_info">Obecnie trwają prace serwisowe. Prosimy o cierpliwość, wkrótce wrócimy! 🐾</string>
     <string name="maintenance_label">Wyczuwamy ulepszenia!</string>
@@ -317,4 +316,11 @@
     <string name="would_you_like_to_support_us_top_label">Czy chciałbyś nas\n</string>
     <string name="would_you_like_to_support_us_bottom_label">wesprzeć?</string>
 
+    <string name="log_in_or_sign_up">Zaloguj się lub utwórz konto</string>
+    <string name="send_me_a_code">Wyślij mi kod</string>
+    <string name="enter_code_info">Wpisz 6-cyfrowy kod wysłany na adres %1$s</string>
+    <string name="six_digit_code">6-cyfrowy kod</string>
+    <string name="use_another_email">Użyj innego adresu email</string>
+    <string name="invalid_code_error">Kod ma 6 cyfr</string>
+    <string name="connection_error">Sprawdź swoje połączenie internetowe</string>
 </resources>

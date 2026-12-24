@@ -17,7 +17,7 @@ struct PrivacySettingsView: View {
 //    @State private var isEmailTurnedOn = false
     
     var body: some View {
-        AuthenticatedView(role: .user, inviteViewType: .fromSettings) { currentUser in
+        AuthenticatedView(inviteViewType: .fromSettings) { currentUser in
             CustomToolbar(
                 navTitle: "Privacy Settings",
                 backAction: {

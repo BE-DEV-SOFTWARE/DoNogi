@@ -17,7 +17,7 @@ struct DeleteAccountView: View {
     }
     
     var body: some View {
-        AuthenticatedView(role: .user) { currentUser in
+        AuthenticatedView { currentUser in
             VStack(spacing: 24) {
                 Text("So... you won’t help me?")
                     .font(.poppinsBold(size: screenSize ? 26 : 28))
@@ -29,7 +29,7 @@ struct DeleteAccountView: View {
                     .aspectRatio(contentMode: .fit)
                     .frame(height: screenSize ? 150 : 230)
                 
-                Text("After deleting your account, you will have 1 month to reactivate your account. You can do it by login with your deleted account.")
+                Text("Your ads will be removed and you will not be able to recover your account.")
                     .padding(.horizontal)
                     .font(.poppinsRegular(size: screenSize ? 14 : 15))
                     .frame(height: 80)
@@ -38,8 +38,7 @@ struct DeleteAccountView: View {
                     Button {
                         Task {
                             do {
-                                _ = try await UserService().deleteUser()
-                                try await userVM.signOut()
+                                try await userVM.deleteAccount()
                             } catch {
                                 errorVM.setContent(error)
                                 errorVM.showBanner()

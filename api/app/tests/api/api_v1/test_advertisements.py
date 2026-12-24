@@ -182,3 +182,11 @@ def test_hard_delete(client, user, moderator, publish):
     assert client.delete(url, headers=user).status_code == 403
     assert client.delete(url, headers=moderator).status_code == 204
     assert client.get(url, headers=moderator).status_code == 404
+
+
+def test_empty_filters_are_ignored(client, user, publish):
+    publish(user)
+    query = "gender&petSize&petType=&adType=lostMyPet&lat&lng=&breed="
+    page = client.get(f"{ADS}?{query}").json()
+    assert len(page["data"]) == 1 and page["perfectMatch"] is None
+    assert client.get(f"{ADS}?gender=robot").status_code == 422

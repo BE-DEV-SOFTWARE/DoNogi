@@ -39,7 +39,6 @@ private val itemsWidthPercent = Percentage.percent_90
 fun NotificationsScreen(
     state: NotificationsState,
     onEvent: (NotificationsEvent) -> Unit,
-    onCreateAccountClick: () -> Unit,
     onLoginClick: () -> Unit = {},
     onNotificationClick: (notificationId: String) -> Unit,
 ) {
@@ -58,7 +57,6 @@ fun NotificationsScreen(
         backButtonVisible = false,
         navBarShown = true,
         showLoading = state.isLoading,
-        onCreateAccountClick = onCreateAccountClick,
         onLoginClick = onLoginClick
     ) {
         if (!state.isLoading) {

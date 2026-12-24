@@ -106,10 +106,7 @@ struct AdProcessView: View {
             }
         }
         .fullScreenCover(isPresented: $isShowingLoginSheet) {
-            UserAuthView(
-                mode: .signUp,
-                openedFromInviteToSugnUpView: true
-            )
+            UserAuthView()
         }
         .scrollDisabled(true)
         .edgesIgnoringSafeArea(.vertical)
@@ -166,7 +163,7 @@ struct AdProcessView: View {
                 return nextStep()
             }
             
-            if userVM.currentUser?.role == .visitor {
+            if !userVM.isSignedIn {
                 // Ensure only one presentation at a time
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                     isShowingLoginSheet = true

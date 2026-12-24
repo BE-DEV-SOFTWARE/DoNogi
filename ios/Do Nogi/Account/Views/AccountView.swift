@@ -18,7 +18,6 @@ private enum AccountMenu {
 
 struct AccountView: View {
     @Environment(\.openURL) private var openURL
-    @EnvironmentObject private var errorVM: ErrorViewModel
     @EnvironmentObject private var userVM: UserViewModel
     
     @State private var language: Language = .polish
@@ -27,13 +26,7 @@ struct AccountView: View {
     @State private var selectedMenu: AccountMenu?
     @State private var isShowingLanguageView = false
     @State private var isShowingSupportUsView = false
-    
-    private var currentUser: User {
-        guard let currentUser = userVM.currentUser else { 
-            fatalError("AccountView has to be used in a context with currentUser defined")
-        }
-        return currentUser
-    }
+    @State private var isShowingAuthView = false
     
     var body: some View {
         VStack(alignment: .center) {
@@ -42,8 +35,10 @@ struct AccountView: View {
                 VStack(alignment: .leading, spacing: 32) {
                     ProfileSection()
                     About()
-                    if currentUser.role == .user {
+                    if userVM.isSignedIn {
                         LogOut()
+                    } else {
+                        LogIn()
                     }
                     Divider()
                     AppVersion()
@@ -61,21 +56,14 @@ struct AccountView: View {
         }
         .edgesIgnoringSafeArea(.top)
         .onAppear {
-            language = userVM.currentUser?.language ?? .polish
+            language = userVM.appLanguage
         }
     }
     
     @ViewBuilder
     private func LogOut() -> some View {
         Button("Log out") {
-            Task {
-                do {
-                    try await userVM.signOut()
-                } catch {
-                    errorVM.setContent(error)
-                    errorVM.showBanner()
-                }
-            }
+            userVM.signOut()
         }
         .buttonStyle(
             ShadowButton(
@@ -87,6 +75,17 @@ struct AccountView: View {
             )
         )
         .buttonStyle(.plain)
+    }
+    
+    @ViewBuilder
+    private func LogIn() -> some View {
+        Button("Log in or sign up") {
+            isShowingAuthView = true
+        }
+        .buttonStyle(Primary(isGradient: true))
+        .fullScreenCover(isPresented: $isShowingAuthView) {
+            UserAuthView()
+        }
     }
     
     @ViewBuilder
@@ -157,7 +156,7 @@ struct AccountView: View {
     
     @ViewBuilder
     private func About() -> some View {
-        let spyBugAuthor = currentUser.email ?? currentUser.id.uuidString
+        let spyBugAuthor = userVM.currentUser?.email ?? "Not logged in user"
         VStack(alignment: .leading) {
             Text("About")
                 .font(.poppinsSemiBold(size: 20))
