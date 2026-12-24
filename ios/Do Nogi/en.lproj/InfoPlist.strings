@@ -1,0 +1,10 @@
+/* 
+  InfoPlist.strings
+  Do Nogi
+
+  Created by Szymon Wnuk on 07/02/2024.
+  
+*/
+"NSCameraUsageDescription" = "To create a post about your pet we need to access your camera.";
+"NSLocationWhenInUseUsageDescription" = "To create a post about your pet and help users find it we need to access your location.";
+"NSPhotoLibraryUsageDescription" = "To create a post about your pet and help users find it we need to access your library.";

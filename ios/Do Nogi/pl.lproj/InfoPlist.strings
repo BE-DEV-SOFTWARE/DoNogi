@@ -1,0 +1,11 @@
+/* 
+  InfoPlist.strings
+  Do Nogi
+
+  Created by Szymon Wnuk on 07/02/2024.
+  
+*/
+
+"NSCameraUsageDescription" = "Aby utworzyć post o zwierzaku, potrzebujemy dostępu do aparatu";
+"NSLocationWhenInUseUsageDescription" = "Aby utworzyć post o zwierzaku i pomóc urzytkownikom znaleźć pupila, potrzebujemy dostępu do lokacji.";
+"NSPhotoLibraryUsageDescription" = "Aby utworzyć post o zwierzaku i pomóc urzytkownikom znaleźć pupila, potrzebujemy dostępu do zdjęć.";"

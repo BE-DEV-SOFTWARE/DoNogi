@@ -1,0 +1,164 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AdminInfoSection component > matches snapshot 1`] = `
+{
+  "asFragment": [Function],
+  "baseElement": <body>
+    <div>
+      <span
+        class="grid py-4 gap-4"
+      >
+        <div
+          class="grid grid-cols-[1fr_1fr]"
+        >
+          <div
+            class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+          >
+            External links:
+          </div>
+          <div>
+            <p
+              class="overflow-hidden text-ellipsis whitespace-nowrap max-w-sm"
+            >
+              testlink1
+            </p>
+          </div>
+        </div>
+        <div
+          class="shrink-0 bg-border h-[1px] w-full"
+          data-orientation="horizontal"
+          role="none"
+        />
+      </span>
+      <span
+        class="grid py-4 gap-4"
+      >
+        <div
+          class="grid grid-cols-[1fr_1fr]"
+        >
+          <div
+            class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+          >
+            External links:
+          </div>
+          <div>
+            <p
+              class="overflow-hidden text-ellipsis whitespace-nowrap max-w-sm"
+            >
+              testlink2
+            </p>
+          </div>
+        </div>
+        <div
+          class="shrink-0 bg-border h-[1px] w-full"
+          data-orientation="horizontal"
+          role="none"
+        />
+      </span>
+    </div>
+  </body>,
+  "container": <div>
+    <span
+      class="grid py-4 gap-4"
+    >
+      <div
+        class="grid grid-cols-[1fr_1fr]"
+      >
+        <div
+          class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+        >
+          External links:
+        </div>
+        <div>
+          <p
+            class="overflow-hidden text-ellipsis whitespace-nowrap max-w-sm"
+          >
+            testlink1
+          </p>
+        </div>
+      </div>
+      <div
+        class="shrink-0 bg-border h-[1px] w-full"
+        data-orientation="horizontal"
+        role="none"
+      />
+    </span>
+    <span
+      class="grid py-4 gap-4"
+    >
+      <div
+        class="grid grid-cols-[1fr_1fr]"
+      >
+        <div
+          class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+        >
+          External links:
+        </div>
+        <div>
+          <p
+            class="overflow-hidden text-ellipsis whitespace-nowrap max-w-sm"
+          >
+            testlink2
+          </p>
+        </div>
+      </div>
+      <div
+        class="shrink-0 bg-border h-[1px] w-full"
+        data-orientation="horizontal"
+        role="none"
+      />
+    </span>
+  </div>,
+  "debug": [Function],
+  "findAllByAltText": [Function],
+  "findAllByDisplayValue": [Function],
+  "findAllByLabelText": [Function],
+  "findAllByPlaceholderText": [Function],
+  "findAllByRole": [Function],
+  "findAllByTestId": [Function],
+  "findAllByText": [Function],
+  "findAllByTitle": [Function],
+  "findByAltText": [Function],
+  "findByDisplayValue": [Function],
+  "findByLabelText": [Function],
+  "findByPlaceholderText": [Function],
+  "findByRole": [Function],
+  "findByTestId": [Function],
+  "findByText": [Function],
+  "findByTitle": [Function],
+  "getAllByAltText": [Function],
+  "getAllByDisplayValue": [Function],
+  "getAllByLabelText": [Function],
+  "getAllByPlaceholderText": [Function],
+  "getAllByRole": [Function],
+  "getAllByTestId": [Function],
+  "getAllByText": [Function],
+  "getAllByTitle": [Function],
+  "getByAltText": [Function],
+  "getByDisplayValue": [Function],
+  "getByLabelText": [Function],
+  "getByPlaceholderText": [Function],
+  "getByRole": [Function],
+  "getByTestId": [Function],
+  "getByText": [Function],
+  "getByTitle": [Function],
+  "queryAllByAltText": [Function],
+  "queryAllByDisplayValue": [Function],
+  "queryAllByLabelText": [Function],
+  "queryAllByPlaceholderText": [Function],
+  "queryAllByRole": [Function],
+  "queryAllByTestId": [Function],
+  "queryAllByText": [Function],
+  "queryAllByTitle": [Function],
+  "queryByAltText": [Function],
+  "queryByDisplayValue": [Function],
+  "queryByLabelText": [Function],
+  "queryByPlaceholderText": [Function],
+  "queryByRole": [Function],
+  "queryByTestId": [Function],
+  "queryByText": [Function],
+  "queryByTitle": [Function],
+  "rerender": [Function],
+  "unmount": [Function],
+}
+`;
