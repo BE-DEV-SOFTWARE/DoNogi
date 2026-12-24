@@ -1,0 +1,19 @@
+{
+  "You are not allowed to do this": "Nie masz uprawnień do tej czynności",
+  "User not found": "Nie znaleziono użytkownika",
+  "Advertisement not found": "Nie znaleziono ogłoszenia",
+  "Conversation not found": "Nie znaleziono rozmowy",
+  "Notification not found": "Nie znaleziono powiadomienia",
+  "Picture not found": "Nie znaleziono zdjęcia",
+  "Invalid or expired code": "Nieprawidłowy lub nieaktualny kod",
+  "Wait a moment before asking for a new code": "Odczekaj chwilę, zanim poprosisz o nowy kod",
+  "The email could not be sent, try again later": "Nie udało się wysłać wiadomości, spróbuj ponownie później",
+  "This account is blocked": "To konto jest zablokowane",
+  "DoNogi is only available in Warsaw for now": "DoNogi działa na razie tylko w Warszawie",
+  "This breed does not match the type of pet": "Ta rasa nie pasuje do rodzaju zwierzęcia",
+  "An advertisement can have 5 pictures at most": "Ogłoszenie może mieć najwyżej 5 zdjęć",
+  "Pictures must be JPEG, PNG or WebP files under 10 MB": "Zdjęcia muszą być w formacie JPEG, PNG lub WebP i mieć mniej niż 10 MB",
+  "An advertisement needs a picture to be verified": "Ogłoszenie musi mieć zdjęcie, aby zostało zatwierdzone",
+  "You cannot contact yourself": "Nie możesz napisać do siebie",
+  "Donations are not available": "Darowizny są niedostępne"
+}
