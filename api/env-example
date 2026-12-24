@@ -1,0 +1,50 @@
+DOMAIN=localhost
+LETSENCRYPT_EMAIL=email@example.com
+STACK_NAME=donogi
+DOCKER_IMAGE_BACKEND=donogi-api
+BACKEND_TIMEOUT=120
+# dev, staging or prod
+TAG=dev
+
+PROJECT_NAME=DoNogi
+# Signs the logins and encrypts the messages: openssl rand -hex 32
+SECRET_KEY=change-me-with-a-long-random-value-1234
+# Only used in production. Other environments accept every origin.
+BACKEND_CORS_ORIGINS=["https://admin.donogi.app"]
+# First administrator. There is no password, they log in with an email code.
+FIRST_SUPERUSER=admin@example.com
+
+# Login codes
+# Accepted for every email, except when TAG=prod
+PERSISTENT_OTP=123456
+# Account for the App Store and Google Play reviews
+# REVIEW_EMAIL=review@donogi.app
+# REVIEW_OTP=
+
+# Emails. Without a key, the API returns the login code in its answer (never when TAG=prod).
+# MAILERSEND_API_KEY=
+# EMAILS_FROM_EMAIL=
+EMAILS_FROM_NAME=DoNogi
+
+# Pictures. Without a bucket, they are saved on the disk.
+# S3_BUCKET=
+# S3_ENDPOINT=https://ams3.digitaloceanspaces.com
+# S3_REGION=ams3
+# S3_ACCESS_KEY_ID=
+# S3_SECRET_ACCESS_KEY=
+# S3_PUBLIC_URL=https://my-bucket.ams3.digitaloceanspaces.com
+
+# Donations
+# STRIPE_SECRET_KEY=
+# STRIPE_PUBLISHABLE_KEY=
+
+# Postgres
+POSTGRES_SERVER=db
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=change-me
+POSTGRES_DB=donogi
+
+# PgAdmin
+PGADMIN_LISTEN_PORT=5050
+PGADMIN_DEFAULT_EMAIL=admin@example.com
+PGADMIN_DEFAULT_PASSWORD=change-me

@@ -1,0 +1,17 @@
+.vscode
+.mypy_cache
+docker-stack.yml
+__pycache__
+app.egg-info
+.mypy_cache
+.coverage
+htmlcov
+files
+letsencrypt
+.env
+
+.DS_Store
+.pytest_cache
+backend-example
+backend-example-2
+.venv
