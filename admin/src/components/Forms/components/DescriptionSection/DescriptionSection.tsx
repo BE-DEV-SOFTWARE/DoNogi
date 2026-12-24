@@ -20,12 +20,7 @@ export const DescriptionSection = ({
       </div>
       <div>
         {errors?.description ? <FieldError error={errors.description} /> : null}
-        <Textarea
-          name={"description"}
-          onChange={onChange}
-          value={value}
-          defaultValue=""
-        />
+        <Textarea name={"description"} onChange={onChange} value={value} />
       </div>
     </>
   );

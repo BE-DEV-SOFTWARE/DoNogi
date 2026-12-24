@@ -1,4 +1,4 @@
-import { ADS_TYPE, useAds } from "@/api/apiHooks/useAds";
+import { useAds } from "@/api/hooks";
 import { Card } from "@/components/Card/Card";
 import { CreateAdModal } from "@/components/Modal/CreateAdModal/CreateAdModal";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
@@ -7,11 +7,7 @@ import InfiniteScroll from "react-infinite-scroll-component";
 import { AdsTable } from "./components/AdsTable/AdsTable";
 
 export const AdsUserTable = () => {
-  const { data, isLoading, fetchNextPage, isFetching, hasNextPage } = useAds(
-    ADS_TYPE.ALL,
-  );
-  console.log(data);
-  const isDataLoading = isLoading || isFetching;
+  const { data, isFetching, fetchNextPage, hasNextPage } = useAds();
 
   return (
     <>
@@ -19,16 +15,16 @@ export const AdsUserTable = () => {
         <PageHeader>Ads</PageHeader>
         <CreateAdModal />
       </div>
-      <Card className="flex flex-col w-full  justify-center p-0.5 mt-8 bg-white">
+      <Card className="flex flex-col w-full justify-center p-0.5 mt-8 bg-white">
         <InfiniteScroll
-          dataLength={data ? data.length : 0}
-          next={() => fetchNextPage()}
+          dataLength={data?.length ?? 0}
+          next={fetchNextPage}
           hasMore={hasNextPage}
           loader={null}
           className="p-0 m-0 w-full"
         >
-          <AdsTable isLoading={isLoading || isFetching} adsData={data} />
-          {isDataLoading ? <TableLoader /> : null}
+          <AdsTable isLoading={isFetching} adsData={data} />
+          {isFetching ? <TableLoader /> : null}
         </InfiniteScroll>
       </Card>
     </>

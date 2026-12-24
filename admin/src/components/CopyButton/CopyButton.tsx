@@ -10,19 +10,11 @@ export const CopyButton = ({
 }) => {
   return (
     <Button
-      className="bg-[--main-gray] hover:bg-gray-200 text-black w-[6.25rem] h-[3.75rem]"
+      className="bg-gray-100 hover:bg-gray-200 text-black w-25 h-15"
       onClick={() => {
-        toast.success("Copied!", {
-          position: "bottom-right",
-          autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-        });
-
-        navigator.clipboard.writeText(textToCopy);
+        navigator.clipboard
+          .writeText(textToCopy)
+          .then(() => toast.success("Copied!"));
       }}
     >
       {label}

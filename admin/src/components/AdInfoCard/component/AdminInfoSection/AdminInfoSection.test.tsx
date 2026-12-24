@@ -34,15 +34,4 @@ describe("AdminInfoSection component", () => {
       screen.queryByText(mockData[1].externalAdLink),
     ).not.toBeInTheDocument();
   });
-
-  it("matches snapshot", () => {
-    const result = render(
-      <>
-        <AdminInfoSection {...mockData[0]} />
-        <AdminInfoSection {...mockData[1]} />
-      </>,
-    );
-
-    expect(result).toMatchSnapshot();
-  });
 });

@@ -1,4 +1,4 @@
-import { AdDTO } from "@/api/requests/types/get.types";
+import { AdDTO } from "@/api/types";
 import {
   Card,
   CardContent,
@@ -28,22 +28,16 @@ export const AdInfoCard = ({
   address,
   externalAdLink,
   author,
-  validatedBy,
   children,
 }: AdInfoCardProps) => {
   return (
-    <Card className="rounded-t-xl border-white border border-solid shadow-lg max-w-[95.375rem]">
-      <CardHeader className=" rounded-t-xl bg-[--main-orange] mb-6">
-        <CardTitle className="text-2xl text-[--brown-dark]">#{id}</CardTitle>
+    <Card className="rounded-t-xl border-white border border-solid shadow-lg max-w-381.5">
+      <CardHeader className=" rounded-t-xl bg-(--main-orange) mb-6">
+        <CardTitle className="text-2xl text-(--brown-dark)">#{id}</CardTitle>
       </CardHeader>
       <CardContent className="grid grid-cols-[1fr_1fr] gap-8">
         <div>
-          <AdInfoSection
-            id={id}
-            userPosted={author}
-            validatedBy={validatedBy}
-            adType={adType}
-          />
+          <AdInfoSection id={id} userPosted={author} adType={adType} />
           <ImageSection pictures={pictures} />
           <AdminInfoSection externalAdLink={externalAdLink} />
         </div>

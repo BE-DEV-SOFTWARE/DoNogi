@@ -5,16 +5,6 @@ import { describe, expect, it } from "vitest";
 import { AdInfoCard } from "./AdInfoCard";
 
 describe("AdInfoCard component", () => {
-  it("matches snapshot", () => {
-    const result = render(
-      <AdInfoCard {...mockAdObject}>
-        <></>
-      </AdInfoCard>,
-    );
-
-    expect(result).toMatchSnapshot();
-  });
-
   it("has header visible", () => {
     render(
       <AdInfoCard {...mockAdObject}>

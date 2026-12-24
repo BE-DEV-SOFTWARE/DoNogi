@@ -1,4 +1,4 @@
-import { AdDTO } from "@/api/requests/types/get.types";
+import { AdDTO } from "@/api/types";
 import { AdInfoCard } from "@/components/AdInfoCard/AdInfoCard";
 import { Button } from "@/components/Button/Button";
 import {
@@ -7,7 +7,6 @@ import {
   DialogTrigger,
 } from "@/components/Dialog/Dialog";
 import { EditBtnSet } from "../EditBtnSet/EditBtnSet";
-import "./AdModal.module.scss";
 
 type AdModalProps = AdDTO;
 
@@ -17,12 +16,12 @@ export const AdModal = (props: AdModalProps) => {
       <DialogTrigger asChild>
         <Button
           variant="ghost"
-          className="bg-slate-100 h-14 w-36 font-thin text-[--brown-dark]"
+          className="bg-slate-100 h-14 w-36 font-thin text-(--brown-dark)"
         >
           See more
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-[95.375rem] bg-transparent p-0">
+      <DialogContent className="max-w-381.5 bg-transparent p-0">
         <AdInfoCard {...props}>
           <EditBtnSet {...props} />
         </AdInfoCard>

@@ -1,6 +1,0 @@
-@use "/src/global.css";
-
-.submit {
-  @apply min-w-max w-80 rounded-full;
-  background: #{var(--main-gradient)};
-}

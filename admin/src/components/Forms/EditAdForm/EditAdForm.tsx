@@ -1,5 +1,5 @@
-import { useUpdateAd } from "@/api/apiHooks/useUpdateAd";
-import { AdDTO } from "@/api/requests/types/get.types";
+import { useUpdateAd } from "@/api/hooks";
+import { AdDTO } from "@/api/types";
 import { AdInfoRow } from "@/components/AdInfoRow/AdInfoRow";
 import {
   Card,
@@ -11,13 +11,13 @@ import * as yup from "yup";
 import { useFormik } from "formik";
 import { AdInfoSection } from "./AdInfoSection/AdInfoSection";
 import { AdminInfoSection } from "./AdminInfoSection/AdminInfoSection";
-import { ButtonSection } from "./ButtonSection/ButtonSection";
+import { ButtonSection } from "@/components/Forms/components/ButtonSection/ButtonSection";
 import { DescriptionSection } from "@/components/Forms/components/DescriptionSection/DescriptionSection";
 import { PetProfileSection } from "@/components/Forms/components/PetProfileSection/PetProfileSection";
 import { ImageSection } from "./ImageSection/ImageSection";
 import { AdFormValues } from "@/components/Forms/types/AdForm.types";
 import { FileInputMulti } from "../CreateForm/FileInputMulti/FileInputMulti";
-import { useAdPhotos } from "@/api/apiHooks/useAddPhotos";
+import { MAX_PICTURES } from "@/helpers/consts";
 
 const validationSchema = yup.object({
   adType: yup.string().required(),
@@ -27,7 +27,7 @@ const validationSchema = yup.object({
   petSize: yup.string().required(),
   breed: yup.string().required(),
   date: yup.date(),
-  description: yup.string().min(6).max(1000),
+  description: yup.string().max(1000),
   externalAdLink: yup.string().nullable(),
 });
 
@@ -35,39 +35,32 @@ type EditAdFormProps = AdDTO & {
   setIsOpen: (isOpen: boolean) => void;
 };
 export const EditAdForm = (props: EditAdFormProps) => {
-  const { id, coordinates, pictures, adType, address } = props;
-
-  const { mutateAsync, isPending } = useUpdateAd();
-  const { adImgMutation, isAdImgPending } = useAdPhotos();
-
-  const handleSubmit = async (adData: AdFormValues) => {
-    const { lat, lng, file, ...rest } = adData;
-    await mutateAsync({
-      adId: id,
-      ad: {
-        ...rest,
-        coordinates: {
-          lat: lat,
-          lng: lng,
-        },
-      },
-    });
-    await adImgMutation({ id: id, file: file });
-    props.setIsOpen(false);
-  };
+  const { id, coordinates, pictures, adType } = props;
+  const updateAd = useUpdateAd();
 
   const formik = useFormik<AdFormValues>({
     initialValues: {
-      ...props,
+      gender: props.gender,
+      breed: props.breed,
+      petType: props.petType,
+      colors: props.colors,
+      petSize: props.petSize,
       lat: coordinates.lat,
       lng: coordinates.lng,
-      file: pictures.map((item) => new File([item], item)),
+      adType,
+      date: props.date,
+      description: props.description,
+      address: props.address,
+      externalAdLink: props.externalAdLink ?? "",
+      file: [],
     },
-    validationSchema: validationSchema,
-    onSubmit: handleSubmit,
+    validationSchema,
+    onSubmit: ({ lat, lng, file, ...ad }) =>
+      updateAd.mutate(
+        { id, ad: { ...ad, coordinates: { lat, lng } }, files: file },
+        { onSuccess: () => props.setIsOpen(false) },
+      ),
   });
-
-  const isFormPending = isPending || isAdImgPending;
 
   return (
     <Card className="rounded-t-xl border-white border border-solid  shadow-lg">
@@ -82,19 +75,19 @@ export const EditAdForm = (props: EditAdFormProps) => {
           <div>
             <AdInfoSection
               adId={id}
+              authorEmail={props.author?.email}
               adType={adType}
               errors={formik.errors}
               setValue={formik.setFieldValue}
             />
             <AdInfoRow label="Photos:">
               <FileInputMulti
-                onFileSelect={(files) => {
-                  formik.setFieldValue("file", files);
-                }}
-                errors={formik.errors}
+                files={formik.values.file}
+                max={MAX_PICTURES - pictures.length}
+                onFileSelect={(files) => formik.setFieldValue("file", files)}
               />
             </AdInfoRow>
-            <ImageSection pictures={pictures} />
+            <ImageSection adId={id} pictures={pictures} />
             <AdminInfoSection
               onChange={formik.setFieldValue}
               externalAdLink={formik.values.externalAdLink}
@@ -110,7 +103,7 @@ export const EditAdForm = (props: EditAdFormProps) => {
               <p>
                 {coordinates.lat} - {coordinates.lng}
               </p>
-              <p>{address}</p>
+              <p>{props.address}</p>
             </AdInfoRow>
             <DescriptionSection
               onChange={formik.handleChange}
@@ -119,7 +112,7 @@ export const EditAdForm = (props: EditAdFormProps) => {
             />
             <ButtonSection
               setIsOpen={props.setIsOpen}
-              isDiabled={isFormPending}
+              isDiabled={updateAd.isPending}
             />
           </div>
         </form>

@@ -1,42 +1,19 @@
 # DoNogi Moderation
 
-## What is DoNogi Moderation?
+The dashboard used by moderators and administrators to validate ads and manage users.
 
-As name suggests, this app is a moderation app, used by admins to manage Ads and Users. It allows our administrators to make sure your lost pet will make it back to you, and that the ads are all about those cute animals!
+Log in with your email and the 6 digit code you receive. Administrators choose the moderators on the Users page.
 
-## Features
+## Run it
 
-- [ ] Ad managment: add, edit, validate and delete ads on our site
-- [ ] User managment: See our users add count, view their profile, and delete problematic users
-- [ ] Reports: See suspicious activity reported by users and handle the situation!
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
 
-## Running the application
+`npm test` runs the tests, `npm run lint` the linter and `npm run build` the production build.
 
-To run the app, you'll need to:
+## Stack
 
-- `npm i` \
-  install all the dependencies
-- `npm run dev` \
-  run deveplopment server
-- `npm run test` \
-  run tests
-- `npm run snapshot:update` \
-  update snapshot for snapshot tests
-- `npm run build` \
-  build production bundle
-
-## Libraries which are included.
-
-- Lang: Typescript
-- UI Lib: React
-- CSS: Tailwind (utility classes) + SCSS (main styling)
-- Component Library: Shadcn/ui
-- API Request Handling: Axios
-- Asynchronous Data Management: Tanstack Query
-- Client-side Routing: React Router
-- Bundler: Vite
-- Linter: ESLint with custom config
-- Code Formatter: Prettier
-- Unit and Integration Testing : Vitest + RTL
-- Git hooks: Husky
-- Form builder: Formik
+React 19, React Router 7, TanStack Query, Tailwind CSS 4, shadcn/ui, Formik, Vite and Vitest.

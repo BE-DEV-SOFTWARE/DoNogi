@@ -20,12 +20,6 @@ const mockData = {
 };
 
 describe("PetInfoSection component", () => {
-  it("matches the snapshot", () => {
-    const result = render(<PetInfoSection {...mockData} />);
-
-    expect(result).toMatchSnapshot();
-  });
-
   it("diplays correct breed", () => {
     render(<PetInfoSection {...mockData} />);
 

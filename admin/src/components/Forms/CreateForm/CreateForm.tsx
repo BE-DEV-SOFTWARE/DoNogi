@@ -20,10 +20,15 @@ import { PetProfileSection } from "@/components/Forms/components/PetProfileSecti
 import { AdFormValues } from "@/components/Forms/types/AdForm.types";
 import { AddressSection } from "./AddressSection/AddressSection";
 import { FileInputMulti } from "./FileInputMulti/FileInputMulti";
-import { COORDINATES_LAT_RANGE, COORDINATES_LNG_RANGE } from "@/helpers/consts";
-import styles from "./CreateForm.module.scss";
+import {
+  COORDINATES_LAT_RANGE,
+  COORDINATES_LNG_RANGE,
+  MAX_PICTURES,
+} from "@/helpers/consts";
+import styles from "./CreateForm.module.css";
 import { cn } from "@/utils";
-import { ButtonSection } from "./ButtonSection/ButtonSection";
+import { ButtonSection } from "@/components/Forms/components/ButtonSection/ButtonSection";
+import { useCallback } from "react";
 
 const validationSchema = yup.object({
   adType: yup.string().required(),
@@ -34,36 +39,14 @@ const validationSchema = yup.object({
   breed: yup.string().required(),
   date: yup.date(),
   address: yup.string().required(),
-  lat: yup.number().test({
-    name: "is-in-range",
-    skipAbsent: true,
-    test(value, ctx) {
-      if (value) {
-        if (
-          COORDINATES_LAT_RANGE.max < value ||
-          value < COORDINATES_LAT_RANGE.min
-        ) {
-          return ctx.createError();
-        }
-      }
-      return true;
-    },
-  }),
-  lng: yup.number().test({
-    name: "is-in-range",
-    skipAbsent: true,
-    test(value, ctx) {
-      if (value) {
-        if (
-          COORDINATES_LNG_RANGE.max < value ||
-          value < COORDINATES_LNG_RANGE.min
-        ) {
-          return ctx.createError();
-        }
-      }
-      return true;
-    },
-  }),
+  lat: yup
+    .number()
+    .min(COORDINATES_LAT_RANGE.min)
+    .max(COORDINATES_LAT_RANGE.max),
+  lng: yup
+    .number()
+    .min(COORDINATES_LNG_RANGE.min)
+    .max(COORDINATES_LNG_RANGE.max),
   description: yup.string().max(1000),
   externalAdLink: yup.string().nullable(),
   file: yup.array().of(yup.mixed()).min(1).required(),
@@ -100,6 +83,14 @@ export const CreateForm = ({
       onFormSubmit(values);
     },
   });
+
+  const { setValues } = formik;
+  const setAddress = useCallback(
+    (address: string, lat: number, lng: number) => {
+      setValues((values) => ({ ...values, address, lat, lng }));
+    },
+    [setValues],
+  );
 
   return (
     <Card className="rounded-t-xl border-white border border-solid  shadow-lg">
@@ -141,17 +132,15 @@ export const CreateForm = ({
             </span>
             <AdInfoRow label="Photos:">
               <FileInputMulti
-                onFileSelect={(files) => {
-                  formik.setFieldValue("file", files);
-                }}
-                errors={formik.errors}
+                files={formik.values.file}
+                max={MAX_PICTURES}
+                onFileSelect={(files) => formik.setFieldValue("file", files)}
+                error={formik.errors.file as string | undefined}
               />
             </AdInfoRow>
             <AddressSection
-              values={formik.values}
-              errors={formik.errors}
-              setValue={formik.setFieldValue}
-              validateField={formik.validateField}
+              onChange={setAddress}
+              hasError={Boolean(formik.errors.lat || formik.errors.lng)}
             />
           </div>
           <div className="flex flex-col gap-8">

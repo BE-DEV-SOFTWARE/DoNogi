@@ -9,7 +9,7 @@ export const ImageSection = ({ pictures }: ImageSectionProps) => {
         <img
           alt="image of the lost pet"
           src={picUrl}
-          className="w-[5.90625rem] h-[7.875rem] border-black border-solid border rounded-xl"
+          className="w-[5.90625rem] h-31.5 border-black border-solid border rounded-xl"
           key={picUrl}
         />
       ))}

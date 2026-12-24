@@ -1,22 +1,14 @@
-import { useDeleteAd } from "@/api/apiHooks/useDeleteAd";
-import { useVerifyAd } from "@/api/apiHooks/useVerifyAd";
+import { useArchiveAd, useUnverifiedAds, useVerifyAd } from "@/api/hooks";
 import { AdInfoCard } from "@/components/AdInfoCard/AdInfoCard";
 import { LoaderWithOverlay } from "@/components/LoaderWithOverlay/LoaderWithOverlay";
 import { CreateAdModal } from "@/components/Modal/CreateAdModal/CreateAdModal";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { ValidationBtnSet } from "./components/ValidationBtnSet/ValidationBtnSet";
-import { useUnverifiedAds } from "@/api/apiHooks/useUnverifiedAds";
 
 export const ValidationPage = () => {
-  const { mutateAsync: mutateVerifyAd, isPending: isAdVerifyPending } =
-    useVerifyAd();
-
-  const { mutateAsync: mutateDeleteAd, isPending: isAdDeletePending } =
-    useDeleteAd();
-
+  const verifyAd = useVerifyAd();
+  const archiveAd = useArchiveAd();
   const { data, isLoading } = useUnverifiedAds();
-
-  const isMutationPending = isAdVerifyPending || isAdDeletePending;
 
   return (
     <>
@@ -24,17 +16,22 @@ export const ValidationPage = () => {
         <PageHeader>Validation</PageHeader>
         <CreateAdModal />
       </div>
-      <div className="p-0 m-0 w-full h-full min-h-[80vh] flex flex-col justify-center gap-8">
+      <div className="p-0 m-0 w-full flex flex-col gap-8">
         {data?.map((item) => (
           <AdInfoCard key={item.id} {...item}>
             <ValidationBtnSet
-              onAcceptClick={() => mutateVerifyAd(item.id)}
-              onRefuseClick={() => mutateDeleteAd(item.id)}
-              disabled={isMutationPending}
+              onAcceptClick={() => verifyAd.mutate(item.id)}
+              onRefuseClick={() => archiveAd.mutate(item.id)}
+              disabled={verifyAd.isPending || archiveAd.isPending}
               adData={item}
             />
           </AdInfoCard>
         ))}
+        {data?.length === 0 ? (
+          <p className="text-xl text-(--brown-dark)">
+            No ads are waiting for validation.
+          </p>
+        ) : null}
         {isLoading ? <LoaderWithOverlay /> : null}
       </div>
     </>

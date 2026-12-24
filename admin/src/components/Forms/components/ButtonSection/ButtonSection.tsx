@@ -15,14 +15,14 @@ export const ButtonSection = ({ isDiabled, setIsOpen }: ButtonSectionProps) => {
             setIsOpen(false);
           }}
           variant="secondary"
-          className="mx-2 w-[21.5625rem] h-[3.875rem] text-xl text-[--brown-dark] font-medium"
+          className="mx-2 w-86.25 h-15.5 text-xl text-(--brown-dark) font-medium"
         >
           Close
         </Button>
       </DialogClose>
       <Button
         variant="secondary"
-        className=" w-1/2 h-[3.875rem] text-xl text-white bg-gradient-to-r from-[#9d3c27] to-[#e28800]"
+        className=" w-1/2 h-15.5 text-xl text-white bg-linear-to-r from-[#9d3c27] to-[#e28800]"
         type="submit"
         disabled={isDiabled}
       >

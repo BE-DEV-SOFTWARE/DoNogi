@@ -24,8 +24,8 @@ import {
   PetType,
 } from "@/helpers/enums";
 import { FormikErrors } from "formik";
-import { useEffect, useState } from "react";
-import "./PetProfileSection.module.scss";
+import { useEffect } from "react";
+import "./PetProfileSection.module.css";
 import { FieldError } from "@/components/Forms/components/FieldError/FieldError";
 import { AdFormValues } from "@/components/Forms/types/AdForm.types";
 
@@ -43,7 +43,7 @@ export const PetProfileSection = ({
   values,
   errors,
 }: PetProfileSectionProps) => {
-  const [colors, setColors] = useState<PetColor[]>([]);
+  const colors = values?.colors ?? [];
   const onCheckedChange = (type: PetColor) => {
     if (values?.colors && setValue) {
       if (!values?.colors.includes(type)) {
@@ -81,12 +81,6 @@ export const PetProfileSection = ({
     }
   }, [setValue, values?.petType]);
 
-  useEffect(() => {
-    if (values) {
-      setColors(values.colors);
-    }
-  }, [values]);
-
   return (
     <>
       <div className="text-[#9D3C27] uppercase tracking-[0.5rem] ">
@@ -100,7 +94,7 @@ export const PetProfileSection = ({
             value={values?.petType}
             onValueChange={(val) => setValue && setValue("petType", val)}
           >
-            <SelectTrigger className="h-[3.5rem]">
+            <SelectTrigger className="h-14">
               <SelectValue placeholder="Choose pet's type" />
             </SelectTrigger>
             <SelectContent>
@@ -120,7 +114,7 @@ export const PetProfileSection = ({
             value={values?.gender}
             onValueChange={(val) => setValue && setValue("gender", val)}
           >
-            <SelectTrigger className="h-[3.5rem]">
+            <SelectTrigger className="h-14">
               <SelectValue placeholder="Choose pet's gender" />
             </SelectTrigger>
             <SelectContent>
@@ -138,7 +132,7 @@ export const PetProfileSection = ({
           {errors?.colors ? <FieldError error={errors.colors} /> : null}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button className="h-[3.5rem] w-full" variant="outline">
+              <Button className="h-14 w-full" variant="outline">
                 {colors.length ? (
                   colors.join(" ")
                 ) : (
@@ -166,7 +160,7 @@ export const PetProfileSection = ({
             value={values?.petSize}
             onValueChange={(val) => setValue && setValue("petSize", val)}
           >
-            <SelectTrigger className="h-[3.5rem]">
+            <SelectTrigger className="h-14">
               <SelectValue placeholder="Choose pet's size" />
             </SelectTrigger>
             <SelectContent>
@@ -190,7 +184,7 @@ export const PetProfileSection = ({
             onValueChange={(val) => setBreedValue(val)}
             value={values?.breed}
           >
-            <SelectTrigger className="h-[3.5rem]">
+            <SelectTrigger className="h-14">
               <SelectValue placeholder="Choose pet's breed" />
             </SelectTrigger>
             <SelectContent>

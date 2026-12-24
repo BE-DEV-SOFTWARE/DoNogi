@@ -1,4 +1,4 @@
-import { AdDTO } from "@/api/requests/types/get.types";
+import { AdDTO } from "@/api/types";
 import { Table, TableBody } from "@/components/Table/Table";
 import { NoRecords } from "@/pages/UsersTablePage/components/UsersTable/NoRecords/NoRecords";
 import { AdsTableHeader } from "./AdsTableHeader/AdsTableHeader";

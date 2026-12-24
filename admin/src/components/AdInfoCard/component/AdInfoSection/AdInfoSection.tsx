@@ -1,7 +1,7 @@
 import { AdInfoRow } from "@/components/AdInfoRow/AdInfoRow";
 import { Tag } from "@/components/Tag/Tag";
 import { AdType } from "@/helpers/enums";
-import styles from "./AdInfoSection.module.scss";
+import styles from "./AdInfoSection.module.css";
 
 interface AdInfoSectionProps {
   id: string;
@@ -10,14 +10,12 @@ interface AdInfoSectionProps {
     email: string;
     username: string;
   };
-  validatedBy?: string;
   adType: AdType;
 }
 
 export const AdInfoSection = ({
   id,
   userPosted,
-  validatedBy,
   adType,
 }: AdInfoSectionProps) => {
   return (
@@ -28,11 +26,6 @@ export const AdInfoSection = ({
       <AdInfoRow label="Posted by:">
         <p className={styles.textGradient}>{userPosted?.email || "MISSING"}</p>
       </AdInfoRow>
-      {validatedBy ? (
-        <AdInfoRow label="Validated by:">
-          <p>{validatedBy}</p>
-        </AdInfoRow>
-      ) : null}
       <AdInfoRow label="Looking for:">
         {adType === AdType.LostMyPet ? <Tag text="pet" /> : null}
         {adType === AdType.FoundAPet ? <Tag text="owner" /> : null}

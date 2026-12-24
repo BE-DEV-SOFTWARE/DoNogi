@@ -21,9 +21,7 @@ export const DatePicker = ({ onChange, value }: DatePickerProps) => {
       <PopoverTrigger asChild>
         <Button
           variant={"outline"}
-          className={cn(
-            "justify-start text-left font-normal h-[3.5rem] w-full",
-          )}
+          className={cn("justify-start text-left font-normal h-14 w-full")}
         >
           <CalendarIcon className="mr-4 h-4 w-4" />
           {format(value, "PPP")}
@@ -33,8 +31,10 @@ export const DatePicker = ({ onChange, value }: DatePickerProps) => {
         <Calendar
           mode="single"
           selected={value}
-          onSelect={(e) => onChange && onChange(e)}
-          initialFocus
+          onSelect={onChange}
+          required
+          defaultMonth={value}
+          autoFocus
           disabled={[{ after: new Date() }]}
         />
       </PopoverContent>
