@@ -8,7 +8,6 @@
 import Foundation
 
 enum Role: String, Decodable {
-    case visitor
     case user
     case moderator
     case admin

@@ -1,69 +1,40 @@
 package com.bereydev.donogi.data.network
 
 import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
+import com.google.gson.JsonElement
+import com.google.gson.JsonParseException
 import retrofit2.Response
 
 fun <T> Response<T>.checkError(): T {
-    val error = errorOrNull()
-    return if (error != null) {
-        throw error
-    } else {
-        this.body()!!
+    checkSuccess()
+    return body() ?: throw DataLoadingException("Response body was null")
+}
+
+/** For the endpoints that answer without a body */
+fun Response<*>.checkSuccess() {
+    errorOrNull()?.let { throw it }
+}
+
+fun Response<*>.errorOrNull(): Throwable? {
+    if (isSuccessful) return null
+    val message = errorMessage() ?: "Response was not successful: ${code()}"
+    return when (code()) {
+        401 -> AuthException(message)
+        400 -> BadRequestException(message)
+        else -> DataLoadingException(message)
     }
 }
 
-fun <T> Response<T>.errorOrNull(ignoreBody: Boolean = false): Throwable? {
-    if(!this.isSuccessful) {
-        val type = object : TypeToken<ErrorResponse>() {}.type
-        val errorResponse: ErrorResponse? = Gson().fromJson(this.errorBody()?.charStream(), type)
-        return when {
-            errorResponse != null -> when (errorResponse.statusCode) {
-                401 -> AuthException(errorResponse.message ?: "")
-                400 -> BadRequestException(errorResponse.message ?: "")
-                else -> DataLoadingException(
-                    message = errorResponse.errors?.gender
-                        ?: errorResponse.errors?.breed
-                        ?: errorResponse.errors?.petType
-                        ?: errorResponse.errors?.pictures
-                        ?: errorResponse.errors?.petSize
-                        ?: errorResponse.errors?.colors
-                        ?: errorResponse.errors?.coordinates
-                        ?: errorResponse.errors?.description
-                        ?: errorResponse.errors?.address
-                        ?: errorResponse.message
-                        ?: "Parameter missing error"
-                )
-            }
-
-            !this.isSuccessful ->
-                DataLoadingException("Response was not successful: " + this.raw().code)
-
-            !ignoreBody && this.raw().body == null ->
-                DataLoadingException("Response body was null")
-
-            else ->
-                null
-        }
-    } else {
-        return null
+private fun Response<*>.errorMessage(): String? {
+    val detail = try {
+        Gson().fromJson(errorBody()?.charStream(), ErrorResponse::class.java)?.detail
+    } catch (e: JsonParseException) {
+        null
     }
+    // A text for the errors written by the API, a list for the invalid fields
+    return detail?.takeIf { it.isJsonPrimitive }?.asString
 }
 
 data class ErrorResponse(
-    val statusCode: Int,
-    val message: String? = null,
-    val errors: Error? = null
-)
-
-data class Error(
-    val gender: String? = null,
-    val breed: String? = null,
-    val petType: String? = null,
-    val pictures: String? = null,
-    val petSize: String? = null,
-    val colors: String? = null,
-    val coordinates: String? = null,
-    val description: String? = null,
-    val address: String? = null
+    val detail: JsonElement? = null
 )

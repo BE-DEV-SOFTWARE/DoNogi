@@ -8,28 +8,20 @@
 import Foundation
 
 struct AuthService {
-    func registerUser(userIn: UserCreate) async throws -> LoginResponse {
-        let request = try NetworkManager.shared.createRequest(endpoint: "auth/email/register", method: .post, payload: userIn)
-        return try await NetworkManager.shared.fetchJSON(request: request)
+    /// Sends a 6 digit code by email. It works the same to register and to log in.
+    func requestCode(_ codeRequest: CodeRequest) async throws {
+        let request = try NetworkManager.shared.createRequest(endpoint: "auth/otp/request", method: .post, payload: codeRequest)
+        try await NetworkManager.shared.fetch(request: request, withoutAuth: true)
     }
     
-    func registerVisitorUser() async throws ->  LoginResponse {
-        let request = try NetworkManager.shared.createRequest(endpoint: "auth/visitor", method: .post, payload: VisitorCreate())
-        return try await NetworkManager.shared.fetchJSON(request: request)
-    }
-    
-    func login(credentials: LoginCredentials) async throws -> LoginResponse {
-        let request = try NetworkManager.shared.createRequest(endpoint: "auth/email/login", method: .post, payload: credentials)
-        return try await NetworkManager.shared.fetchJSON(request: request)
-    }
-    
-    func logout() async throws {
-        let request = try NetworkManager.shared.createRequest(endpoint: "auth/logout", method: .post)
-        return try await NetworkManager.shared.fetch(request: request)
+    /// Logs in with the code. The account is created the first time.
+    func verifyCode(_ codeVerification: CodeVerification) async throws -> LoginResponse {
+        let request = try NetworkManager.shared.createRequest(endpoint: "auth/otp/verify", method: .post, payload: codeVerification)
+        return try await NetworkManager.shared.fetchJSON(request: request, withoutAuth: true)
     }
     
     func refresh(refreshBody: RefreshBody) async throws -> LoginResponse {
         let request = try NetworkManager.shared.createRequest(endpoint: "auth/refresh", method: .post, payload: refreshBody)
-        return try await NetworkManager.shared.fetchJSON(request: request)
+        return try await NetworkManager.shared.fetchJSON(request: request, withoutAuth: true)
     }
 }

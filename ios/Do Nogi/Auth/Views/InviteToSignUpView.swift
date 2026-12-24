@@ -10,9 +10,7 @@ import SwiftUI
 struct InviteToSignUpView: View {
     @Environment(\.dismiss) private var dismiss
     var inviteViewType: InviteViewType
-    @State private var isShowingSignUpView = false
-    @State private var isShowingSignInView = false
-    @State var viewFromAccountView = true
+    @State private var isShowingAuthView = false
     
     private var backgroundImage: Image {
         if ScreenSize.isHeightLessThan670 {
@@ -62,11 +60,8 @@ struct InviteToSignUpView: View {
                 .frame(maxHeight: .infinity, alignment: .center)
                 .padding(.horizontal)
                 .padding(.bottom)
-            .fullScreenCover(isPresented: $isShowingSignInView) {
-                UserAuthView(mode: .signIn, openedFromInviteToSugnUpView: true)
-            }
-            .fullScreenCover(isPresented: $isShowingSignUpView) {
-                UserAuthView(mode: .signUp, openedFromInviteToSugnUpView: true)
+            .fullScreenCover(isPresented: $isShowingAuthView) {
+                UserAuthView()
             }
         }
         
@@ -81,8 +76,6 @@ struct InviteToSignUpView: View {
                     Text("If you want to see this page, you need first to log in or create an account.")
                         .foregroundColor(.regularGray)
                         .frame(height: 46)
-                    Text("In case you want to reactivate a deleted account you can simply login again.")
-                        .foregroundStyle(LinearGradient.lightBrown)
                 }
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -93,23 +86,10 @@ struct InviteToSignUpView: View {
         
         @ViewBuilder
         private func Buttons() -> some View {
-            VStack(spacing: 16) {
-                Button {
-                    isShowingSignUpView.toggle()
-                } label: {
-                    Text("Create account")
-                        .font(.poppinsSemiBold(size: 20))
-                }
-                .buttonStyle(Primary())
-                Button {
-                    isShowingSignInView.toggle()
-                } label: {
-                    Text("Login")
-                        .font(.poppinsSemiBold(size: 20))
-                        .foregroundStyle(LinearGradient.lightBrown)
-                }
-                .buttonStyle(Primary(isGradient: false))
+            Button("Log in or sign up") {
+                isShowingAuthView = true
             }
+            .buttonStyle(Primary())
         }
  
 }

@@ -71,9 +71,10 @@ struct Ad: Identifiable, Hashable, Decodable {
 }
 
 struct Author: Hashable, Decodable {
+    var id: UUID
     var username: String
     
-    static let defaultValue = Author(username: "exampleUserName88")
+    static let defaultValue = Author(id: UUID(), username: "exampleUserName88")
 }
 
 struct AdFilter: Encodable {

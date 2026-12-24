@@ -50,16 +50,8 @@ data class EmptyConversationDto(
     val id: String,
     @SerializedName("advertisementId")
     val advertisementId: String,
-    @SerializedName("conversationAuthorId")
-    val conversationAuthorId: String,
-    @SerializedName("conversationReceiverId")
-    val conversationReceiverId: String,
     @SerializedName("createdAt")
-    val createdAt: String,
-    @SerializedName("updatedAt")
-    val updatedAt: String,
-    @SerializedName("deletedAt")
-    val deletedAt: String? = null
+    val createdAt: String
 )
 
 //enum class MessageType {

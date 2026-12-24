@@ -78,7 +78,6 @@ fun PrivacySettingsScreen(
     onEmailToggle: (Boolean) -> Unit,
     onDeleteAccountClick: () -> Unit,
     onAccountDeleted: () -> Unit,
-    onCreateAccountClick: () -> Unit,
     onLoginClick: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -97,7 +96,6 @@ fun PrivacySettingsScreen(
         showAuthError = state.isUserLoggedIn.not(),
         showLoading = state.isLoading,
         onLoginClick = onLoginClick,
-        onCreateAccountClick = onCreateAccountClick
     ) {
         Box(
             modifier = Modifier.fillMaxWidth()
@@ -354,7 +352,6 @@ fun PrivacySettingsScreenPreview() {
             onEmailToggle = {},
             onDeleteAccountClick = {},
             onAccountDeleted = {},
-            onCreateAccountClick = {},
             onLoginClick = {}
         )
     }

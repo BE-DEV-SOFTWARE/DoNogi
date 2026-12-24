@@ -21,7 +21,7 @@ struct PetListHome: View {
     }
     
     var body: some View {
-        AuthenticatedView(role: .visitor) { _ in
+        Group {
             LazyVStack {
                 if let perfectMatchAds = petAdVM.perfectMatchAds {
                     if perfectMatchAds.isEmpty {

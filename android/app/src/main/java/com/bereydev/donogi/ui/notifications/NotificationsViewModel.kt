@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.bereydev.donogi.data.domain.model.Mocks.advertisement
 import com.bereydev.donogi.data.domain.model.NotifiedAdvertisement
 import com.bereydev.donogi.data.network.AuthException
-import com.bereydev.donogi.data.repository.AuthRepository
 import com.bereydev.donogi.data.repository.NotifiedAdsRepository
 import com.bereydev.donogi.data.repository.UserRepository
 import com.bereydev.donogi.utils.TimeFormatter
@@ -21,7 +20,6 @@ import javax.inject.Inject
 
 @HiltViewModel
 class NotificationsViewModel @Inject constructor(
-    private val authRepository: AuthRepository,
     private val userRepository: UserRepository,
     private val notifiedAdsRepository: NotifiedAdsRepository,
     private val timeFormatter: TimeFormatter
@@ -46,7 +44,6 @@ class NotificationsViewModel @Inject constructor(
         }
         viewModelScope.launch {
             suspendRunCatching {
-                authRepository.loginAnonymousSuper()
                 _state.update {
                     it.copy(
                         isUserLoggedIn = userRepository.fetchUser().isUser()

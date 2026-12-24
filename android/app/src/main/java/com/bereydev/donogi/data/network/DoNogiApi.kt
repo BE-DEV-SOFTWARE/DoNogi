@@ -3,17 +3,13 @@ package com.bereydev.donogi.data.network
 import com.bereydev.donogi.data.network.model.AdvertisementDto
 import com.bereydev.donogi.data.network.model.AdvertisementPaginationResponseDto
 import com.bereydev.donogi.data.network.model.AdvertisementRequestDto
-import com.bereydev.donogi.data.network.model.CreateUserRequestDto
 import com.bereydev.donogi.data.network.model.NotifiedAdvertisementDto
 import com.bereydev.donogi.data.network.model.UpdateUserDto
-import com.bereydev.donogi.data.network.model.UpdateUserLanguageDto
 import com.bereydev.donogi.data.network.model.UserDto
-import com.bereydev.donogi.data.network.model.UserLanguageDto
-import com.bereydev.donogi.data.network.model.auth.LoginRequest
+import com.bereydev.donogi.data.network.model.auth.CodeRequest
+import com.bereydev.donogi.data.network.model.auth.CodeVerificationRequest
 import com.bereydev.donogi.data.network.model.auth.LoginResponse
 import com.bereydev.donogi.data.network.model.auth.RefreshTokenRequest
-import com.bereydev.donogi.data.network.model.auth.RegisterRequest
-import com.bereydev.donogi.data.network.model.auth.RegisterResponse
 import com.bereydev.donogi.data.network.model.chat.ConversationDto
 import com.bereydev.donogi.data.network.model.chat.ConversationListDto
 import com.bereydev.donogi.data.network.model.chat.EmptyConversationDto
@@ -89,7 +85,7 @@ interface DoNogiApi {
         @Path("id") id: String,
     ) : Response<AdvertisementDto>
 
-    @DELETE("users/archive")
+    @DELETE("users/me")
     suspend fun deleteUser() : Response<Unit>
 
     @GET("users/me")
@@ -100,36 +96,21 @@ interface DoNogiApi {
         @Body updateUserDto: UpdateUserDto
     ) : Response<UserDto>
 
-    @PUT("users/me/language")
-    suspend fun updateUserLanguage(
-        @Body updateUserDto: UpdateUserLanguageDto
-    ) : Response<UserLanguageDto>
-
-    @GET("utils/generate-unique-username")
-    suspend fun generateUniqueUsername(): Response<String>
-
     // AUTH SECTION
-    @POST("auth/visitor")
-    suspend fun authCreateUser(
-        @Body createUserRequestDto: CreateUserRequestDto
+    @POST("auth/otp/request")
+    suspend fun requestCode(
+        @Body codeRequest: CodeRequest
+    ): Response<Unit>
+
+    @POST("auth/otp/verify")
+    suspend fun verifyCode(
+        @Body codeVerificationRequest: CodeVerificationRequest
     ): Response<LoginResponse>
 
     @POST("auth/refresh")
     suspend fun refreshToken(
         @Body refreshToken: RefreshTokenRequest
     ): Response<LoginResponse>
-    @POST("auth/email/login")
-    suspend fun loginWithEmail(
-        @Body loginRequest: LoginRequest
-    ): Response<LoginResponse>
-
-    @POST("auth/email/register")
-    suspend fun registerWithEmail(
-        @Body registerRequest: RegisterRequest
-    ): Response<RegisterResponse>
-
-    @POST("auth/logout")
-    suspend fun logout(): Response<Unit>
 
     // CHAT SECTION
     @POST("conversations/{id}")

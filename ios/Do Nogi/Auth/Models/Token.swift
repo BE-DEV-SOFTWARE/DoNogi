@@ -5,7 +5,7 @@
 //  Created by Szymon Wnuk on 06/09/2023.
 //
 
-import UIKit
+import Foundation
 
 struct Token: Decodable {
     private static let type = "Bearer"
@@ -19,15 +19,20 @@ struct Token: Decodable {
 
 extension Token {
     init(from loginResponse: LoginResponse) {
-        self.token = loginResponse.token
+        self.token = loginResponse.accessToken
         self.refreshToken = loginResponse.refreshToken
     }
 }
 
-struct LoginCredentials: Encodable {
-    var email: String?
-    var password: String?
-    let deviceId: String = UIDevice.current.identifierForVendor!.uuidString
+struct CodeRequest: Encodable {
+    var email: String
+    var language: Language
+}
+
+struct CodeVerification: Encodable {
+    var email: String
+    var code: String
+    var language: Language
 }
 
 struct RefreshBody: Encodable {
@@ -35,8 +40,7 @@ struct RefreshBody: Encodable {
 }
 
 struct LoginResponse: Decodable {
-    var token: String
+    var accessToken: String
     var refreshToken: String
-    var tokenExpiresAt: Date
     var user: User
 }

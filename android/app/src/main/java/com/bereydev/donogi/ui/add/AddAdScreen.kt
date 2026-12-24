@@ -133,7 +133,6 @@ fun AddAdScreen(
                     }
                 )
                 4 -> {
-                    onEvent(AddAdEvent.OnNearlyOnLastStep)
                     DetailsPage(
                         detailsText = state.description,
                         onDetailsTextChange = {

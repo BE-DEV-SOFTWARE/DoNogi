@@ -128,7 +128,7 @@ data class AdvertisementState(
     val currentUser: User? = null,
     val advertisement: Advertisement = Advertisement.empty
 ) {
-    val isCurrentUserOwner = currentUser?.username == advertisement.author?.username
+    val isCurrentUserOwner = currentUser?.isUser() == true && currentUser.id == advertisement.author?.id
 }
 
 sealed interface AdvertisementEvent {

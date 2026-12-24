@@ -4,35 +4,21 @@ data class User(
     val id: String,
     val email: String? = null,
     val username: String? = null,
-    val provider: Provider? = null,
-    val socialId: String? = null,
-    val banned: Boolean? = null,
     val role: UserRole? = null,
-    val language: Language? = null,
-    val statusInfo: StatusInfo? = null,
-    val createdDate: String? = null,
-    val updatedDate: String? = null,
-    val lastLoginDate: String? = null,
-    val deletedDate: String? = null,
-    val deviceId: String? = null,
-    val osVersion: String? = null
+    val language: Language? = null
 ) {
-    fun isVisitor() = role == UserRole.Visitor
-    fun isUser() = role == UserRole.User
+    /** False for a [Guest], who can browse the ads without an account */
+    fun isUser() = this != Guest
+
+    companion object {
+        val Guest = User(id = "")
+    }
 }
 
 enum class UserRole {
-    Visitor, User, Admin;
-}
-
-enum class Provider {
-    Email, Facebook, Google, Apple
+    User, Moderator, Admin;
 }
 
 enum class Language {
     PL, EN
-}
-
-enum class StatusInfo {
-    Active, Inactive
 }

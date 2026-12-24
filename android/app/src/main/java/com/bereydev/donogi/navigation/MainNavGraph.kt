@@ -15,11 +15,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.core.app.ActivityCompat.finishAffinity
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Lifecycle.State.RESUMED
@@ -28,7 +26,6 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.bereydev.donogi.BuildConfig
 import com.bereydev.donogi.R
 import com.bereydev.donogi.ui.advertisement.AdvertisementEvent
 import com.bereydev.donogi.ui.advertisement.AdvertisementScreen
@@ -38,9 +35,6 @@ import com.bereydev.donogi.ui.advertisement.EditAdEvent
 import com.bereydev.donogi.ui.advertisement.EditAdScreen
 import com.bereydev.donogi.ui.advertisement.EditAdvertisementViewModel
 import com.bereydev.donogi.ui.advertisement.EditAdvertisementViewModelEvent
-import com.bereydev.donogi.ui.agreements.AgreementsScreen
-import com.bereydev.donogi.ui.agreements.AgreementsViewModel
-import com.bereydev.donogi.ui.agreements.AgreementsViewModelEvent.OnAgreementsSaved
 import com.bereydev.donogi.ui.common.components.AnimatedTransitionDialog
 import com.bereydev.donogi.ui.common.screens.MaintenanceScreen
 import com.bereydev.donogi.ui.common.screens.UpdateScreen
@@ -55,8 +49,6 @@ import com.bereydev.donogi.ui.splash.SplashEvent
 import com.bereydev.donogi.ui.splash.SplashScreen
 import com.bereydev.donogi.ui.splash.SplashViewModel
 import com.bereydev.donogi.ui.splash.SplashViewModelEvent
-import com.bereydev.donogi.utils.findActivity
-import com.bereydev.donogi.utils.openBrowser
 import com.google.android.gms.maps.model.LatLng
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -111,12 +103,6 @@ fun MainNavGraph(
                                 launchSingleTop = true
                             }
                         }
-                        SplashViewModelEvent.OpenAgreements -> {
-                            navController.navigate(Screen.Agreements.route) {
-                                popUpTo(Screen.Splash.route)
-                                launchSingleTop = true
-                            }
-                        }
                     }
                 }.launchIn(CoroutineScope(Dispatchers.Main.immediate))
             }
@@ -126,41 +112,8 @@ fun MainNavGraph(
             )
         }
 
-        signUpNavGraph(navController, snackbarHostState)
+        signInNavGraph(navController)
         bottomBarNavGraph(navController, snackbarHostState, closeAppCallback)
-
-        composable(route = Screen.Agreements.route) {
-            
-            val agreementsViewModel = hiltViewModel<AgreementsViewModel>()
-
-            LaunchedEffect(key1 = agreementsViewModel.events) {
-                agreementsViewModel.events.onEach { event ->
-                    when (event) {
-                        OnAgreementsSaved -> {
-                            navController.navigate(ROUTE_HOME) {
-                                popUpTo(Screen.Agreements.route)
-                                launchSingleTop = true
-                            }
-                        }
-                    }
-                }.launchIn(CoroutineScope(Dispatchers.Main.immediate))
-            }
-
-            val context = LocalContext.current
-
-            AgreementsScreen(
-                onEvent = agreementsViewModel::onEvent,
-                onTermsAndConditionsClick = {
-                    context.openBrowser(BuildConfig.TERMS_AND_CONDITIONS_URL)
-                },
-                onPrivacyPolicyClick = {
-                    context.openBrowser(BuildConfig.PRIVACY_POLICY_URL)
-                },
-                onRejectClick = {
-                    finishAffinity(context.findActivity())
-                }
-            )
-        }
 
         composable(route = Screen.SelectBreed.route) {
 

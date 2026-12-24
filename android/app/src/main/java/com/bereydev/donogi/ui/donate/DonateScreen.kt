@@ -79,7 +79,7 @@ import com.stripe.android.paymentsheet.rememberPaymentSheet
 
 private fun presentPaymentSheet(
     paymentSheet: PaymentSheet,
-    customerConfig: PaymentSheet.CustomerConfiguration,
+    customerConfig: PaymentSheet.CustomerConfiguration?,
     paymentIntentClientSecret: String
 ) {
     paymentSheet.presentWithPaymentIntent(
@@ -127,17 +127,20 @@ fun DonateScreen(
     LaunchedEffect(state.paymentInfo) {
         state.paymentInfo?.let { paymentInfo ->
             paymentIntentClientSecret = paymentInfo.paymentIntent
-            customerConfig = PaymentSheet.CustomerConfiguration(
-                id = paymentInfo.customerId,
-                ephemeralKeySecret = paymentInfo.ephemeralKey
-            )
+            // Without an account, Stripe does not remember the card
+            customerConfig = if (paymentInfo.customerId != null && paymentInfo.ephemeralKey != null) {
+                PaymentSheet.CustomerConfiguration(
+                    id = paymentInfo.customerId,
+                    ephemeralKeySecret = paymentInfo.ephemeralKey
+                )
+            } else null
 
             val publishableKey = paymentInfo.publishableKey
             PaymentConfiguration.init(context, publishableKey)
 
             val currentConfig = customerConfig
             val currentClientSecret = paymentIntentClientSecret
-            if (currentConfig != null && currentClientSecret != null) {
+            if (currentClientSecret != null) {
                 presentPaymentSheet(paymentSheet, currentConfig, currentClientSecret)
             }
         }

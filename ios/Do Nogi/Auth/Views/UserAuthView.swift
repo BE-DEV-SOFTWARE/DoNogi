@@ -6,68 +6,51 @@
 //
 
 import SwiftUI
-import AuthNinja
 
-enum UserAuthViewMode {
-    case signIn
-    case signUp
-    case authOptions
-}
-
+/// Log in or register with a 6 digit code sent by email
 struct UserAuthView: View {
+    private enum Step {
+        case email
+        case code
+    }
+    
+    private static let codeLength = 6
+    
     @EnvironmentObject private var userVM: UserViewModel
     @EnvironmentObject private var errorVM: ErrorViewModel
     @Environment(\.dismiss) private var dismiss
     @StateObject private var emailObj = EmailValidationObject()
-    @StateObject private var passObj = PasswordValidationObject()
+    @State private var step: Step = .email
+    @State private var code = ""
     @State private var isLoading = false
-    @State var mode: UserAuthViewMode
-    @State var userSubmittedForm = false
-    @State var openedFromInviteToSugnUpView = false
+    @State private var userSubmittedForm = false
+    
     private var isDisabled: Bool {
-        emailObj.email.isEmpty || passObj.value.isEmpty
-    }
-    private var subtitle: LocalizedStringKey? {
-        switch mode {
-        case .signIn, .authOptions:
-            "Login to publish your lost pet ad"
-        case .signUp:
-            "You need to **create an account** to publish an ad of lost pet."
+        switch step {
+        case .email:
+            emailObj.email.isEmpty
+        case .code:
+            code.count != Self.codeLength
         }
     }
     
-    private var navTitle: LocalizedStringKey {
-        switch mode {
-        case .signIn:
-            "Sign in"
-        case .signUp, .authOptions:
-            "Sign up"
-        }
-    }
-    
-    private var continueButtonText: LocalizedStringKey {
-        switch mode {
-        case .signIn:
-            "Log in"
-        case .signUp:
-            "Create my account"
-        case .authOptions:
-            //Option not available at the moment
-            "Continue"
+    private var subtitle: LocalizedStringKey {
+        switch step {
+        case .email:
+            "Your email is enough: we will send you a code. No password needed."
+        case .code:
+            "Enter the 6 digit code sent to \(emailObj.email)"
         }
     }
     
     var body: some View {
         AdvertisementLayout(
-            navTitle: navTitle,
+            navTitle: "Log in",
             subtitle: subtitle,
             content: AuthForm,
             continueButton: ContinueButton,
-            closeAction: {
-                if openedFromInviteToSugnUpView {
-                    dismiss()
-                }
-            }, background: AnyView(
+            closeAction: { dismiss() },
+            background: AnyView(
                 //Do not put Background in a ViewBuilder (dog image disappears for some reason)
                 BackgroundGradient()
                     .overlay(
@@ -91,145 +74,119 @@ struct UserAuthView: View {
     
     @ViewBuilder
     private func AuthForm() -> some View {
-        VStack {
-            VStack(alignment:.leading ,spacing: 20) {
-                VStack(alignment:.leading ,spacing: 10) {
-                    EmailField(email: $emailObj.email)
-                        .textFieldStyle(SolidTextFieldStyle(fontSize: 16, font: .poppinsRegular(size: 16), isOverlayed: false, paddingHorizontal: 24, paddingVertical: 14, cornerRadius: 100))
-                        .foregroundColor(.regularGray)
-                        .overlay {
-                            if !emailObj.error.isEmpty && userSubmittedForm {
-                                RoundedRectangle(cornerRadius: 100)
-                                    .stroke(.red, lineWidth: 1)
-                            }
-                        }
-                        .regularShadow(color: .darkBeige.opacity(0.21))
-                    
-                    if !emailObj.error.isEmpty && userSubmittedForm {
-                        Text(LocalizedStringKey(emailObj.error))
-                            .foregroundColor(.red)
-                    }
-                }
-                
-                VStack(alignment:.leading ,spacing: 10) {
-                    PasswordTextField(password: $passObj.value)
-                        .textFieldStyle(SolidTextFieldStyle(fontSize: 16, font: .poppinsRegular(size: 16), isOverlayed: false, paddingHorizontal: 24, paddingVertical: 14, cornerRadius: 100))
-                        .foregroundColor(.regularGray)
-                        .overlay {
-                            if !passObj.error.isEmpty && userSubmittedForm {
-                                RoundedRectangle(cornerRadius: 100)
-                                    .stroke(.red, lineWidth: 1)
-                            }
-                        }
-                        .regularShadow(color: .darkBeige.opacity(0.21))
-                    
-                    if !passObj.error.isEmpty && userSubmittedForm {
-                        Text(LocalizedStringKey(passObj.error))
-                            .foregroundColor(.red)
-                    }
-                }
-                switch mode {
-                case .signIn, .signUp:
-                    ChangeModeButton()
-                case .authOptions:
-                    //Option to be added in a future version when SSO is activate
-                    EmptyView()
-                }
+        VStack(alignment: .leading, spacing: 20) {
+            switch step {
+            case .email:
+                EmailInput()
+            case .code:
+                CodeInput()
             }
         }
     }
     
     @ViewBuilder
-    private func ChangeModeButton() -> some View {
-        let text = mode == .signIn ? LocalizedStringKey("You don’t have an account?") : LocalizedStringKey("Already have an account?")
-        let actionText = mode == .signIn ? LocalizedStringKey("Sign up") : LocalizedStringKey("Sign in")
-        Button {
-            mode = mode == .signIn ? .signUp : .signIn
-        } label: {
-            HStack {
-                Text(text)
-                    .foregroundColor(.regularGray)
-                Text(actionText)
-                    .underline()
-                    .foregroundStyle(LinearGradient.lightBrown)
+    private func EmailInput() -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            EmailField(email: $emailObj.email)
+                .textFieldStyle(SolidTextFieldStyle(fontSize: 16, font: .poppinsRegular(size: 16), isOverlayed: false, paddingHorizontal: 24, paddingVertical: 14, cornerRadius: 100))
+                .foregroundColor(.regularGray)
+                .overlay {
+                    if !emailObj.error.isEmpty && userSubmittedForm {
+                        RoundedRectangle(cornerRadius: 100)
+                            .stroke(.red, lineWidth: 1)
+                    }
+                }
+                .regularShadow(color: .darkBeige.opacity(0.21))
+            
+            if !emailObj.error.isEmpty && userSubmittedForm {
+                Text(LocalizedStringKey(emailObj.error))
+                    .foregroundColor(.red)
             }
-            .font(.poppinsBold(size: 16))
+        }
+        Text("By continuing you accept our [terms and conditions](https://donogi.app/terms-and-conditions) and our [privacy policy](https://donogi.app/privacy-policy).")
+            .font(.poppinsRegular(size: 14))
+            .foregroundColor(.regularGray)
+            .tint(.regularBrown)
+    }
+    
+    @ViewBuilder
+    private func CodeInput() -> some View {
+        TextField("6 digit code", text: $code)
+            .keyboardType(.numberPad)
+            .textContentType(.oneTimeCode)
+            .textFieldStyle(SolidTextFieldStyle(fontSize: 16, font: .poppinsRegular(size: 16), isOverlayed: false, paddingHorizontal: 24, paddingVertical: 14, cornerRadius: 100))
+            .foregroundColor(.regularGray)
+            .regularShadow(color: .darkBeige.opacity(0.21))
+            .onChange(of: code) { newValue in
+                let digits = String(newValue.filter(\.isNumber).prefix(Self.codeLength))
+                if digits != newValue {
+                    code = digits
+                }
+            }
+        Button {
+            code = ""
+            step = .email
+        } label: {
+            Text("Use another email")
+                .underline()
+                .font(.poppinsBold(size: 16))
+                .foregroundStyle(LinearGradient.lightBrown)
         }
         .buttonStyle(.plain)
+        .disabled(isLoading)
     }
     
     @ViewBuilder
     private func ContinueButton() -> some View {
-        Button(continueButtonText) {
+        Button(step == .email ? "Send me a code" : "Log in") {
             userSubmittedForm = true
-            authenticate()
+            submit()
         }
         .disabled(isLoading || isDisabled)
         .buttonStyle(Primary(loading: isLoading, isGradient: true))
     }
     
-    private func authenticate() {
-        guard emailObj.isValid && passObj.isValid else { return }
+    private func submit() {
+        guard emailObj.isValid else { return }
         isLoading = true
-        Task {
+        Task { @MainActor in
             do {
-                switch mode {
-                case .signIn:
-                    try await signIn()
+                switch step {
+                case .email:
+                    try await userVM.requestCode(email: emailObj.email)
+                    step = .code
+                case .code:
+                    try await userVM.signIn(email: emailObj.email, code: code)
                     dismiss()
-                case .signUp:
-                    try await signUp()
-                    dismiss()
-                case .authOptions:
-                    return
                 }
-                
-            } catch let networkError as NetworkError {
-                switch networkError {
-                case .httpStatus(let status):
-                    switch status {
-                    case .http409Conflict:
-                        errorVM.setContent("This email address is already taken")
-                    case .http401Unauthorized:
-                        errorVM.setContent("Wrong email or password")
-                    default:
-                        errorVM.setContent(networkError)
-                    }
-                default:
-                    errorVM.setContent(networkError)
-                }
-                errorVM.showBanner()
             } catch {
-                errorVM.setContent(error)
-                errorVM.showBanner()
+                showError(error)
             }
-
-            //async after banner time to prevent from hiding sheet
-            if let disappearBannerTime = errorVM.data.disappearAfter {
-                DispatchQueue.main.asyncAfter(deadline: .now() + disappearBannerTime ){
-                    isLoading = false
-                }}
+            isLoading = false
         }
     }
     
-    private func signIn() async throws {
-        let credentials = LoginCredentials(
-            email: emailObj.email,
-            password: passObj.value
-        )
-        try await userVM.signIn(credentials)
-    }
-    
-    private func signUp() async throws {
-        let userIn = UserCreate(email: emailObj.email, password: passObj.value, language: userVM.appLanguage)
-        try await userVM.userSignUp(userIn)
+    @MainActor
+    private func showError(_ error: Error) {
+        switch error {
+        case NetworkError.httpStatus(.http401Unauthorized):
+            code = ""
+            errorVM.setContent("Invalid or expired code")
+        case NetworkError.httpStatus(.http403Forbidden):
+            errorVM.setContent("This account is blocked")
+        case NetworkError.httpStatus(.http429TooManyRequests):
+            errorVM.setContent("Wait a moment before asking for a new code")
+        default:
+            errorVM.setContent(error)
+        }
+        errorVM.showBanner()
     }
 }
 
-struct SignInView_Previews: PreviewProvider {
+struct UserAuthView_Previews: PreviewProvider {
     static var previews: some View {
-        let errorVM = ErrorViewModel()
-        UserAuthView(mode: .signIn)
-            .environmentObject(errorVM)
+        UserAuthView()
+            .environmentObject(UserViewModel())
+            .environmentObject(ErrorViewModel())
     }
 }

@@ -15,7 +15,6 @@ import com.bereydev.donogi.ui.add.AddAdEvent
 import com.bereydev.donogi.ui.add.AddAdScreen
 import com.bereydev.donogi.ui.add.AddAdViewModel
 import com.bereydev.donogi.ui.add.pages.confirmad.ConfirmAdScreen
-import com.bereydev.donogi.ui.add.pages.laststep.LastStepScreen
 import com.google.android.gms.maps.model.LatLng
 
 fun NavGraphBuilder.addAdNavGraph(
@@ -39,6 +38,7 @@ fun NavGraphBuilder.addAdNavGraph(
 
             LaunchedEffect(lifecycleState) {
                 if (lifecycleState == RESUMED) {
+                    addAdViewModel.onEvent(AddAdEvent.LoadUser)
                     val latitude = entry.savedStateHandle.remove<String>(ROUTE_BACK_ARGUMENT_MAP_LATITUDE)
                     val longitude = entry.savedStateHandle.remove<String>(ROUTE_BACK_ARGUMENT_MAP_LONGITUDE)
                     val breed = entry.savedStateHandle.remove<String?>(ROUTE_BACK_ARGUMENT_SELECTED_BREED_VALUE)
@@ -84,27 +84,6 @@ fun NavGraphBuilder.addAdNavGraph(
                         )
                     )
                 }
-            )
-        }
-        composable(route = Screen.AddLastStep.route) {
-            val parentEntry = remember(it) {
-                navController.getBackStackEntry(ADD_AD_GRAPH_ROUTE)
-            }
-            val addAdViewModel = hiltViewModel<AddAdViewModel>(parentEntry)
-            val state by addAdViewModel.state.collectAsState()
-            LastStepScreen(
-                state = state,
-                onEvent = addAdViewModel::onEvent,
-                onBackClick = { navController.popBackStack() },
-                onCloseClick = {
-                    navController.navigate(BOTTOM_BAR_GRAPH_ROUTE) {
-                        popUpTo(BOTTOM_BAR_GRAPH_ROUTE)
-                    }
-                },
-                onContinueFacebookClick = { navController.navigate(Screen.Nickname.route) },
-                onContinueGoogleClick = { navController.navigate(Screen.Nickname.route) },
-                onContinueEmailClick = { navController.navigate(Screen.SignIn.route) },
-                onSignUpClick = { navController.navigate(Screen.SignUp.route) }
             )
         }
         composable(route = Screen.AddConfirmAd.route) { entry ->

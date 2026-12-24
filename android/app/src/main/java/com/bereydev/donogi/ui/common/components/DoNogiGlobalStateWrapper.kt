@@ -32,7 +32,6 @@ fun DoNogiGlobalStateScreenWrapper(
     backButtonVisible: Boolean = true,
     navBarShown: Boolean = false,
     onBackButtonClick: () -> Unit = {},
-    onCreateAccountClick: () -> Unit = {},
     onLoginClick: () -> Unit = {},
     doExtraOnError: () -> Unit = {},
     content: @Composable BoxScope.() -> Unit
@@ -50,7 +49,6 @@ fun DoNogiGlobalStateScreenWrapper(
             NotRegisteredErrorScreen(
                 modifier = Modifier.fillMaxSize(),
                 navBarShown = navBarShown,
-                onCreateAccountClick = onCreateAccountClick,
                 onLoginClick = onLoginClick,
                 onBackButtonClick = onBackButtonClick
             )

@@ -45,7 +45,6 @@ fun MyAdvertisementsScreen(
     onAdvertisementClick: (advertisementId: String) -> Unit,
     onAddAdClick: () -> Unit,
     onBackButtonClick: () -> Unit,
-    onCreateAccountClick: () -> Unit,
     onLoginClick: () -> Unit,
 ) {
 
@@ -54,7 +53,6 @@ fun MyAdvertisementsScreen(
         showAuthError = state.isUserLoggedIn.not() || state.isAuthError,
         backButtonVisible = false,
         showLoading = state.isLoading,
-        onCreateAccountClick = onCreateAccountClick,
         onLoginClick = onLoginClick,
         onBackButtonClick = onBackButtonClick
     ) {
@@ -195,7 +193,6 @@ fun MyAdvertisementsScreenPreview() {
             onAdvertisementClick = {},
             onAddAdClick = {},
             onBackButtonClick = {},
-            onCreateAccountClick = {},
             onLoginClick = {}
         )
     }

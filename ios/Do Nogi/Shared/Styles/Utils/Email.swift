@@ -33,7 +33,7 @@ class EmailValidationObject: ObservableObject {
 extension String {
     
     func isValidEmail() -> Bool {
-        let emailRegEx = "(?:[a-zA-Z0-9._+]+)(?:\\.[a-zA-Z0-9_+]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?"
+        let emailRegEx = "[a-zA-Z0-9._%+-]+@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?"
         let emailValidation = NSPredicate(format:"SELF MATCHES[c] %@", emailRegEx)
         return emailValidation.evaluate(with: self)
     }

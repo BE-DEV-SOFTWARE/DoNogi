@@ -48,7 +48,7 @@ struct ChatView: View {
     }
     
     var body: some View {
-        AuthenticatedView(role: .user) { currentUser in
+        AuthenticatedView { currentUser in
             ZStack {
                 BackgroundGradient()
                 VStack {

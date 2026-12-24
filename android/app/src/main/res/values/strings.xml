@@ -182,7 +182,7 @@
     <string name="you_dont_have_account_sign_up">You don’t have account? Sign up</string>
     <string name="sign_up_span">Sign up</string>
 
-    <string name="sign_in_screen_info">Login to publish your lost pet ad</string>
+    <string name="sign_in_screen_info">Your email is enough: we will send you a code. No password needed.</string>
     <string name="sign_up_screen_info">You need to create an account to publish an ad of lost pet.</string>
     <string name="your_nickname_info">To keep your privacy, choose a nickname.</string>
     <string name="already_have_account_login">Already have account? Login</string>
@@ -194,7 +194,7 @@
     <string name="empty_password_error">Enter your password</string>
     <string name="invalid_email_error">Enter valid email address</string>
 
-    <string name="by_clicking_continue_you_accept">By clicking “Continue” you accept our Terms And Conditions and our Privacy Policy</string>
+    <string name="by_clicking_continue_you_accept">By continuing you accept our Terms And Conditions and our Privacy Policy</string>
     <string name="terms_and_conditions_span">Terms And Conditions</string>
     <string name="privacy_policy_span">Privacy Policy</string>
 
@@ -297,7 +297,6 @@
     <string name="error_message">Something went wrong, please give our team a little moment and try again later!</string>
     <string name="we_are_sorry">We are sorry!</string>
     <string name="not_registered_error_log_in_to_see_this_page">If you want to see this page, you need first to log in or create an account.</string>
-    <string name="not_registered_error_deleted_account">In case you want to reactivate a deleted account you can simply login again.</string>
     <string name="create_account">Create Account</string>
     <string name="maintenance_info">Currently Do Nogi is under maintenance. Please wait, we will be back soon! 🐾</string>
     <string name="maintenance_label">Sniffing out fixes!</string>
@@ -320,4 +319,11 @@
     <string name="would_you_like_to_support_us_top_label">Would you like to\n</string>
     <string name="would_you_like_to_support_us_bottom_label">support us?</string>
 
+    <string name="log_in_or_sign_up">Log in or sign up</string>
+    <string name="send_me_a_code">Send me a code</string>
+    <string name="enter_code_info">Enter the 6 digit code sent to %1$s</string>
+    <string name="six_digit_code">6 digit code</string>
+    <string name="use_another_email">Use another email</string>
+    <string name="invalid_code_error">The code has 6 digits</string>
+    <string name="connection_error">Please check your internet connection</string>
 </resources>

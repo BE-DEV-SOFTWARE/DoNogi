@@ -100,7 +100,6 @@ fun HomeScreen(
     state: HomeState,
     onEvent: (HomeEvent) -> Unit,
     advertisementPagingItems: LazyPagingItems<AdvertisementItem>,
-    onCreateAccountClick: () -> Unit,
     onLoginClick: () -> Unit = {},
     onAdvertisementClick: (advertisementId: String) -> Unit,
     onAddAdClick: () -> Unit,
@@ -143,7 +142,6 @@ fun HomeScreen(
         backButtonVisible = false,
         navBarShown = true,
         showLoading = state.isLoading,
-        onCreateAccountClick = onCreateAccountClick,
         onLoginClick = onLoginClick
     ) {
         Box(

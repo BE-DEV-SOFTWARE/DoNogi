@@ -62,7 +62,7 @@ class AddAdViewModel @Inject constructor(
             AddAdEvent.OnLocationPermissionGranted -> handleOnLocationPermissionGranted()
             is AddAdEvent.OnDateClick -> handleDateClick(event.date)
             is AddAdEvent.OnDescriptionChange -> handleDescriptionChange(event.description)
-            AddAdEvent.OnNearlyOnLastStep -> fetchUser()
+            AddAdEvent.LoadUser -> fetchUser()
             AddAdEvent.OnPublishAdClick -> handlePublishAdClick()
             AddAdEvent.ErrorMessageShown -> handleErrorMessageShown()
         }
@@ -213,7 +213,7 @@ class AddAdViewModel @Inject constructor(
                             isUserLoggedIn = user.isUser()
                         )
                     }
-                    userFetched = true
+                    userFetched = user.isUser()
                 }.onFailure { throwable ->
                     _state.update {
                         it.copy(
@@ -342,7 +342,7 @@ sealed class AddAdEvent {
     data object OnLocationPermissionGranted : AddAdEvent()
     data class OnDateClick(val date: LocalDate) : AddAdEvent()
     data class OnDescriptionChange(val description: String) : AddAdEvent()
-    data object OnNearlyOnLastStep : AddAdEvent()
+    data object LoadUser : AddAdEvent()
     data object OnPublishAdClick : AddAdEvent()
     data object ErrorMessageShown : AddAdEvent()
 }

@@ -17,9 +17,7 @@ enum HTTPMethod: String {
 }
 
 struct APIErrorMessage: Decodable {
-    var statusCode: Int
-    var message: String
-    var error: String
+    var detail: String
 }
 
 enum APIError: Error {
@@ -28,6 +26,29 @@ enum APIError: Error {
     case decodingError
 }
 
+
+extension Notification.Name {
+    static let sessionExpired = Notification.Name("sessionExpired")
+}
+
+/// Requests that fail at the same time wait for the same refresh
+private actor TokenRefresher {
+    static let shared = TokenRefresher()
+    private var currentRefresh: Task<Void, Error>?
+    
+    func refresh(usedToken: Token) async throws {
+        // Another request already refreshed the token
+        if let token = KeychainManager.shared.getToken(), token.token != usedToken.token { return }
+        if let currentRefresh { return try await currentRefresh.value }
+        let task = Task {
+            let response = try await AuthService().refresh(refreshBody: RefreshBody(refreshToken: usedToken.refreshToken))
+            _ = KeychainManager.shared.saveToken(token: Token(from: response))
+        }
+        currentRefresh = task
+        defer { currentRefresh = nil }
+        try await task.value
+    }
+}
 
 class NetworkManager: NSObject, URLSessionTaskDelegate {
     
@@ -114,15 +135,34 @@ class NetworkManager: NSObject, URLSessionTaskDelegate {
         return MultipartFormDataRequest(url: url)
     }
     
-    func fetchJSON<T:Decodable>(request: URLRequest, withoutAuth: Bool = false) async throws -> T {
-        let sesssion = URLSession.authorizedSession
-        let request = withoutAuth ? request : addAuthorizationHeader(request)
+    private func send(_ request: URLRequest) async throws -> Data {
 #if DEBUG
         request.debug()
 #endif
-        let (data, response) = try await sesssion.data(for: request)
-        
+        let (data, response) = try await URLSession.authorizedSession.data(for: request)
         try handelHttpError(data: data, response: response)
+        return data
+    }
+    
+    /// Sends a request with the token of the user if there is one, and refreshes it when it expired
+    private func sendWithAuth(_ request: URLRequest) async throws -> Data {
+        guard let token = KeychainManager.shared.getToken() else { return try await send(request) }
+        do {
+            return try await send(addAuthorizationHeader(request))
+        } catch NetworkError.httpStatus(.http401Unauthorized) {
+            do {
+                try await TokenRefresher.shared.refresh(usedToken: token)
+            } catch NetworkError.httpStatus(.http401Unauthorized), NetworkError.httpStatus(.http403Forbidden) {
+                // The session is over: continue without an account
+                _ = KeychainManager.shared.deleteToken()
+                NotificationCenter.default.post(name: .sessionExpired, object: nil)
+            }
+            return try await send(addAuthorizationHeader(request))
+        }
+    }
+    
+    func fetchJSON<T:Decodable>(request: URLRequest, withoutAuth: Bool = false) async throws -> T {
+        let data = try await withoutAuth ? send(request) : sendWithAuth(request)
         
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategyFormatters = [
@@ -164,26 +204,12 @@ class NetworkManager: NSObject, URLSessionTaskDelegate {
         }
     }
     
-    func fetch(request: URLRequest) async throws {
-        let sesssion = URLSession.authorizedSession
-        let request = addAuthorizationHeader(request)
-#if DEBUG
-        request.debug()
-#endif
-        let (data, response) = try await sesssion.data(for: request)
-        
-        try handelHttpError(data: data, response: response)
+    func fetch(request: URLRequest, withoutAuth: Bool = false) async throws {
+        _ = try await withoutAuth ? send(request) : sendWithAuth(request)
     }
     
     func fetchData(request: URLRequest) async throws -> Data {
-        let sesssion = URLSession.authorizedSession
-        let request = addAuthorizationHeader(request)
-        
-        let (data, response) = try await sesssion.data(for: request)
-        
-        try handelHttpError(data: data, response: response)
-        
-        return data
+        try await sendWithAuth(request)
     }
     
 }
@@ -199,7 +225,7 @@ fileprivate extension URLRequest {
         print(self.allHTTPHeaderFields ?? "No headers")
         print("Body:")
         if let httpBody = self.httpBody {
-            print(String(data: httpBody, encoding: .ascii)!)
+            print(String(data: httpBody, encoding: .utf8) ?? "\(httpBody.count) bytes")
         } else {
             print("No body :(")
         }

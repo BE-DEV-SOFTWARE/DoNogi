@@ -24,7 +24,7 @@ struct LanguagePicker: View {
                     selectedLanguage = language
                     print("Selected: \(selectedLanguage)")
                     Task {
-                        try? await userVM.updateCurrentUserLanguage( selectedLanguage)
+                        try? await userVM.updateLanguage(selectedLanguage)
                         dismiss()
                     }
                 } label: {

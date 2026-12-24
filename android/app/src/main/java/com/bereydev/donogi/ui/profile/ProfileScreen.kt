@@ -1,5 +1,6 @@
 package com.bereydev.donogi.ui.profile
 
+import com.bereydev.donogi.ui.theme.PoppinsSemiBold20
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -114,7 +115,8 @@ fun ProfileScreen(
     onRateUsClick: () -> Unit = {},
     onTermAndConditionsClick: () -> Unit = {},
     onPrivacyPolicyClick: () -> Unit = {},
-    onLoginLogoutClick: () -> Unit
+    onLoginClick: () -> Unit,
+    onLogoutClick: () -> Unit
 ) {
     val scrollState = rememberScrollState()
 
@@ -164,8 +166,22 @@ fun ProfileScreen(
                 LogoutButton(
                     modifier = Modifier
                         .fillMaxWidth(itemsWidthPercent),
-                    onClick = onLoginLogoutClick
+                    onClick = onLogoutClick
                 )
+                Spacer(modifier = Modifier.height(Spacing.spacing08))
+            } else {
+                GradientMaterialButtonV2(
+                    modifier = Modifier
+                        .fillMaxWidth(itemsWidthPercent)
+                        .height(59.dp),
+                    onClick = onLoginClick
+                ) {
+                    Text(
+                        text = stringResource(R.string.log_in_or_sign_up),
+                        style = PoppinsSemiBold20,
+                        color = Color.White
+                    )
+                }
                 Spacer(modifier = Modifier.height(Spacing.spacing08))
             }
             HorizontalDivider(
@@ -588,7 +604,8 @@ fun ProfileScreenPreview() {
                     )
                 )
             ),
-            onLoginLogoutClick = {},
+            onLoginClick = {},
+            onLogoutClick = {},
         )
     }
 }
@@ -622,7 +639,8 @@ fun ProfileScreenTabletPreview() {
                     )
                 )
             ),
-            onLoginLogoutClick = {},
+            onLoginClick = {},
+            onLogoutClick = {},
         )
     }
 }

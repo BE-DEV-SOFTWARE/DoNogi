@@ -8,8 +8,8 @@ data class PaymentRequest(
 
 data class PaymentDto(
     val paymentIntent: String,
-    val ephemeralKey: String,
+    val ephemeralKey: String?, // null without an account
     @SerializedName("customer")
-    val customerId: String,
+    val customerId: String?, // null without an account
     val publishableKey: String
 )

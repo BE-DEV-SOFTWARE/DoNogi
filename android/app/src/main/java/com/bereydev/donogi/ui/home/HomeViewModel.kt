@@ -14,7 +14,6 @@ import com.bereydev.donogi.data.domain.model.PetType
 import com.bereydev.donogi.data.network.AuthException
 import com.bereydev.donogi.data.network.DataLoadingException
 import com.bereydev.donogi.data.repository.AdvertisementsRepository
-import com.bereydev.donogi.data.repository.AuthRepository
 import com.bereydev.donogi.utils.TimeFormatter
 import com.bereydev.donogi.utils.maps.GeocoderAddressProvider
 import com.bereydev.donogi.utils.maps.LocationService
@@ -40,7 +39,6 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val advertisementsRepository: AdvertisementsRepository,
-    private val authRepository: AuthRepository,
     private val timeFormatter: TimeFormatter,
     private val geocoderAddressProvider: GeocoderAddressProvider,
     private val locationService: LocationService
@@ -132,7 +130,6 @@ class HomeViewModel @Inject constructor(
         }
         viewModelScope.launch {
             suspendRunCatching {
-                authRepository.loginAnonymousSuper()
                 refresh(showIsRefreshing = false)
             }.onFailure {
                 if(it is AuthException) {

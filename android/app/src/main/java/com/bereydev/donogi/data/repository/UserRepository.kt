@@ -3,8 +3,9 @@ package com.bereydev.donogi.data.repository
 import com.bereydev.donogi.data.domain.mapper.toDomain
 import com.bereydev.donogi.data.domain.model.User
 import com.bereydev.donogi.data.network.DoNogiApi
+import com.bereydev.donogi.data.network.AuthException
 import com.bereydev.donogi.data.network.checkError
-import com.bereydev.donogi.data.network.model.UpdateUserDto
+import com.bereydev.donogi.data.network.checkSuccess
 import com.bereydev.donogi.data.storage.TokenHandler
 import com.bereydev.donogi.di.AppModule
 import com.bereydev.donogi.di.CoroutineDispatcherHolder
@@ -16,36 +17,22 @@ class UserRepository @Inject constructor(
     private val tokenHandler: TokenHandler,
     private val coroutineDispatcher: CoroutineDispatcherHolder
 ) {
-    suspend fun generateUniqueUsername(): String {
-        return withContext(coroutineDispatcher.IO) {
-            api.generateUniqueUsername().checkError()
+    /** The logged in user, or [User.Guest] */
+    suspend fun fetchUser(): User = withContext(coroutineDispatcher.IO) {
+        if (tokenHandler.getToken().isNullOrEmpty()) {
+            User.Guest
+        } else {
+            try {
+                api.getCurrentUser().checkError().toDomain()
+            } catch (e: AuthException) {
+                // The session expired and could not be renewed
+                User.Guest
+            }
         }
     }
 
-    suspend fun updateUser(
-        updateUserDto: UpdateUserDto
-    ): User {
-        return withContext(coroutineDispatcher.IO) {
-            api.updateUser(updateUserDto).checkError().toDomain()
-        }
-    }
-
-    suspend fun fetchUser(): User {
-        return withContext(coroutineDispatcher.IO) {
-            api.getCurrentUser().checkError().toDomain()
-        }
-    }
-
-    /**
-     * WARNING! After calling this we are forced to only login or not use app.
-     * We can no longer call visitor or login with empty email or password, so
-     * we must use new device or generate some random deviceId..
-     * FIXME DISCUSS THIS WITH BE
-     */
-    suspend fun deleteUser() {
-        return withContext(coroutineDispatcher.IO) {
-            api.deleteUser().checkError()
-            tokenHandler.updateToken("", "")
-        }
+    suspend fun deleteUser() = withContext(coroutineDispatcher.IO) {
+        api.deleteUser().checkSuccess()
+        tokenHandler.updateToken("", "")
     }
 }

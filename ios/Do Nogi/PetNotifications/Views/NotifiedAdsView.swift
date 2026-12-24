@@ -18,7 +18,7 @@ struct NotifiedAdsView: View {
     @State var selectedAd: Ad?
     
     var body: some View {
-        AuthenticatedView(role: .user) { _ in
+        AuthenticatedView { _ in
             ScrollViewReader { scrollView in
                 ScrollView {
                     VStack {

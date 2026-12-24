@@ -15,7 +15,7 @@ struct ConversationsView: View {
     @State var isMessageUnread = true
     
     var body: some View {
-        AuthenticatedView(role: .user) { currentUser  in
+        AuthenticatedView { currentUser  in
             ZStack {
                 BackgroundGradient(isUsedForMessagesView: true)
                 

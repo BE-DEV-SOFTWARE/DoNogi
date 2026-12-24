@@ -18,18 +18,14 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.bereydev.donogi.BuildConfig
-import com.bereydev.donogi.ui.common.screens.SignInScreen
-import com.bereydev.donogi.ui.common.screens.SignInViewModel
 import com.bereydev.donogi.ui.donate.DonateScreen
 import com.bereydev.donogi.ui.donate.DonateScreenEvent
 import com.bereydev.donogi.ui.donate.DonateScreenViewModel
 import com.bereydev.donogi.ui.profile.LanguageEvent
 import com.bereydev.donogi.ui.profile.LanguageIntent
 import com.bereydev.donogi.ui.profile.ProfileEvent
-import com.bereydev.donogi.ui.profile.ProfileIntent.UserLoggedOut
 import com.bereydev.donogi.ui.profile.ProfileScreen
 import com.bereydev.donogi.ui.profile.ProfileViewModel
-import com.bereydev.donogi.ui.profile.editprofile.EditProfileEvent
 import com.bereydev.donogi.ui.profile.editprofile.EditProfileScreen
 import com.bereydev.donogi.ui.profile.editprofile.EditProfileViewModel
 import com.bereydev.donogi.ui.profile.myadvertisements.MyAdvertisementsEvent
@@ -40,11 +36,7 @@ import com.bereydev.donogi.ui.profile.privacysettings.PrivacySettingsScreen
 import com.bereydev.donogi.ui.profile.privacysettings.PrivacySettingsViewModel
 import com.bereydev.donogi.utils.openBrowser
 import com.bereydev.donogi.utils.openEmail
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
 
 fun NavGraphBuilder.profileNavGraph(
     navController: NavHostController
@@ -90,22 +82,6 @@ fun NavGraphBuilder.profileNavGraph(
                 }
             }
 
-            LaunchedEffect(profileViewModel.profileEventsFlow) {
-                profileViewModel.profileEventsFlow.onEach { profileIntent ->
-                    when (profileIntent) {
-                        is UserLoggedOut -> {
-                            val launchIntentForPackage = context.packageManager.getLaunchIntentForPackage(context.packageName)
-                            val launchIntentComponent = launchIntentForPackage?.component
-                            launchIntentComponent?.let {
-                                val restartIntent = Intent.makeRestartActivityTask(it)
-                                context.startActivity(restartIntent)
-                            }
-                        }
-                        else -> {}
-                    }
-                }.launchIn(CoroutineScope(Dispatchers.Main.immediate))
-            }
-
             ProfileScreen(
                 profileState = profileState,
                 languageState = languageState,
@@ -143,7 +119,10 @@ fun NavGraphBuilder.profileNavGraph(
                 onTermAndConditionsClick = {
                     context.openBrowser(BuildConfig.TERMS_AND_CONDITIONS_URL)
                 },
-                onLoginLogoutClick = {
+                onLoginClick = {
+                    navController.navigate(SIGN_GRAPH_ROUTE)
+                },
+                onLogoutClick = {
                     profileViewModel.onEvent(ProfileEvent.LogoutEvent)
                 },
                 modifier = Modifier.fillMaxSize(),
@@ -173,34 +152,10 @@ fun NavGraphBuilder.profileNavGraph(
                     }
                 },
                 onLoginClick = {
-                    navController.navigate("loginFromProfile")
+                    // These screens load the user once: come back to the profile after the login
+                    navController.popBackStack()
+                    navController.navigate(SIGN_GRAPH_ROUTE)
                 },
-                onCreateAccountClick = {
-                    navController.navigate("loginFromProfile")
-                }
-            )
-        }
-
-        composable(route = "loginFromProfile") {
-            val parentEntry = remember(it) {
-                navController.getBackStackEntry(PROFILE_GRAPH_ROUTE)
-            }
-            val viewModel = hiltViewModel<SignInViewModel>(parentEntry)
-            val profileViewModel = hiltViewModel<ProfileViewModel>(parentEntry)
-
-            val state by viewModel.state.collectAsState()
-            SignInScreen(
-                state = state,
-                onEvent = viewModel::onEvent,
-                onBackArrowClick = { navController.popBackStack() },
-                onCloseClick = { navController.popBackStack() },
-                onSignUpClick = { navController.navigate(Screen.SignUp.route) },
-                onLoggedIn = {
-                    navController.navigate(BOTTOM_BAR_GRAPH_ROUTE) {
-                        popUpTo(BOTTOM_BAR_GRAPH_ROUTE)
-                    }
-                    profileViewModel.onEvent(ProfileEvent.UserLoggedIn)
-                }
             )
         }
 
@@ -228,11 +183,8 @@ fun NavGraphBuilder.profileNavGraph(
                 onBackButtonClick = {
                     navController.popBackStack()
                 },
-                onCreateAccountClick = {
-                    navController.navigate(Screen.SignUp.route)
-                },
                 onLoginClick = {
-                    navController.navigate(Screen.SignIn.route)
+                    navController.navigate(SIGN_GRAPH_ROUTE)
                 }
             )
         }
@@ -245,29 +197,10 @@ fun NavGraphBuilder.profileNavGraph(
                 onBackArrowClick = {
                     navController.popBackStack()
                 },
-                onGenerateUniqueUsernameClick = {
-                    viewModel.onEvent(EditProfileEvent.OnGenerateUniqueUserNameEvent)
-                },
-                onEmailUpdated = {
-                    viewModel.onEvent(EditProfileEvent.OnConfirmEmail(it))
-                },
-                onPasswordFieldUpdated = {
-                    viewModel.onEvent(EditProfileEvent.OnChangePassword(it))
-                },
                 onLoginClick = {
-                    navController.navigate("loginFromProfile")
-                },
-                onCreateAccountClick = {
-                    navController.navigate("loginFromProfile")
-                },
-                onNicknameInput = { input ->
-                    viewModel.onEvent(EditProfileEvent.OnNewNicknameInput(input))
-                },
-                onSaveNicknameClick = { newNickname ->
-                    viewModel.onEvent(EditProfileEvent.OnSaveNickname(newNickname))
-                },
-                onEmailInputChange = { input ->
-                    viewModel.onEvent(EditProfileEvent.OnNewEmailInput(input))
+                    // These screens load the user once: come back to the profile after the login
+                    navController.popBackStack()
+                    navController.navigate(SIGN_GRAPH_ROUTE)
                 }
             )
         }

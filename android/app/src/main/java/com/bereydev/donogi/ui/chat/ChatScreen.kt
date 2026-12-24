@@ -87,7 +87,6 @@ fun ChatScreen(
     onEvent: (MessageScreenEvent) -> Unit,
     onBackButtonClick: () -> Unit,
     onAdvertisementClick: (String) -> Unit,
-    onCreateAccountClick: () -> Unit,
     onLoginClick: () -> Unit
 ) {
     val focusManager = LocalFocusManager.current
@@ -164,7 +163,6 @@ fun ChatScreen(
         showError = uiState.isError,
         showAuthError = uiState.isUserLoggedIn.not() || uiState.isAuthError,
         backButtonVisible = true,
-        onCreateAccountClick = onCreateAccountClick,
         onLoginClick = onLoginClick,
         onBackButtonClick = onBackButtonClick
     ) {
@@ -491,7 +489,6 @@ fun ChatScreenPreview() = PhonePreviewAppTheme() {
         onEvent = {},
         onBackButtonClick = {},
         onAdvertisementClick = {},
-        onCreateAccountClick = {},
         onLoginClick = {}
     )
 }
