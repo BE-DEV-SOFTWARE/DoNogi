@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "729090686815",
+    "project_id": "donogiapp",
+    "storage_bucket": "donogiapp.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:729090686815:android:1f09fe4da4944f538940ea",
+        "android_client_info": {
+          "package_name": "com.bereydev.donogi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDiJT5RaQKRx_CJL_O9AkFRZs5swSaxlAc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

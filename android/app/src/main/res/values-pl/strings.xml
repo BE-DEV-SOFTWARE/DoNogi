@@ -1,0 +1,320 @@
+<resources>
+    <string name="app_name">Do Nogi</string>
+
+    <string name="splash_text">APP TO HELP YOU\nFIND YOUR PETS</string>
+
+    <!--   Agreements screen   -->
+    <string name="welcome">Witamy!</string>
+    <string name="to_start_using_our_app_info">Aby rozpocząć korzystanie z naszej aplikacji, musisz zaakceptować naszą Politykę Prywatności i nasze Zasady I Warunki</string>
+    <string name="reject_button_text">Nie, wolę opuścić aplikację</string>
+    <string name="accept_button_text">Tak, zgadzam się</string>
+
+    <string name="top_bar_title">Znajdźmy Twojego futrzanego przyjaciela!</string>
+    <string name="home">Główna</string>
+    <string name="notifications">Powiadomienia</string>
+    <string name="add">Dodaj</string>
+    <string name="messages">Wiadomości</string>
+    <string name="profile">Profil</string>
+
+    <string name="i_lost_my_pet">Zgubiłem zwierzaka</string>
+    <string name="i_found_a_pet">Znalazłem zwierzaka</string>
+    <string name="recently_found">Niedawno znalezione</string>
+    <string name="recently_lost">Niedawno zgubione</string>
+    <string name="currently_no_best_matches">Brak zwierzaka spełniającego wszystkie Twoje kryteria 🐾</string>
+    <string name="best_match">Pasujący wynik</string>
+    <string name="similar_pets">Podobne zwierzaki</string>
+    <string name="no_ads_info">Brak zwierząt pasujących do Twoich kategorii. Jeśli szukasz właściciela lub zwierzaka, zawsze możesz dodać własne ogłoszenie!</string>
+
+    <string name="filters">Filtry</string>
+    <string name="clear_all_filters">Wyczyść filtry</string>
+    <string name="look_for_my_pet">Szukaj zwierzaka!</string>
+    <string name="no_more_pets">Nie ma więcej zwierząt pasujących do Twoich kategorii.</string>
+    <string name="you_didnt_find_your_pet">Nie znalazłeś swojego zwierzaka?</string>
+    <string name="add_ad">Dodaj ogłoszenie</string>
+
+    <string name="select_pets_gender">Wybierz płeć zwierzaka</string>
+    <string name="female">Samica</string>
+    <string name="male">Samiec</string>
+    <string name="any_gender">Dowolna płeć</string>
+
+    <string name="select_pets_size">Wybierz rozmiar zwierzaka</string>
+    <string name="small_size">mały rozmiar</string>
+    <string name="medium_size">średni rozmiar</string>
+    <string name="big_size">duży rozmiar</string>
+
+    <string name="small">Mały</string>
+    <string name="medium">Średni</string>
+    <string name="big">Duży</string>
+
+    <string name="select_pets_colors">Wybierz kolory zwierzaka</string>
+    <string name="blue">Niebieski</string>
+    <string name="beige">Beżowy</string>
+    <string name="green">Zielony</string>
+    <string name="yellow">Żółty</string>
+    <string name="orange">Pomarańczowy</string>
+    <string name="white">Biały</string>
+    <string name="red">Czerwony</string>
+    <string name="gray">Szary</string>
+    <string name="black">Czarny</string>
+    <string name="brown">Brązowy</string>
+    <string name="pink">Różowy</string>
+
+    <string name="select_pets_type">Wybierz typ</string>
+    <string name="dog">Pies</string>
+    <string name="cat">Kot</string>
+    <string name="parrot">Papuga</string>
+    <string name="other">Inne</string>
+
+    <string name="select_pets_breed">Wybierz rasę zwierzaka</string>
+    <string name="select_location">Wybierz lokalizację</string>
+
+    <string name="search...">Szukaj…</string>
+
+    <!--  Breeds  -->
+    <string name="no_breed">Rasa mieszana</string>
+    <string name="dog_australian_shepherd">Owczarek australijski</string>
+    <string name="dog_beagle">Beagle</string>
+    <string name="dog_boxer">Bokser</string>
+    <string name="dog_bulldog">Bulldog</string>
+    <string name="dog_chihuahua">Chihuahua</string>
+    <string name="dog_corgi">Corgi</string>
+    <string name="dog_dachshund">Jamnik</string>
+    <string name="dog_doberman">Doberman</string>
+    <string name="dog_german_shepherd">Owczarek niemiecki</string>
+    <string name="dog_german_wirehaired_pointer">Wyżeł niemiecki szorstkowłosy</string>
+    <string name="dog_golden_poodle">Goldendoodle</string>
+    <string name="dog_golden_retriever">Golden Retriever</string>
+    <string name="dog_husky">Husky</string>
+    <string name="dog_labrador">Labrador</string>
+    <string name="dog_pug">Mops</string>
+    <string name="dog_rottweiler">Rottweiler</string>
+    <string name="dog_shih_tzu">Shih Tzu</string>
+    <string name="dog_spaniel">Spaniel</string>
+    <string name="dog_york">York</string>
+    <string name="dog_poodle">Pudel</string>
+    <string name="cat_abyssinian">Abisyński</string>
+    <string name="cat_american_shorthair">Amerykański krótkowłosy</string>
+    <string name="cat_bengal">Bengal</string>
+    <string name="cat_british_shorthair">Brytyjski krótkowłosy</string>
+    <string name="cat_cornish_rex">Cornish Rex</string>
+    <string name="cat_exotic_shorthair">Egzotyczny krótkowłosy</string>
+    <string name="cat_maine_coon">Maine Coon</string>
+    <string name="cat_persian">Perski</string>
+    <string name="cat_ragdoll">Ragdoll</string>
+    <string name="cat_russian_blue">Rosyjski niebieski</string>
+    <string name="cat_scottish_fold">Szkocki zwisłouchy</string>
+    <string name="cat_selkirk_rex">Selkirk Rex</string>
+    <string name="cat_siamese">Syjamski</string>
+    <string name="cat_sphynx">Sfinks</string>
+    <string name="cat_turkish_angora">Angora turecka</string>
+
+    <string name="save">Zapisz</string>
+    <string name="got_it">Zrozumiałem!</string>
+    <string name="continue_">Kontynuuj</string>
+
+    <string name="add_at_least_one_image">Dodaj przynajmniej jedno zdjęcie</string>
+    <string name="select_at_least_one_color">Wybierz przynajmniej jeden kolor</string>
+    <string name="select_a_pet_size">Wybierz rozmiar</string>
+    <string name="select_valid_location">Wybierz lokalizację</string>
+
+    <string name="continue_without_details">Kontynuuj bez szczegółów</string>
+
+    <string name="add_your_ad">Dodaj ogłoszenie</string>
+    <string name="add_photos">Dodaj zdjęcia</string>
+    <string name="pet_profile">Profil zwierzaka</string>
+    <string name="add_date">Dodaj datę</string>
+    <string name="add_details">Dodaj szczegóły</string>
+    <string name="last_step">Osatni krok!</string>
+    <string name="sign_in">Zaloguj się</string>
+    <string name="sign_up">Zarejestruj się</string>
+    <string name="your_nickname">Pseudonim</string>
+    <string name="confirm_your_ad">Potwierdź ogłoszenie</string>
+
+    <string name="im_looking_for">Szukam</string>
+    <string name="pet">Zwierzaka</string>
+    <string name="owner">Właściciela</string>
+
+    <string name="add_pictures_page_info">Dodaj do %s zdjęć, aby zwiększyć szanse na znalezienie zwierzaka!</string>
+    <string name="pet_profile_page_info">Dodaj informacje o swoim zwierzaku</string>
+    <string name="add_date_page_info">Kiedy po raz ostatni widziałeś swojego zwierzaka?</string>
+    <string name="details_page_info">Im więcej informacji, tym większa szansa, że ​​ktoś może rozpoznać zaginionego zwierzaka.</string>
+
+    <string name="last_step_screen_info">Musisz mieć konto, aby opublikować ogłoszenie o utraconym zwierzaku</string>
+
+    <string name="colors">Kolory</string>
+    <string name="size">Rozmiar</string>
+    <string name="breed">Rasa</string>
+
+    <string name="where_have_you_seen_your_pet_last">Gdzie ostatni raz widziałeś zwierzaka?</string>
+
+    <string name="area_not_covered">Lokalizacja obecnie nieobsługiwana</string>
+
+    <string name="choose_type_of_pet">Wybierz rodzaj zwierzaka</string>
+    <string name="choose_gender_of_pet">Wybierz płeć zwierzaka</string>
+    <string name="choose_pets_color">Wybierz kolor zwierzaka</string>
+    <string name="choose_pets_color_info">Jeśli Twój zwierzak ma więcej niż jeden kolor, wybierz wszystkie kolory, aby zwiększyć szansę na jego znalezienie</string>
+    <string name="choose_pets_size">Wybierz rozmiar zwierzaka</string>
+    <string name="publish_my_ad_now">Opublikuj moje ogłoszenie!</string>
+    <string name="your_ad_is_submitted">Twoje ogłoszenie zostało wysłane!</string>
+
+    <string name="submitted_ad_sheet_info">Twoje ogłoszenie jest przetwarzane - niedługo zostanie opublikowane!</string>
+
+    <string name="mon">pon</string>
+    <string name="tue">wt</string>
+    <string name="wed">śr</string>
+    <string name="thu">czw</string>
+    <string name="fri">pt</string>
+    <string name="sat">sob</string>
+    <string name="sun">nd</string>
+
+    <string name="published_time_today">dzisiaj o %s</string>
+    <string name="published_time_yesterday">wczoraj o %s</string>
+    <string name="published_time_days">%d dni temu</string>
+
+    <string name="type_here...">Wpisz tutaj…</string>
+
+    <string name="continue_with_facebook">Kontynuuj logowanie przez Facebook</string>
+    <string name="continue_with_google">Kontynuuj logowanie przez Google</string>
+    <string name="continue_with_email">Kontynuuj logowanie za pomocą email</string>
+    <string name="OR">LUB</string>
+    <string name="you_dont_have_account_sign_up">Nie masz konta? Zarejestruj Się</string>
+    <string name="sign_up_span">Zarejestruj Się</string>
+
+    <string name="sign_in_screen_info">Zaloguj się aby opublikować ogłoszenie</string>
+    <string name="sign_up_screen_info">Musisz utworzyć konto, aby opublikować ogłoszenie o zgubie.</string>
+    <string name="your_nickname_info">Wybierz pseudonim aby zachować prywatność.</string>
+    <string name="already_have_account_login">Masz już konto? Zaloguj Się</string>
+    <string name="log_in">Zaloguj się</string>
+    <string name="login">Zaloguj Się</string>
+
+    <!--  SignIn/SignUp errors   -->
+    <string name="empty_email_error">Podaj adres email</string>
+    <string name="empty_password_error">Podaj hasło</string>
+    <string name="invalid_email_error">Wpisz prawidłowy adres email</string>
+
+    <string name="by_clicking_continue_you_accept">Klikając “Kontynuuj” akceptujesz nasze Zasady I Warunki i naszą Politykę Prywatności</string>
+    <string name="terms_and_conditions_span">Zasady I Warunki</string>
+    <string name="privacy_policy_span">Politykę Prywatności</string>
+
+    <string name="you_are_looking_for">Szukasz…</string>
+    <string name="description">Opis</string>
+    <string name="date_and_location">Data i lokalizacja</string>
+
+    <!--  Notifications screen   -->
+    <string name="notifications_no">Powiadomienia (%s)</string>
+    <string name="no_notifications_info">Przepraszamy! W tej chwili nie mamy dla Ciebie nowych powiadomień.</string>
+
+    <!--  Ad screen  -->
+    <string name="added">Dodano</string>
+    <string name="looking_for_owner">Szukam właściciela!</string>
+    <string name="found_date">Data znalezienia:</string>
+    <string name="lost_date">Data zaginięcia:</string>
+    <string name="categories">Kategorie</string>
+    <string name="found_in">Znaleziono w…</string>
+    <string name="lost_in">Zgubiono w…</string>
+    <string name="address_street">Ul. %s</string>
+    <string name="address_street_with_city">Ul. %s, %s</string>
+    <string name="address_feature_with_city">%s, %s</string>
+    <string name="address_street_with_district_and_city">Ul. %s, %s, %s</string>
+    <string name="address_feature_with_district_and_city">%s, %s, %s</string>
+    <string name="share">Udostępnij</string>
+    <string name="report">Zgłoś</string>
+    <string name="block">Zablokuj użytkownika</string>
+    <string name="edit">Edytuj</string>
+    <string name="mark_as_found">Oznacz jako znaleziony</string>
+    <string name="delete">Usuń</string>
+
+    <string name="edit_ad">Edytuj ogłoszenie</string>
+
+    <string name="permission_request_info">Aby pokazywać Twoje położenie na mapie potrzebujemy uprawnień lokalizacji. Aby je dodać wejdź w ustawienai aplikacji na swoim urządzeniu.</string>
+    <string name="ok">OK</string>
+    <string name="send_a_message">Wyślij wiadomość</string>
+
+    <!--  Content descriptions  -->
+    <string name="cont_desc_app_title">app title</string>
+    <string name="cont_desc_go_back">go back arrow</string>
+    <string name="cont_desc_close">close</string>
+    <string name="cont_desc_filter">filter</string>
+    <string name="cont_desc_post_date_and_time_icon">post date and time icon</string>
+    <string name="cont_desc_female_icon">female icon</string>
+    <string name="cont_desc_male_icon">male icon</string>
+    <string name="cont_desc_unknown_gender_icon">unknown gender icon</string>
+    <string name="cont_desc_hide_expose_filter_item">hide/expose filter item</string>
+    <string name="cont_desc_open">open</string>
+    <string name="cont_desc_more">więcej</string>
+
+    <!-- Profile screen -->
+    <string name="profile_follow_us">Bądź na bieżąco!</string>
+    <string name="profile_check_social_media">Zaobserwuj nas!</string>
+    <string name="profile_your_ads">Twoje ogłoszenia</string>
+    <string name="profile_edit_profile">Edytuj profil</string>
+    <string name="profile_edit_profile_coming_soon">Edycja profilu dostępna wkrótce</string>
+    <string name="profile_privacy_settings">Ustawienia prywatności</string>
+    <string name="profile_more_settings_coming_soon">Więcej opcji ustawień wkrótce</string>
+    <string name="profile_language">Język</string>
+    <string name="profile_report_bug">Zgłoś błąd</string>
+    <string name="profile_contact_us">Skontaktuj się z nami</string>
+    <string name="profile_send_email">Wyślij email…</string>
+    <string name="profile_review_us">Sprawdź nas w Play store</string>
+    <string name="profile_terms_and_conditions">Regulamin</string>
+    <string name="profile_privacy_policy">Polityka prywatności</string>
+    <string name="log_out">Wyloguj</string>
+
+    <!-- MyAdvertisements screen -->
+    <string name="im_looking_for_the_owner">Szukam właściciela</string>
+    <string name="create_a_new_add">Dodaj nowe ogłoszenie</string>
+    <string name="no_adds_aded">Obecnie nie dodano żadnych ogłoszeń.</string>
+
+    <string name="no_pets_matching_your_categories">Brak zwierząt pasujących do Twoich kategorii. Jeśli szukasz właściciela lub zwierzaka, zawsze możesz dodać własne ogłoszenie!</string>
+
+    <string name="app_version">Wersja %1$s -DoNogi</string>
+    <string name="donate">Darowizna</string>
+    <string name="change_language">Zmień język</string>
+    <string name="about">O nas</string>
+    <string name="privacy_settings">Ustawienia prywatności</string>
+    <string name="edit_profile">Edytuj profil</string>
+    <string name="generate">Generuj</string>
+    <string name="current_password">Obecje hasło</string>
+    <string name="new_password">Nowe hasło</string>
+    <string name="change_my_password">Zmień moje hasło</string>
+    <string name="change_email">zmień email</string>
+    <string name="current_email">Twój email</string>
+    <string name="new_email">Nowy email</string>
+    <string name="send_confirmation_email">Wyślij maila potwierdzającego</string>
+    <string name="your_email">Twój email</string>
+    <string name="delete_my_account">Usuń moje konto</string>
+    <string name="keep_my_account">Zachowaj moje konto</string>
+    <string name="password">Hasło</string>
+    <string name="nickname">Przezwisko</string>
+    <string name="donate_amount">Donate amount</string>
+    <string name="support_do_nogi">Wsparcie Do Nogi</string>
+    <string name="minimal_donation">Minimalna darowizna to 5zł 🥺</string>
+    <string name="payment_method">Metoda płatności</string>
+    <string name="ups_error">Ups..!</string>
+    <string name="error_message">Coś poszło nie tak, daj naszemu zespołowi chwilkę i spróbuj ponownie później!</string>
+    <string name="we_are_sorry">Przepraszamy!</string>
+    <string name="not_registered_error_log_in_to_see_this_page">Aby zobaczyć tę stronę, musisz najpierw się zalogować lub utworzyć konto.</string>
+    <string name="not_registered_error_deleted_account">Jeśli chcesz reaktywować usunięte konto, zaloguj się na nie ponownie.</string>
+    <string name="create_account">Stwórz konto</string>
+    <string name="maintenance_info">Obecnie trwają prace serwisowe. Prosimy o cierpliwość, wkrótce wrócimy! 🐾</string>
+    <string name="maintenance_label">Wyczuwamy ulepszenia!</string>
+    <string name="change_nickname">Zmień pseudonim</string>
+    <string name="current_nickname">Obecny pseudonim</string>
+    <string name="new_nickname">Nowy pseudonim</string>
+    <string name="generate_nickname">Generuj pseudonim</string>
+    <string name="go_back">Wróć</string>
+    <string name="chat_message_input_placeholder">Wpisz wiadomość…</string>
+
+    <!-- Update screen -->
+    <string name="new_version_is_avaiable">Nowa wersja dostępna!</string>
+    <string name="please_update_the_app">Proszę zaktualizuj aplikację w celu lepszego doświadczenia.</string>
+    <string name="update_app">Zaktualizuj aplikację</string>
+    <string name="maybe_later">Może później</string>
+
+    <!-- Donate screen -->
+    <string name="donate_header_info_label">If you like idea of Do Nogi app and you want support us, here is a way you can do this!</string>
+    <string name="donation_shelters_info_label">of your donation will be given to shelters</string>
+    <string name="would_you_like_to_support_us_top_label">Czy chciałbyś nas\n</string>
+    <string name="would_you_like_to_support_us_bottom_label">wesprzeć?</string>
+
+</resources>

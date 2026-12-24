@@ -1,0 +1,10 @@
+.dialogContent {
+  & > button {
+    top: 32px !important;
+    right: 32px !important;
+    svg {
+      color: var(--brown-dark);
+      scale: 2;
+    }
+  }
+}

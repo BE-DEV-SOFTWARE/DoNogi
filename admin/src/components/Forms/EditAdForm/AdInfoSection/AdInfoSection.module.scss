@@ -1,0 +1,17 @@
+.radioGradient {
+  div {
+    input:checked + label {
+      background: -webkit-linear-gradient(right, #9d3c27, #e28800);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+  }
+}
+
+.textGradient {
+  background: -webkit-linear-gradient(right, #9d3c27, #e28800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}

@@ -1,0 +1,39 @@
+{
+  "buttons": {
+    "cta": "Pobierz apkę Do Nogi!",
+    "notify_me": "Wyślij!"
+  },
+  "hero_section": {
+    "title": "Z troski o naszych futrzanych przyjaciół!",
+    "description": "Nasza aplikacja ma na celu ułatwienie właścicielom poszukiwań ich futrzanych przyjaciół w Warszawie! Dobrze rozumiemy ból i stres związany ze zgubą zwierzaka, dlatego stworzyliśmy aplikację, dzięki której poszukiwania staną się szybsze, łatwiejsze i przede wszystkim skuteczne!"
+  },
+  "rapid_alert_section": {
+    "title": "System Alertów",
+    "description": "Nasza aplikacja pomaga znaleźć zaginione zwierzaki, wysyłając alerty do wszystkich miłośników zwierząt, zwiększając szanse na szybkie zlokalizowanie zagubionego futrzaka. Właściciele są również powiadamiani o znalezieniu zwierzęcia o pasujących kryteriach wyglądu."
+  },
+  "detailed_pet_section": {
+    "title": "Szczegółowe Profile Zwierząt",
+    "description": "Utwórz profil swojego zwierzaka, zawierający wszystkie istotne szczegóły, aby pomóc innym szybko rozpoznać Twojego przyjaciela."
+  },
+  "localization_section": {
+    "title": "Lokalizacja",
+    "description": "Oznacz pinezką ostatnią znaną lokalizację zwierzaka. Ta funkcja umożliwia użytkownikom śledzenie ruchów zwierzęcia i zawężanie obszarów wyszukiwania."
+  },
+  "search_filter_section": {
+    "title": "Ulepszone Filtry Wyszukiwania",
+    "description": "Dzięki naszym filtrom wyszukiwania możesz szybciej znaleźć swojego zwierzaka na podstawie określonych kryteriów, takich jak rasa, rozmiar, kolor i lokalizacja."
+  },
+  "friendly_interface_section": {
+    "title": "Przyjazny Interfejs",
+    "description": "DoNogi jest intuicyjną i łatwą w użyciu apką, nawet dla tych nieobeznanych z technologią. Nieważne, czy jesteś właścicielem zwierzęcia, czy osobą, która chce pomóc w poszukiwaniach. Gwarantujemy, że nasza aplikacja nie przysporzy Ci problemów w obsłudze."
+  },
+  "download_now_section": {
+    "title": "Pobierz Teraz!",
+    "description": "Dołącz do naszej społeczności miłośników zwierząt w Warszawie i pomóż przynieść ulgę i szczęście ludziom oraz ich najdroższym pupilom!"
+  },
+  "footer_section": {
+    "all_rights_reserved": "Wszelkie prawa zastrzeżone.",
+    "follow_us": "Zaobserwuj nas <br /> na naszych social mediach"
+  },
+  "enter_your_email": "Twój email"
+}

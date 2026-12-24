@@ -1,0 +1,23 @@
+table tr:last-child td:first-child {
+  border: none !important;
+  border-bottom-left-radius: 0.75rem !important;
+}
+
+table {
+  tr:last-child td:last-child {
+    border: none !important;
+    border-bottom-right-radius: 0.75rem !important;
+  }
+}
+thead {
+  border-radius: 0.75rem;
+  th {
+    background-color: var(--main-orange);
+    &:last-child {
+      border-top-right-radius: 0.75rem;
+    }
+    &:first-child {
+      border-top-left-radius: 0.75rem;
+    }
+  }
+}

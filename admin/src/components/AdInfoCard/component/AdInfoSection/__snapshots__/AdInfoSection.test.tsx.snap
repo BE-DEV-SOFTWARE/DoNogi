@@ -1,0 +1,472 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AdInfoSection component > matches snapshot 1`] = `
+{
+  "asFragment": [Function],
+  "baseElement": <body>
+    <div>
+      <span
+        class="grid py-4 gap-4"
+      >
+        <div
+          class="grid grid-cols-[1fr_1fr]"
+        >
+          <div
+            class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+          >
+            Ad id:
+          </div>
+          <div>
+            <p>
+              testid1
+            </p>
+          </div>
+        </div>
+        <div
+          class="shrink-0 bg-border h-[1px] w-full"
+          data-orientation="horizontal"
+          role="none"
+        />
+      </span>
+      <span
+        class="grid py-4 gap-4"
+      >
+        <div
+          class="grid grid-cols-[1fr_1fr]"
+        >
+          <div
+            class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+          >
+            Posted by:
+          </div>
+          <div>
+            <p
+              class="_textGradient_480500"
+            >
+              test@test1.com
+            </p>
+          </div>
+        </div>
+        <div
+          class="shrink-0 bg-border h-[1px] w-full"
+          data-orientation="horizontal"
+          role="none"
+        />
+      </span>
+      <span
+        class="grid py-4 gap-4"
+      >
+        <div
+          class="grid grid-cols-[1fr_1fr]"
+        >
+          <div
+            class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+          >
+            Validated by:
+          </div>
+          <div>
+            <p>
+              testval1
+            </p>
+          </div>
+        </div>
+        <div
+          class="shrink-0 bg-border h-[1px] w-full"
+          data-orientation="horizontal"
+          role="none"
+        />
+      </span>
+      <span
+        class="grid py-4 gap-4"
+      >
+        <div
+          class="grid grid-cols-[1fr_1fr]"
+        >
+          <div
+            class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+          >
+            Looking for:
+          </div>
+          <div>
+            <div
+              class="text-center text-base text-white content-center"
+            >
+              <div
+                class="flex items-center justify-center rounded-full uppercase font-bold border border-solid bg-gradient-to-r from-[#9d3c27] to-[#e28800] border-white w-28 h-11"
+              >
+                <p>
+                  owner
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="shrink-0 bg-border h-[1px] w-full"
+          data-orientation="horizontal"
+          role="none"
+        />
+      </span>
+      <span
+        class="grid py-4 gap-4"
+      >
+        <div
+          class="grid grid-cols-[1fr_1fr]"
+        >
+          <div
+            class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+          >
+            Ad id:
+          </div>
+          <div>
+            <p>
+              testid2
+            </p>
+          </div>
+        </div>
+        <div
+          class="shrink-0 bg-border h-[1px] w-full"
+          data-orientation="horizontal"
+          role="none"
+        />
+      </span>
+      <span
+        class="grid py-4 gap-4"
+      >
+        <div
+          class="grid grid-cols-[1fr_1fr]"
+        >
+          <div
+            class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+          >
+            Posted by:
+          </div>
+          <div>
+            <p
+              class="_textGradient_480500"
+            >
+              test@test2.com
+            </p>
+          </div>
+        </div>
+        <div
+          class="shrink-0 bg-border h-[1px] w-full"
+          data-orientation="horizontal"
+          role="none"
+        />
+      </span>
+      <span
+        class="grid py-4 gap-4"
+      >
+        <div
+          class="grid grid-cols-[1fr_1fr]"
+        >
+          <div
+            class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+          >
+            Validated by:
+          </div>
+          <div>
+            <p>
+              testval2
+            </p>
+          </div>
+        </div>
+        <div
+          class="shrink-0 bg-border h-[1px] w-full"
+          data-orientation="horizontal"
+          role="none"
+        />
+      </span>
+      <span
+        class="grid py-4 gap-4"
+      >
+        <div
+          class="grid grid-cols-[1fr_1fr]"
+        >
+          <div
+            class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+          >
+            Looking for:
+          </div>
+          <div>
+            <div
+              class="text-center text-base text-white content-center"
+            >
+              <div
+                class="flex items-center justify-center rounded-full uppercase font-bold border border-solid bg-gradient-to-r from-[#9d3c27] to-[#e28800] border-white w-28 h-11"
+              >
+                <p>
+                  pet
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="shrink-0 bg-border h-[1px] w-full"
+          data-orientation="horizontal"
+          role="none"
+        />
+      </span>
+    </div>
+  </body>,
+  "container": <div>
+    <span
+      class="grid py-4 gap-4"
+    >
+      <div
+        class="grid grid-cols-[1fr_1fr]"
+      >
+        <div
+          class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+        >
+          Ad id:
+        </div>
+        <div>
+          <p>
+            testid1
+          </p>
+        </div>
+      </div>
+      <div
+        class="shrink-0 bg-border h-[1px] w-full"
+        data-orientation="horizontal"
+        role="none"
+      />
+    </span>
+    <span
+      class="grid py-4 gap-4"
+    >
+      <div
+        class="grid grid-cols-[1fr_1fr]"
+      >
+        <div
+          class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+        >
+          Posted by:
+        </div>
+        <div>
+          <p
+            class="_textGradient_480500"
+          >
+            test@test1.com
+          </p>
+        </div>
+      </div>
+      <div
+        class="shrink-0 bg-border h-[1px] w-full"
+        data-orientation="horizontal"
+        role="none"
+      />
+    </span>
+    <span
+      class="grid py-4 gap-4"
+    >
+      <div
+        class="grid grid-cols-[1fr_1fr]"
+      >
+        <div
+          class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+        >
+          Validated by:
+        </div>
+        <div>
+          <p>
+            testval1
+          </p>
+        </div>
+      </div>
+      <div
+        class="shrink-0 bg-border h-[1px] w-full"
+        data-orientation="horizontal"
+        role="none"
+      />
+    </span>
+    <span
+      class="grid py-4 gap-4"
+    >
+      <div
+        class="grid grid-cols-[1fr_1fr]"
+      >
+        <div
+          class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+        >
+          Looking for:
+        </div>
+        <div>
+          <div
+            class="text-center text-base text-white content-center"
+          >
+            <div
+              class="flex items-center justify-center rounded-full uppercase font-bold border border-solid bg-gradient-to-r from-[#9d3c27] to-[#e28800] border-white w-28 h-11"
+            >
+              <p>
+                owner
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="shrink-0 bg-border h-[1px] w-full"
+        data-orientation="horizontal"
+        role="none"
+      />
+    </span>
+    <span
+      class="grid py-4 gap-4"
+    >
+      <div
+        class="grid grid-cols-[1fr_1fr]"
+      >
+        <div
+          class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+        >
+          Ad id:
+        </div>
+        <div>
+          <p>
+            testid2
+          </p>
+        </div>
+      </div>
+      <div
+        class="shrink-0 bg-border h-[1px] w-full"
+        data-orientation="horizontal"
+        role="none"
+      />
+    </span>
+    <span
+      class="grid py-4 gap-4"
+    >
+      <div
+        class="grid grid-cols-[1fr_1fr]"
+      >
+        <div
+          class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+        >
+          Posted by:
+        </div>
+        <div>
+          <p
+            class="_textGradient_480500"
+          >
+            test@test2.com
+          </p>
+        </div>
+      </div>
+      <div
+        class="shrink-0 bg-border h-[1px] w-full"
+        data-orientation="horizontal"
+        role="none"
+      />
+    </span>
+    <span
+      class="grid py-4 gap-4"
+    >
+      <div
+        class="grid grid-cols-[1fr_1fr]"
+      >
+        <div
+          class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+        >
+          Validated by:
+        </div>
+        <div>
+          <p>
+            testval2
+          </p>
+        </div>
+      </div>
+      <div
+        class="shrink-0 bg-border h-[1px] w-full"
+        data-orientation="horizontal"
+        role="none"
+      />
+    </span>
+    <span
+      class="grid py-4 gap-4"
+    >
+      <div
+        class="grid grid-cols-[1fr_1fr]"
+      >
+        <div
+          class="text-[#9D3C27] uppercase tracking-[0.5rem] "
+        >
+          Looking for:
+        </div>
+        <div>
+          <div
+            class="text-center text-base text-white content-center"
+          >
+            <div
+              class="flex items-center justify-center rounded-full uppercase font-bold border border-solid bg-gradient-to-r from-[#9d3c27] to-[#e28800] border-white w-28 h-11"
+            >
+              <p>
+                pet
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="shrink-0 bg-border h-[1px] w-full"
+        data-orientation="horizontal"
+        role="none"
+      />
+    </span>
+  </div>,
+  "debug": [Function],
+  "findAllByAltText": [Function],
+  "findAllByDisplayValue": [Function],
+  "findAllByLabelText": [Function],
+  "findAllByPlaceholderText": [Function],
+  "findAllByRole": [Function],
+  "findAllByTestId": [Function],
+  "findAllByText": [Function],
+  "findAllByTitle": [Function],
+  "findByAltText": [Function],
+  "findByDisplayValue": [Function],
+  "findByLabelText": [Function],
+  "findByPlaceholderText": [Function],
+  "findByRole": [Function],
+  "findByTestId": [Function],
+  "findByText": [Function],
+  "findByTitle": [Function],
+  "getAllByAltText": [Function],
+  "getAllByDisplayValue": [Function],
+  "getAllByLabelText": [Function],
+  "getAllByPlaceholderText": [Function],
+  "getAllByRole": [Function],
+  "getAllByTestId": [Function],
+  "getAllByText": [Function],
+  "getAllByTitle": [Function],
+  "getByAltText": [Function],
+  "getByDisplayValue": [Function],
+  "getByLabelText": [Function],
+  "getByPlaceholderText": [Function],
+  "getByRole": [Function],
+  "getByTestId": [Function],
+  "getByText": [Function],
+  "getByTitle": [Function],
+  "queryAllByAltText": [Function],
+  "queryAllByDisplayValue": [Function],
+  "queryAllByLabelText": [Function],
+  "queryAllByPlaceholderText": [Function],
+  "queryAllByRole": [Function],
+  "queryAllByTestId": [Function],
+  "queryAllByText": [Function],
+  "queryAllByTitle": [Function],
+  "queryByAltText": [Function],
+  "queryByDisplayValue": [Function],
+  "queryByLabelText": [Function],
+  "queryByPlaceholderText": [Function],
+  "queryByRole": [Function],
+  "queryByTestId": [Function],
+  "queryByText": [Function],
+  "queryByTitle": [Function],
+  "rerender": [Function],
+  "unmount": [Function],
+}
+`;
