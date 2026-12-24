@@ -1,3 +1,4 @@
+import { CopyText } from "@/components/CopyText/CopyText";
 import { useUpdateAd } from "@/api/hooks";
 import { AdDTO } from "@/api/types";
 import { AdInfoRow } from "@/components/AdInfoRow/AdInfoRow";
@@ -63,18 +64,20 @@ export const EditAdForm = (props: EditAdFormProps) => {
   });
 
   return (
-    <Card className="rounded-t-xl border-white border border-solid  shadow-lg">
-      <CardHeader className=" rounded-t-xl bg-cyan-100 mb-6">
-        <CardTitle className="text-2xl text-cyan-800 ">#{id}</CardTitle>
+    <Card className="rounded-t-xl border border-solid border-white bg-white shadow-lg">
+      <CardHeader className="mb-2 rounded-t-xl bg-cyan-100 px-4 py-3 pr-12">
+        <CardTitle className="flex items-center text-xs leading-5 md:text-sm text-cyan-800">
+          #
+          <CopyText text={id} title="Copy id" />
+        </CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-4 pb-4">
         <form
-          className="grid grid-cols-[1fr_1fr] gap-8"
+          className="grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2"
           onSubmit={formik.handleSubmit}
         >
           <div>
             <AdInfoSection
-              adId={id}
               authorEmail={props.author?.email}
               adType={adType}
               errors={formik.errors}
@@ -93,7 +96,7 @@ export const EditAdForm = (props: EditAdFormProps) => {
               externalAdLink={formik.values.externalAdLink}
             />
           </div>
-          <div className="flex flex-col gap-8">
+          <div className="flex min-w-0 flex-col gap-3">
             <PetProfileSection
               values={formik.values}
               setValue={formik.setFieldValue}

@@ -50,7 +50,7 @@ function DownloadNow(props: PageTypes['params']) {
         <div className="block xl:hidden w-full aspect-video" />
 
         <div className="relative sm:max-w-[405px] md:max-w-[505px] mx-auto px-2 sm:px-10 xl:px-0 mt-10 xl:mt-0 xl:translate-x-44 xl:mr-[22rem]">
-          <h1 className="text-gradient font-bold text-4xl sm:text-5xl xl:text-6xl text-center md:text-left whitespace-nowrap">
+          <h1 className="text-gradient font-bold text-3xl min-[360px]:text-4xl sm:text-5xl xl:text-6xl text-center md:text-left sm:whitespace-nowrap">
             {t('download_now_section.title')}
           </h1>
           <p className="text-lg md:text-xl leading-[150%] mt-8 text-secondary">

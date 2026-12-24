@@ -5,6 +5,7 @@ import { UsersTablePage } from "@/pages/UsersTablePage/UsersTablePage";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { ValidationPage } from "./pages/ValidationPage/ValidationPage";
 import { ErrorPage } from "./pages/ErrorPage/ErrorPage";
+import { MorePage } from "./pages/MorePage/MorePage";
 import { HomePage } from "./pages/HomePage/HomePage";
 
 const router = createBrowserRouter([
@@ -23,6 +24,10 @@ const router = createBrowserRouter([
       {
         path: "/ads",
         element: <AdsUserTable />,
+      },
+      {
+        path: "/more",
+        element: <MorePage />,
       },
       {
         path: "/validation",

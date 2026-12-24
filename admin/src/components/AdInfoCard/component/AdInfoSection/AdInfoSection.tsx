@@ -1,10 +1,10 @@
+import { CopyText } from "@/components/CopyText/CopyText";
 import { AdInfoRow } from "@/components/AdInfoRow/AdInfoRow";
 import { Tag } from "@/components/Tag/Tag";
 import { AdType } from "@/helpers/enums";
 import styles from "./AdInfoSection.module.css";
 
 interface AdInfoSectionProps {
-  id: string;
   userPosted?: {
     id: string;
     email: string;
@@ -13,18 +13,19 @@ interface AdInfoSectionProps {
   adType: AdType;
 }
 
-export const AdInfoSection = ({
-  id,
-  userPosted,
-  adType,
-}: AdInfoSectionProps) => {
+export const AdInfoSection = ({ userPosted, adType }: AdInfoSectionProps) => {
   return (
     <>
-      <AdInfoRow label="Ad id:">
-        <p>{id}</p>
-      </AdInfoRow>
       <AdInfoRow label="Posted by:">
-        <p className={styles.textGradient}>{userPosted?.email || "MISSING"}</p>
+        {userPosted?.email ? (
+          <CopyText
+            text={userPosted.email}
+            title="Copy email"
+            textClassName={styles.textGradient}
+          />
+        ) : (
+          <p className={styles.textGradient}>MISSING</p>
+        )}
       </AdInfoRow>
       <AdInfoRow label="Looking for:">
         {adType === AdType.LostMyPet ? <Tag text="pet" /> : null}

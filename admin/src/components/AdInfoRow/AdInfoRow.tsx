@@ -8,14 +8,14 @@ export const AdInfoRow = ({
   label: string;
 }) => {
   return (
-    <span className="grid py-4 gap-4">
-      <div className="grid grid-cols-[1fr_1fr]">
-        <div className="text-[#9D3C27] uppercase tracking-[0.5rem] ">
+    <div className="grid gap-2 pt-2 text-sm">
+      <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-2">
+        <div className="text-xs font-semibold uppercase tracking-wider text-[#9D3C27]">
           {label}
         </div>
-        <div>{children}</div>
+        <div className="min-w-0 break-words">{children}</div>
       </div>
       <Separator />
-    </span>
+    </div>
   );
 };

@@ -5,7 +5,7 @@ import { AdType } from "@/helpers/enums";
 
 describe("AdInfoSection component", () => {
   it("changes which radio button is checked", async () => {
-    render(<AdInfoSection adId="1234" adType={AdType.FoundAPet} />);
+    render(<AdInfoSection adType={AdType.FoundAPet} />);
     const ownerRadioBtn = screen.getByLabelText("Owner");
     const petRadioBtn = screen.getByLabelText("Pet");
 

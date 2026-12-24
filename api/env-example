@@ -1,5 +1,4 @@
 DOMAIN=localhost
-LETSENCRYPT_EMAIL=email@example.com
 STACK_NAME=donogi
 DOCKER_IMAGE_BACKEND=donogi-api
 BACKEND_TIMEOUT=120

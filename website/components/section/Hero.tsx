@@ -51,7 +51,7 @@ function Hero(props: PageTypes['params']) {
           </div>
         </div>
         <div className="w-full aspect-square mt-10 sm:mt-0 overflow-x-hidden">
-          <div className="w-full sm:w-[90%] md:w-[72%] right-[50%] translate-x-[50%] md:translate-x-0 md:-right-[18%] md:-top-[20px] xl:-top-[100px] absolute aspect-square overflow-x-hidden">
+          <div className="w-full sm:w-[90%] md:w-[62%] right-[50%] translate-x-[50%] md:translate-x-0 md:-right-[5%] md:-top-[20px] xl:-top-[100px] absolute aspect-square overflow-x-hidden">
             <Image
               src="/images/desktop/HeroImage.png"
               alt="logo"

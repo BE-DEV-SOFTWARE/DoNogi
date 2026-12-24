@@ -14,7 +14,7 @@ describe("DatePicker component", () => {
   it("displays date when provided", () => {
     render(<DatePicker {...mockData} />);
 
-    expect(screen.getByText(format(mockData.value, "PPP"))).toBeInTheDocument();
+    expect(screen.getByText(format(mockData.value, "PP"))).toBeInTheDocument();
   });
 
   it("invokes onChange when clicked", async () => {

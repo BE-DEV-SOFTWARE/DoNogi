@@ -93,19 +93,19 @@ export const CreateForm = ({
   );
 
   return (
-    <Card className="rounded-t-xl border-white border border-solid  shadow-lg">
-      <CardHeader className=" rounded-t-xl bg-cyan-100 mb-6">
-        <CardTitle className="text-2xl text-cyan-800 ">Create New Ad</CardTitle>
+    <Card className="rounded-t-xl border border-solid border-white bg-white shadow-lg">
+      <CardHeader className="mb-2 rounded-t-xl bg-cyan-100 px-4 py-3">
+        <CardTitle className="text-base text-cyan-800">Create New Ad</CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-4 pb-4">
         <form
-          className="grid grid-cols-[1fr_1fr] gap-8"
+          className="grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2"
           onSubmit={formik.handleSubmit}
         >
           <div>
-            <span className="grid grid-rows-2 gap-4">
-              <div className="grid grid-cols-[1fr_1fr]">
-                <div className="text-[#9D3C27] uppercase tracking-[0.5rem] ">
+            <div className="grid gap-2 pt-2 text-sm">
+              <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-2">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#9D3C27]">
                   Looking for:
                 </div>
                 <div>
@@ -129,7 +129,7 @@ export const CreateForm = ({
                 </div>
               </div>
               <Separator />
-            </span>
+            </div>
             <AdInfoRow label="Photos:">
               <FileInputMulti
                 files={formik.values.file}
@@ -143,7 +143,7 @@ export const CreateForm = ({
               hasError={Boolean(formik.errors.lat || formik.errors.lng)}
             />
           </div>
-          <div className="flex flex-col gap-8">
+          <div className="flex min-w-0 flex-col gap-3">
             <PetProfileSection
               values={formik.values}
               errors={formik.errors}

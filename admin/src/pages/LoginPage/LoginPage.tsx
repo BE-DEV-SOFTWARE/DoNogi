@@ -53,14 +53,14 @@ export const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen min-w-screen flex flex-col justify-center items-center bg-(--main-orange)">
-      <Card className="shadow-xl w-[32.1875rem] rounded-[2.125rem]">
-        <CardContent className="flex flex-col place-items-center p-10">
-          <img src="/Logo.webp" alt="DoNogi" />
+    <div className="min-h-dvh flex flex-col items-center justify-center bg-(--main-orange) p-4">
+      <Card className="w-full max-w-sm rounded-3xl shadow-xl">
+        <CardContent className="flex flex-col place-items-center p-6">
+          <img src="/Logo.webp" alt="DoNogi" className="w-44" />
           <form className="flex flex-col w-full" onSubmit={onSubmit}>
             {isCodeStep ? (
               <>
-                <Label className="mt-8" htmlFor="code">
+                <Label className="mt-6" htmlFor="code">
                   Code sent to {email}
                 </Label>
                 <Input
@@ -76,7 +76,7 @@ export const LoginPage = () => {
                   autoFocus
                   value={code}
                   onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                  className="h-14 mt-3"
+                  className="mt-2"
                 />
                 {isRefused ? (
                   <FieldError error="This account is not a moderator" />
@@ -84,7 +84,7 @@ export const LoginPage = () => {
               </>
             ) : (
               <>
-                <Label className="mt-8" htmlFor="email">
+                <Label className="mt-6" htmlFor="email">
                   Email
                 </Label>
                 <Input
@@ -96,12 +96,12 @@ export const LoginPage = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value.trim())}
-                  className="h-14 mt-3"
+                  className="mt-2"
                 />
               </>
             )}
             <Button
-              className="text-xl font-semibold bg-linear-to-tr mt-8 from-[#9d3c27] from-30% to-[#e28800] to-80% h-14 w-full rounded-full"
+              className="mt-6 h-11 w-full rounded-full bg-linear-to-tr from-[#9d3c27] from-30% to-[#e28800] to-80% font-semibold md:h-10"
               type="submit"
               disabled={isPending}
             >

@@ -59,7 +59,7 @@ export default function Home(props: Omit<PageTypes, 'children'>) {
   }, []);
 
   return (
-    <div className="w-full">
+    <div className="w-full overflow-x-clip">
       <DownloadNowFixed lng={lng} />
       <Navigation />
       <Hero lng={lng} />

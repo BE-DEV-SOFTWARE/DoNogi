@@ -1,3 +1,4 @@
+import { CopyText } from "@/components/CopyText/CopyText";
 import { AdDTO } from "@/api/types";
 import {
   Card,
@@ -31,13 +32,16 @@ export const AdInfoCard = ({
   children,
 }: AdInfoCardProps) => {
   return (
-    <Card className="rounded-t-xl border-white border border-solid shadow-lg max-w-381.5">
-      <CardHeader className=" rounded-t-xl bg-(--main-orange) mb-6">
-        <CardTitle className="text-2xl text-(--brown-dark)">#{id}</CardTitle>
+    <Card className="w-full min-w-0 rounded-t-xl border border-solid border-white bg-white shadow-lg">
+      <CardHeader className="mb-2 rounded-t-xl bg-(--main-orange) px-4 py-3 pr-12">
+        <CardTitle className="flex items-center text-xs leading-5 md:text-sm text-(--brown-dark)">
+          #
+          <CopyText text={id} title="Copy id" />
+        </CardTitle>
       </CardHeader>
-      <CardContent className="grid grid-cols-[1fr_1fr] gap-8">
+      <CardContent className="grid grid-cols-1 gap-x-6 gap-y-2 px-4 pb-4 md:grid-cols-2">
         <div>
-          <AdInfoSection id={id} userPosted={author} adType={adType} />
+          <AdInfoSection userPosted={author} adType={adType} />
           <ImageSection pictures={pictures} />
           <AdminInfoSection externalAdLink={externalAdLink} />
         </div>
@@ -52,7 +56,9 @@ export const AdInfoCard = ({
           address={address}
           date={date}
         />
-        <div className="w-full flex justify-end col-start-2">{children}</div>
+        <div className="mt-2 flex w-full justify-end md:col-span-2">
+          {children}
+        </div>
       </CardContent>
     </Card>
   );

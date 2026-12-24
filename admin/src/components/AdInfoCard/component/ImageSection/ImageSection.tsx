@@ -4,12 +4,12 @@ interface ImageSectionProps {
 
 export const ImageSection = ({ pictures }: ImageSectionProps) => {
   return (
-    <div className="flex flex-wrap gap-4 pb-10">
+    <div className="flex flex-wrap gap-2 py-3">
       {pictures.map((picUrl) => (
         <img
           alt="image of the lost pet"
           src={picUrl}
-          className="w-[5.90625rem] h-31.5 border-black border-solid border rounded-xl"
+          className="size-20 rounded-lg border border-solid border-black/30 object-cover"
           key={picUrl}
         />
       ))}

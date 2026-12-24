@@ -16,7 +16,7 @@ function Footer(props: PageTypes['params']) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative py-10 mt-4 xl:mt-0">
+    <footer className="relative pt-8 md:pt-14 pb-4 md:pb-10 mt-4 xl:mt-0">
       <div className="absolute inset-0 bottom-0">
         <Image
           src="/images/desktop/FooterDeskopShape.svg"
@@ -39,19 +39,19 @@ function Footer(props: PageTypes['params']) {
           className="object-cover"
         />
       </div>
-      <div className="relative lg:container mx-auto md:grid grid-cols-3 gap-12 md:px-16">
-        <div className="hidden w-full md:flex flex-col justify-end lg:justify-center -translate-x-[10rem]">
-          <div className="relative xl:w-[500px] lg:w-[400px] md:w-[300px] h-[347px]">
-            <Image
-              src="/images/mobile/FooterDogQR.png"
-              alt="phone mockup"
-              fill={true}
-              className="absolute object-contain object-center"
-            />
-          </div>
-        </div>
-        <div className="relative xl:w-full xl:-translate-x-[0rem] lg:w-[400px] md:w-[300px] md:-translate-x-[5rem] lg:-translate-x-[5rem] xl:-top-[80px]">
-          <div className="relative w-full md:max-w-none max-w-[274px] mx-auto aspect-video">
+      <div className="hidden md:block absolute left-0 bottom-10 w-[23%] max-w-[360px] h-[180px] lg:h-[220px]">
+        <Image
+          src="/images/mobile/FooterDogQR.png"
+          alt="dog lying on the grass"
+          fill={true}
+          className="object-contain object-left-bottom"
+        />
+      </div>
+      <div className="relative lg:container mx-auto px-4 md:grid grid-cols-[1fr_1.4fr_1fr] items-center gap-6 md:px-8 lg:px-16">
+        {/* Keeps the logo centered: the dog sits at the screen edge */}
+        <div className="hidden md:block" />
+        <div className="relative w-full">
+          <div className="relative w-full max-w-[170px] md:max-w-[220px] mx-auto aspect-video">
             <Image
               src="/images/desktop/DoNogi_Logo_Horizontal.svg"
               alt="logo footer"
@@ -59,10 +59,10 @@ function Footer(props: PageTypes['params']) {
               className="object-contain"
             />
           </div>
-          <div className="w-full flex flex-col-reverse sm:flex-row items-center justify-center md:justify-between gap-4 mt-10">
+          <div className="w-full flex flex-row items-center justify-center gap-3 mt-4">
             <Link
               href={APP_STORE_URL}
-              className="relative w-full max-w-[211px] aspect-[3/1]"
+              className="relative w-full max-w-[150px] lg:max-w-[180px] aspect-[3/1]"
             >
               <Image
                 src="/images/app-store.png"
@@ -73,7 +73,7 @@ function Footer(props: PageTypes['params']) {
             </Link>
             <Link
               href={GOOGLE_PLAY_URL}
-              className="relative w-full max-w-[211px] aspect-[3/1]"
+              className="relative w-full max-w-[150px] lg:max-w-[180px] aspect-[3/1]"
             >
               <Image
                 src="/images/google-play.png"
@@ -83,23 +83,31 @@ function Footer(props: PageTypes['params']) {
               />
             </Link>
           </div>
-          <span className="hidden md:block text-center mt-10 text-brown">
-            © {currentYear} <b>Bereyziat Development</b>,{' '}
-            {t('footer_section.all_rights_reserved')}
+          <span className="hidden md:block text-center mt-4 text-sm text-brown">
+            © {currentYear}{' '}
+            <a
+              href="https://be-dev.pl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold underline"
+            >
+              Be-Dev
+            </a>
+            , {t('footer_section.all_rights_reserved')}
           </span>
         </div>
-        <div className="w-full lg:translate-x-[2rem] md:-translate-y-12 lg:translate-y-8 xl:translate-y-0 flex flex-col justify-end lg:justify-center mt-10 md:mt-0">
-          <h3 className="text-center leading-[200%] mx-auto tracking-[8px] md:translate-x-5 lg:translate-x-0 text-brown md:text-sm lg:text-xl">
+        <div className="w-full flex flex-col justify-center mt-5 md:mt-0">
+          <h3 className="text-center leading-[180%] mx-auto tracking-[3px] xl:tracking-[6px] text-brown text-sm xl:text-base">
             <Translation text="footer_section.follow_us" locales={lng} />
           </h3>
-          <div className="flex flex-row gap-8 md:gap-14 xl:grid items-center xl:grid-cols-3 xl:gap-4 mt-10 max-w-[375px] mx-auto">
+          <div className="flex flex-row justify-center items-start gap-8 lg:gap-10 mt-3 md:mt-5 mx-auto">
             <a
               target="_blank"
               href="https://www.facebook.com/donogiapp"
               rel="noopener noreferrer"
-              className="text-center text-brown flex flex-col items-center gap-4"
+              className="text-center text-brown text-sm flex flex-col items-center gap-2"
             >
-              <div className="max-w-[30px] lg:max-w-[64px] relative w-full aspect-square group">
+              <div className="w-[30px] lg:w-[48px] relative aspect-square group">
                 <Image
                   src="/images/social-media/FacebookActiveFalse.svg"
                   alt="facebook"
@@ -115,21 +123,13 @@ function Footer(props: PageTypes['params']) {
               </div>
               <span className="whitespace-nowrap">Do Nogi</span>
             </a>
-            <div className="hidden xl:block relative w-full aspect-square">
-              <Image
-                src="/images/desktop/FooterWhitePaw.svg"
-                alt="white paw"
-                fill={true}
-                className="object-contain"
-              />
-            </div>
             <a
               target="_blank"
               href="https://www.instagram.com/donogi.app"
               rel="noopener noreferrer"
-              className="text-center text-brown flex flex-col items-center gap-4"
+              className="text-center text-brown text-sm flex flex-col items-center gap-2"
             >
-              <div className="max-w-[30px] lg:max-w-[64px] relative w-full aspect-square group">
+              <div className="w-[30px] lg:w-[48px] relative aspect-square group">
                 <Image
                   src="/images/social-media/InstagramActiveFalse.svg"
                   alt="instagram"
@@ -146,22 +146,25 @@ function Footer(props: PageTypes['params']) {
               <span>@donogi.app</span>
             </a>
           </div>
-          <div className="block md:hidden relative w-full sm:max-w-[197px] aspect-square mt-10 mb-5">
-            {/*<Image*/}
-            {/*  src="/images/qrcode.png"*/}
-            {/*  alt="phone mockup"*/}
-            {/*  fill={true}*/}
-            {/*  className="object-contain hidden sm:block"*/}
-            {/*/>*/}
+          <div className="block md:hidden relative -ml-4 w-[220px] h-[140px] mt-4">
             <Image
-              src="/images/mobile/FooterDog.png"
-              alt="phone mockup"
+              src="/images/mobile/FooterDogQR.png"
+              alt="dog lying on the grass"
               fill={true}
-              className="object-contain block sm:hidden w-full"
+              className="object-contain object-left-bottom"
             />
           </div>
-          <span className="block md:hidden text-center text-brown mb-14">
-            © {currentYear} <b className="underline">Bereyziat Development</b>,
+          <span className="block md:hidden text-center text-sm text-brown mt-3 mb-10">
+            © {currentYear}{' '}
+            <a
+              href="https://be-dev.pl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold underline"
+            >
+              Be-Dev
+            </a>
+            ,
             <br />
             {t('footer_section.all_rights_reserved')}
           </span>

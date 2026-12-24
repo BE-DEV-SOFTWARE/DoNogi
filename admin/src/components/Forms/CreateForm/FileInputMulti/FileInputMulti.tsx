@@ -24,7 +24,7 @@ export const FileInputMulti = ({
     <div>
       {error ? <FieldError error={error} /> : null}
       <input
-        className="pb-3"
+        className="w-full max-w-full pb-2 text-sm"
         type="file"
         aria-label="Photos"
         accept="image/jpeg,image/png,image/webp"
@@ -40,7 +40,7 @@ export const FileInputMulti = ({
             key={url}
             src={url}
             alt=""
-            className="max-h-[6.875rem] border-black border rounded-xl"
+            className="size-20 rounded-lg border border-black/30 object-cover"
           />
         ))}
       </div>

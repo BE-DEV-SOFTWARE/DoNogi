@@ -7,17 +7,14 @@ type EditBtnSetProps = AdDTO;
 
 export const EditBtnSet = (props: EditBtnSetProps) => {
   return (
-    <>
+    <div className="flex w-full justify-end gap-2">
       <DialogClose asChild>
-        <Button
-          variant="secondary"
-          className="mx-2 w-86.25 h-15.5 text-xl text-(--brown-dark) font-medium"
-        >
+        <Button variant="secondary" className="text-(--brown-dark)">
           Close
         </Button>
       </DialogClose>
 
       <EditAdModal {...props} />
-    </>
+    </div>
   );
 };

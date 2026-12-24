@@ -21,10 +21,10 @@ export const DatePicker = ({ onChange, value }: DatePickerProps) => {
       <PopoverTrigger asChild>
         <Button
           variant={"outline"}
-          className={cn("justify-start text-left font-normal h-14 w-full")}
+          className={cn("w-full justify-start px-3 text-left font-normal")}
         >
-          <CalendarIcon className="mr-4 h-4 w-4" />
-          {format(value, "PPP")}
+          <CalendarIcon className="mr-2 h-4 w-4 shrink-0" />
+          {format(value, "PP")}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">

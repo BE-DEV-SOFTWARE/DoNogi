@@ -15,7 +15,7 @@ export const DescriptionSection = ({
 }: DescriptionSectionProps) => {
   return (
     <>
-      <div className="text-[#9D3C27] uppercase tracking-[0.5rem] ">
+      <div className="text-xs font-semibold uppercase tracking-wider text-[#9D3C27]">
         Description:
       </div>
       <div>

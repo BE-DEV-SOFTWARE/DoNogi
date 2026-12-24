@@ -11,8 +11,8 @@ interface AddressSectionProps {
 }
 
 const mapContainerStyle = {
-  width: "25rem",
-  height: "25rem",
+  width: "100%",
+  height: "14rem",
 };
 
 const WARSAW = { lat: 52.2297, lng: 21.0122 };

@@ -1,6 +1,7 @@
 import { AdInfoRow } from "@/components/AdInfoRow/AdInfoRow";
 import { REGEXP_FIND_CAPITALIZED_LETTER } from "@/helpers/consts";
 import { PetColor, PetGender, PetSize, PetType } from "@/helpers/enums";
+import { formatDateTime } from "@/helpers/formatDateTime";
 import { Coordinates } from "@/helpers/types";
 
 interface PetInfoSectionProps {
@@ -53,7 +54,7 @@ export const PetInfoSection = ({
       </AdInfoRow>
 
       <AdInfoRow label="Date found:">
-        <p>{date}</p>
+        <p>{formatDateTime(date)}</p>
       </AdInfoRow>
 
       <AdInfoRow label="Location:">

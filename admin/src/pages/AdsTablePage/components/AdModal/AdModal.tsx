@@ -16,12 +16,12 @@ export const AdModal = (props: AdModalProps) => {
       <DialogTrigger asChild>
         <Button
           variant="ghost"
-          className="bg-slate-100 h-14 w-36 font-thin text-(--brown-dark)"
+          className="bg-slate-100 md:h-8 text-(--brown-dark)"
         >
           See more
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-381.5 bg-transparent p-0">
+      <DialogContent className="max-w-4xl border-0 bg-transparent p-0 shadow-none">
         <AdInfoCard {...props}>
           <EditBtnSet {...props} />
         </AdInfoCard>

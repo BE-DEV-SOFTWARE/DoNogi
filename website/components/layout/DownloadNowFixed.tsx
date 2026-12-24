@@ -47,8 +47,8 @@ function DownloadNowFixed(props: PageTypes['params']) {
         boxShadow: '0px 0px 15px -1px rgba(0,0,0,0.75)',
       }}
     >
-      <div className="relative py-10 px-8 bg-white bg-opacity-60 backdrop-blur">
-        <div className="absolute -top-[70px] left-[50%] -translate-x-[50%] w-[77px] h-[79px]">
+      <div className="relative pt-4 pb-3 px-4 bg-white bg-opacity-60 backdrop-blur">
+        <div className="absolute -top-[48px] left-[50%] -translate-x-[50%] w-[52px] h-[54px]">
           <Image
             src="/images/mobile/DogIconNew.svg"
             alt="dog peek"
@@ -74,13 +74,13 @@ function DownloadNowFixed(props: PageTypes['params']) {
             />
           </svg>
         </button>
-        <h1 className="text-xl text-brown tracking-[8px] text-center">
+        <h1 className="text-base text-brown tracking-[4px] text-center">
           {t('download_now_section.title')}
         </h1>
-        <div className="w-full flex items-center justify-between gap-4 mt-4">
+        <div className="w-full flex items-center justify-center gap-4 mt-2">
           <Link
             href={APP_STORE_URL}
-            className="relative w-full max-w-[211px] aspect-[3/1]"
+            className="relative w-full max-w-[140px] aspect-[3/1]"
           >
             <Image
               src="/images/app-store.png"
@@ -91,7 +91,7 @@ function DownloadNowFixed(props: PageTypes['params']) {
           </Link>
           <Link
             href={GOOGLE_PLAY_URL}
-            className="relative w-full max-w-[211px] aspect-[3/1]"
+            className="relative w-full max-w-[140px] aspect-[3/1]"
           >
             <Image
               src="/images/google-play.png"

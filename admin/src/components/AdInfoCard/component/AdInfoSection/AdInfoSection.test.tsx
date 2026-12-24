@@ -5,12 +5,10 @@ import { AdInfoSection } from "./AdInfoSection";
 
 const mockProps = [
   {
-    id: "testid1",
     userPosted: { id: "1", username: "testuser1", email: "test@test1.com" },
     adType: AdType.FoundAPet,
   },
   {
-    id: "testid2",
     userPosted: { id: "2", username: "testuser2", email: "test@test2.com" },
     adType: AdType.LostMyPet,
   },
@@ -27,7 +25,6 @@ describe("AdInfoSection component", () => {
 
     mockProps.forEach((item) => {
       expect(screen.getByText(item.userPosted.email)).toBeInTheDocument();
-      expect(screen.getByText(item.id)).toBeInTheDocument();
     });
 
     expect(screen.getByText("pet")).toBeInTheDocument();

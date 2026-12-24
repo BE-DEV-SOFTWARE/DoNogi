@@ -1,8 +1,0 @@
-.buttonContainer {
-  button {
-    width: unset;
-    &:last-child {
-      grid-column: 1 / span 2;
-    }
-  }
-}

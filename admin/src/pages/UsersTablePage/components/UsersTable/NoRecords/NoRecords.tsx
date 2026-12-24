@@ -4,8 +4,11 @@ interface NoRecordsProps {
 
 export const NoRecords = ({ isListLoading }: NoRecordsProps) => {
   return !isListLoading ? (
-    <tr>
-      <td colSpan={5} className="p-10 text-xl text-(--brown-dark)">
+    <tr className="block lg:table-row">
+      <td
+        colSpan={5}
+        className="block p-6 text-sm text-(--brown-dark) lg:table-cell"
+      >
         NO RECORDS FOUND
       </td>
     </tr>

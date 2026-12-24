@@ -1,3 +1,4 @@
+import { CopyText } from "@/components/CopyText/CopyText";
 import { AdInfoRow } from "@/components/AdInfoRow/AdInfoRow";
 import { Label } from "@/components/Label/Label";
 import { RadioGroup, RadioGroupItem } from "@/components/RadioGroup/RadioGroup";
@@ -10,7 +11,6 @@ import styles from "./AdInfoSection.module.css";
 import { cn } from "@/utils";
 
 interface AdInfoSectionProps {
-  adId: string;
   authorEmail?: string;
   adType: AdType;
   errors?: FormikErrors<AdFormValues>;
@@ -21,7 +21,6 @@ interface AdInfoSectionProps {
 }
 
 export const AdInfoSection = ({
-  adId,
   authorEmail,
   adType,
   errors,
@@ -29,15 +28,20 @@ export const AdInfoSection = ({
 }: AdInfoSectionProps) => {
   return (
     <>
-      <AdInfoRow label="ad id:">
-        <p>{adId}</p>
-      </AdInfoRow>
       <AdInfoRow label="posted by:">
-        <p className={styles.textGradient}>{authorEmail || "MISSING"}</p>
+        {authorEmail ? (
+          <CopyText
+            text={authorEmail}
+            title="Copy email"
+            textClassName={styles.textGradient}
+          />
+        ) : (
+          <p className={styles.textGradient}>MISSING</p>
+        )}
       </AdInfoRow>
-      <span className="grid grid-rows-2 gap-4">
-        <div className="grid grid-cols-[1fr_1fr]">
-          <div className="text-[#9D3C27] uppercase tracking-[0.5rem] ">
+      <div className="grid gap-2 pt-2 text-sm">
+        <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-2">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#9D3C27]">
             Looking for:
           </div>
           <div>
@@ -59,7 +63,7 @@ export const AdInfoSection = ({
           </div>
         </div>
         <Separator />
-      </span>
+      </div>
     </>
   );
 };

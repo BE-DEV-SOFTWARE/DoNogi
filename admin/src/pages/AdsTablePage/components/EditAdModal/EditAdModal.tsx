@@ -14,13 +14,16 @@ export const EditAdModal = (props: EditAdModalProps) => {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button className="bg-(--pastel-blue) hover:bg-blue-200 text-(--pastel-blue-accent) mx-2 w-86.25 h-15.5 text-xl font-medium col-start-2">
-          <img src="/pen-regular.svg" className="px-2" />
+        <Button className="gap-2 bg-(--pastel-blue) text-(--pastel-blue-accent) hover:bg-blue-200">
+          <img src="/pen-regular.svg" alt="" className="size-4" />
           Edit
         </Button>
       </DialogTrigger>
       <DialogContent
-        className={cn("max-w-381.5 bg-transparent p-0", styles.dialogContent)}
+        className={cn(
+          "max-w-4xl border-0 bg-transparent p-0 shadow-none",
+          styles.dialogContent,
+        )}
       >
         <EditAdForm {...props} setIsOpen={setIsOpen} />
       </DialogContent>

@@ -1,4 +1,5 @@
 import { REGEXP_FIND_CAPITALIZED_LETTER } from "@/helpers/consts";
+import { formatDateTime } from "@/helpers/formatDateTime";
 import { mockAdObject } from "@/test/helpers";
 import { render, screen } from "@/test/utils";
 import { describe, expect, it } from "vitest";
@@ -88,7 +89,7 @@ describe("AdInfoCard component", () => {
         <></>
       </AdInfoCard>,
     );
-    const dateFound = screen.getByText(mockAdObject.date);
+    const dateFound = screen.getByText(formatDateTime(mockAdObject.date));
 
     expect(dateFound).toBeVisible();
   });

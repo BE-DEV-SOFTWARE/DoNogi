@@ -16,7 +16,7 @@ const Users = ({ currentUserId }: { currentUserId: string }) => {
   return (
     <>
       <PageHeader>Users</PageHeader>
-      <Card className="flex flex-col w-full justify-center p-0.5 mt-8 bg-white">
+      <Card className="flex flex-col w-full justify-center mt-4 overflow-hidden bg-white p-0.5">
         <InfiniteScroll
           dataLength={data?.length ?? 0}
           next={fetchNextPage}

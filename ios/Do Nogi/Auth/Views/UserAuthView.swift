@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import AuthNinja
 
 /// Log in or register with a 6 digit code sent by email
 struct UserAuthView: View {

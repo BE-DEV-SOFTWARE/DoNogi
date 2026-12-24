@@ -15,21 +15,25 @@ export const ImageSection = ({ adId, pictures }: ImageSectionProps) => {
   };
 
   return (
-    <div className="flex flex-wrap gap-4">
+    <div className="flex flex-wrap gap-3 pt-3">
       {pictures.map((url) => (
         <div className="relative" key={url}>
           <button
             type="button"
-            className="absolute -top-2.5 left-20"
+            className="absolute -top-3 -right-3 flex size-8 items-center justify-center"
             disabled={deletePicture.isPending}
             onClick={() => handleDelete(url)}
           >
-            <img src="/Photo-x-mark-button.svg" alt="Delete photo" />
+            <img
+              src="/Photo-x-mark-button.svg"
+              alt="Delete photo"
+              className="size-6"
+            />
           </button>
           <img
             src={url}
             alt=""
-            className="w-[5.90625rem] h-[7.875rem] border-black border rounded-xl"
+            className="size-20 rounded-lg border border-black/30 object-cover"
           />
         </div>
       ))}

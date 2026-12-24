@@ -1,8 +1,6 @@
 import { AdDTO } from "@/api/types";
 import { Button } from "@/components/ui/button.tsx";
 import { EditAdModal } from "@/pages/AdsTablePage/components/EditAdModal/EditAdModal";
-import styles from "./ValidationButtonSet.module.css";
-import { cn } from "@/utils";
 
 interface ValidationBtnSetProps {
   onRefuseClick: () => void;
@@ -18,28 +16,23 @@ export const ValidationBtnSet = ({
   adData,
 }: ValidationBtnSetProps) => {
   return (
-    <div
-      className={cn(
-        "grid grid-cols-[21.5625rem_21.5625rem] grid-rows-2 gap-y-4",
-        styles.buttonContainer,
-      )}
-    >
+    <div className="grid w-full grid-cols-3 gap-2 md:flex md:justify-end">
       <Button
         disabled={disabled}
         onClick={onAcceptClick}
         variant="ghost"
-        className="right-0 bg-green-400 text-green-900 mx-2 w-86.25 h-15.5 text-xl font-medium hover:bg-green-300"
+        className="gap-2 bg-green-400 text-green-900 hover:bg-green-300"
       >
-        <img src="/check-regular.svg" className="px-4" />
+        <img src="/check-regular.svg" alt="" className="size-4" />
         Accept
       </Button>
       <Button
         disabled={disabled}
         onClick={onRefuseClick}
         variant="destructive"
-        className=" bg-red-400 text-red-900 mx-2 w-86.25 h-15.5 text-xl font-medium"
+        className="gap-2 bg-red-400 text-red-900"
       >
-        <img src="/xmark-regular.svg" className="px-4" />
+        <img src="/xmark-regular.svg" alt="" className="size-4" />
         Refuse
       </Button>
       <EditAdModal {...adData} />

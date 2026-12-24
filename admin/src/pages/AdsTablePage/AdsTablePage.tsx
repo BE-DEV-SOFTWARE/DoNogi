@@ -11,11 +11,11 @@ export const AdsUserTable = () => {
 
   return (
     <>
-      <div className="self-start flex justify-between items-center w-full">
+      <div className="flex w-full items-center justify-between gap-3">
         <PageHeader>Ads</PageHeader>
         <CreateAdModal />
       </div>
-      <Card className="flex flex-col w-full justify-center p-0.5 mt-8 bg-white">
+      <Card className="flex flex-col w-full justify-center mt-4 overflow-hidden bg-white p-0.5">
         <InfiniteScroll
           dataLength={data?.length ?? 0}
           next={fetchNextPage}

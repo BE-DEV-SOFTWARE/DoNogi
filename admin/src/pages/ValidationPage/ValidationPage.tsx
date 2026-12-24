@@ -12,11 +12,11 @@ export const ValidationPage = () => {
 
   return (
     <>
-      <div className="self-start flex justify-between items-center w-full mb-8">
+      <div className="mb-4 flex w-full items-center justify-between gap-3">
         <PageHeader>Validation</PageHeader>
         <CreateAdModal />
       </div>
-      <div className="p-0 m-0 w-full flex flex-col gap-8">
+      <div className="grid w-full grid-cols-1 items-start gap-4 2xl:grid-cols-2">
         {data?.map((item) => (
           <AdInfoCard key={item.id} {...item}>
             <ValidationBtnSet
@@ -28,7 +28,7 @@ export const ValidationPage = () => {
           </AdInfoCard>
         ))}
         {data?.length === 0 ? (
-          <p className="text-xl text-(--brown-dark)">
+          <p className="text-sm text-(--brown-dark)">
             No ads are waiting for validation.
           </p>
         ) : null}

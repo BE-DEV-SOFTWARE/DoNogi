@@ -7,7 +7,9 @@ export const UsersTableHeader = () => {
         <TableHead>User name</TableHead>
         <TableHead>E-mail</TableHead>
         <TableHead>Role</TableHead>
-        <TableHead>Options</TableHead>
+        <TableHead>
+          <span className="sr-only">Actions</span>
+        </TableHead>
       </TableRow>
     </TableHeader>
   );

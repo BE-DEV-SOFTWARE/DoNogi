@@ -10,11 +10,12 @@ export const Layout = () => {
   }
 
   return (
-    <div className="min-h-screen min-w-screen grid grid-cols-[20.625rem_1fr] grid-rows-[1fr] bg-(--secondary-orange)">
+    <div className="min-h-dvh bg-(--secondary-orange) md:pl-56">
       <Navbar />
-      <div className="p-9 col-start-2 flex flex-col">
+      {/* The bottom padding keeps the content above the phone tab bar */}
+      <main className="flex min-h-dvh min-w-0 flex-col p-3 pb-[calc(5rem+env(safe-area-inset-bottom))] md:p-6">
         <Outlet />
-      </div>
+      </main>
     </div>
   );
 };

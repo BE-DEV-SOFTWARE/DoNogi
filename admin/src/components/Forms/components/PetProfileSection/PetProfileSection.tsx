@@ -25,7 +25,6 @@ import {
 } from "@/helpers/enums";
 import { FormikErrors } from "formik";
 import { useEffect } from "react";
-import "./PetProfileSection.module.css";
 import { FieldError } from "@/components/Forms/components/FieldError/FieldError";
 import { AdFormValues } from "@/components/Forms/types/AdForm.types";
 
@@ -83,18 +82,18 @@ export const PetProfileSection = ({
 
   return (
     <>
-      <div className="text-[#9D3C27] uppercase tracking-[0.5rem] ">
+      <div className="text-xs font-semibold uppercase tracking-wider text-[#9D3C27]">
         Pet profile:
       </div>
 
-      <div className="grid grid-cols-[1fr_1fr] gap-4">
+      <div className="grid grid-cols-2 gap-2 [&>div]:min-w-0">
         <div>
           {errors?.petType ? <FieldError error={errors.petType} /> : null}
           <Select
             value={values?.petType}
             onValueChange={(val) => setValue && setValue("petType", val)}
           >
-            <SelectTrigger className="h-14">
+            <SelectTrigger>
               <SelectValue placeholder="Choose pet's type" />
             </SelectTrigger>
             <SelectContent>
@@ -114,7 +113,7 @@ export const PetProfileSection = ({
             value={values?.gender}
             onValueChange={(val) => setValue && setValue("gender", val)}
           >
-            <SelectTrigger className="h-14">
+            <SelectTrigger>
               <SelectValue placeholder="Choose pet's gender" />
             </SelectTrigger>
             <SelectContent>
@@ -132,12 +131,10 @@ export const PetProfileSection = ({
           {errors?.colors ? <FieldError error={errors.colors} /> : null}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button className="h-14 w-full" variant="outline">
-                {colors.length ? (
-                  colors.join(" ")
-                ) : (
-                  <span>Choose pet’s colors</span>
-                )}
+              <Button className="w-full font-normal" variant="outline">
+                <span className="truncate">
+                  {colors.length ? colors.join(" ") : "Choose pet’s colors"}
+                </span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56">
@@ -160,7 +157,7 @@ export const PetProfileSection = ({
             value={values?.petSize}
             onValueChange={(val) => setValue && setValue("petSize", val)}
           >
-            <SelectTrigger className="h-14">
+            <SelectTrigger>
               <SelectValue placeholder="Choose pet's size" />
             </SelectTrigger>
             <SelectContent>
@@ -184,7 +181,7 @@ export const PetProfileSection = ({
             onValueChange={(val) => setBreedValue(val)}
             value={values?.breed}
           >
-            <SelectTrigger className="h-14">
+            <SelectTrigger>
               <SelectValue placeholder="Choose pet's breed" />
             </SelectTrigger>
             <SelectContent>

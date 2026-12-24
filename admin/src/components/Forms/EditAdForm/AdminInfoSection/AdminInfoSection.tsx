@@ -16,11 +16,10 @@ export const AdminInfoSection = ({
 }: AdminInfoSectionProps) => {
   return (
     <>
-      <div className="text-[#9D3C27] uppercase tracking-[0.5rem] py-5">
+      <div className="py-2 text-xs font-semibold uppercase tracking-wider text-[#9D3C27]">
         External links:
       </div>
       <Input
-        className="h-14"
         placeholder="External link"
         defaultValue={externalAdLink}
         onChange={(val) => {
