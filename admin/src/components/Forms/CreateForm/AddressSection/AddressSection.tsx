@@ -1,21 +1,13 @@
-import { useGeocode } from "@/api/apiHooks/useGeocode";
+import { useCoordinates } from "@/api/hooks";
 import { AdInfoRow } from "@/components/AdInfoRow/AdInfoRow";
 import { Input } from "@/components/Input/Input";
 import { GoogleMap, MarkerF, useJsApiLoader } from "@react-google-maps/api";
-import { FormikErrors } from "formik";
-import debounce from "lodash/debounce";
-import { useEffect } from "react";
-import { AdFormValues } from "../../types/AdForm.types";
+import { useEffect, useState } from "react";
 import { FieldError } from "../../components/FieldError/FieldError";
 
 interface AddressSectionProps {
-  setValue: (
-    field: string,
-    value: string | string[] | number,
-  ) => Promise<void> | Promise<FormikErrors<AdFormValues>>;
-  values?: AdFormValues;
-  errors?: FormikErrors<AdFormValues>;
-  validateField: (name: string) => Promise<string | undefined> | Promise<void>;
+  onChange: (address: string, lat: number, lng: number) => void;
+  hasError: boolean;
 }
 
 const mapContainerStyle = {
@@ -23,60 +15,50 @@ const mapContainerStyle = {
   height: "25rem",
 };
 
-export const AddressSection = ({
-  setValue,
-  values,
-  errors,
-  validateField,
-}: AddressSectionProps) => {
-  const { lat, lng, refetch } = useGeocode(values?.address ?? "");
+const WARSAW = { lat: 52.2297, lng: 21.0122 };
+
+export const AddressSection = ({ onChange, hasError }: AddressSectionProps) => {
+  const [text, setText] = useState("");
+  const [address, setAddress] = useState("");
+  const { data: coordinates } = useCoordinates(address);
 
   const { isLoaded } = useJsApiLoader({
-    googleMapsApiKey: import.meta.env.VITE_GOOGLE_API_KEY,
+    googleMapsApiKey: import.meta.env.VITE_GOOGLE_API_KEY ?? "",
     id: "google-maps-script",
   });
 
+  // Search the address once the user stops typing
   useEffect(() => {
-    values?.address && refetch();
-    lat && setValue("lat", parseFloat(lat));
-    lng && setValue("lng", parseFloat(lng));
-  }, [values?.address, refetch, lat, setValue, lng]);
+    const timeout = setTimeout(() => setAddress(text.trim()), 800);
+    return () => clearTimeout(timeout);
+  }, [text]);
 
-  const handleBlur = (event: React.FocusEvent<HTMLInputElement, Element>) => {
-    debounce(() => {
-      setValue(event.target.name, event.target.value);
-      validateField("lat");
-      validateField("lng");
-    }, 3000)();
-  };
+  const lat = coordinates?.lat ?? 0;
+  const lng = coordinates?.lng ?? 0;
+  useEffect(() => {
+    onChange(address, lat, lng);
+  }, [onChange, address, lat, lng]);
 
-  const center = {
-    lat: lat ? parseFloat(lat) : 52.2297,
-    lng: lng ? parseFloat(lng) : 21.0122,
-  };
+  const center = coordinates ?? WARSAW;
 
   return (
     <AdInfoRow label="Location:">
       <div className="flex flex-col gap-4 ">
         <Input
-          onChange={handleBlur}
           name="address"
-          placeholder="Adress"
-          defaultValue={values?.address}
+          placeholder="Address"
+          value={text}
+          onChange={(event) => setText(event.target.value)}
         />
-        {errors?.lat || errors?.lng ? (
-          <FieldError error="Address not supported" />
-        ) : null}
+        {hasError ? <FieldError error="Address not supported" /> : null}
         {isLoaded ? (
           <GoogleMap
             mapContainerStyle={mapContainerStyle}
             zoom={15}
             center={center}
-            options={{
-              disableDefaultUI: true,
-            }}
+            options={{ disableDefaultUI: true }}
           >
-            <MarkerF position={center} />
+            {coordinates ? <MarkerF position={center} /> : null}
           </GoogleMap>
         ) : null}
       </div>

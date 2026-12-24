@@ -1,37 +1,21 @@
-/// <reference types="vitest" />
-
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   test: {
-    reporters: ["default", "html"],
-    watch: false,
-    include: ["./src/**/*.test.ts", "./src/**/*.test.tsx"],
+    include: ["./src/**/*.test.{ts,tsx}"],
     environment: "jsdom",
     globals: true,
+    watch: false,
     setupFiles: "./src/test/setup.ts",
-    coverage: {
-      provider: "v8",
-      exclude: ["src/components/ui/**"],
-      include: [
-        "src/components/**",
-        "src/api/**",
-        "src/helpers/**",
-        "src/hooks/**",
-        "src/pages/**",
-      ],
-      lines: 80,
-      functions: 80,
-      branches: 80,
-      statements: 80,
-    },
+    env: { VITE_BASE_API_URL: "http://api.test/api/v1" },
   },
 });

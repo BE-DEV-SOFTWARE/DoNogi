@@ -6,7 +6,7 @@ export const AdsTableHeader = () => {
       <TableRow>
         <TableHead>ID:</TableHead>
         <TableHead>Posted by</TableHead>
-        <TableHead>Validated by</TableHead>
+        <TableHead>Status</TableHead>
         <TableHead>Looking for</TableHead>
         <TableHead>Options</TableHead>
       </TableRow>

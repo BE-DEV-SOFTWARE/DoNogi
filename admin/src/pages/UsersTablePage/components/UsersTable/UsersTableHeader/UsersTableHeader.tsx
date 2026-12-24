@@ -6,7 +6,7 @@ export const UsersTableHeader = () => {
       <TableRow>
         <TableHead>User name</TableHead>
         <TableHead>E-mail</TableHead>
-        <TableHead>ID</TableHead>
+        <TableHead>Role</TableHead>
         <TableHead>Options</TableHead>
       </TableRow>
     </TableHeader>

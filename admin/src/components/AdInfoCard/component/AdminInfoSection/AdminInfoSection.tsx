@@ -1,7 +1,7 @@
 import { AdInfoRow } from "@/components/AdInfoRow/AdInfoRow";
 
 interface AdminInfoSectionProps {
-  externalAdLink: string;
+  externalAdLink: string | null;
 }
 
 export const AdminInfoSection = ({ externalAdLink }: AdminInfoSectionProps) => {

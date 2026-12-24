@@ -24,7 +24,7 @@ export const TableRow = ({
   <TableRowBase className={"h-16" + " " + className}>{children}</TableRowBase>
 );
 export const TableHead = ({ children }: { children: ReactNode }) => (
-  <TableHeadBase className="font-bold text-lg text-[--brown-dark]">
+  <TableHeadBase className="font-bold text-lg text-(--brown-dark)">
     {children}
   </TableHeadBase>
 );
@@ -38,7 +38,7 @@ export const TableCell = ({
   children: ReactNode;
   className?: string;
 }) => (
-  <TableCellBase className={"text-[--pale-grey]" + " " + className}>
+  <TableCellBase className={"text-(--pale-grey)" + " " + className}>
     {children}
   </TableCellBase>
 );

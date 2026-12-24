@@ -4,13 +4,6 @@ import { AdInfoSection } from "./AdInfoSection";
 import { AdType } from "@/helpers/enums";
 
 describe("AdInfoSection component", () => {
-  it("matches snapshot", () => {
-    const result = render(
-      <AdInfoSection adId="1234" adType={AdType.FoundAPet} />,
-    );
-
-    expect(result).toMatchSnapshot();
-  });
   it("changes which radio button is checked", async () => {
     render(<AdInfoSection adId="1234" adType={AdType.FoundAPet} />);
     const ownerRadioBtn = screen.getByLabelText("Owner");

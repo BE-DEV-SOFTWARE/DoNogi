@@ -1,39 +1,43 @@
-import { UserData } from "@/api/requests/types/get.types";
+import { UserData, UserUpdate } from "@/api/types";
 import { Table, TableBody } from "@/components/Table/Table";
 import { NoRecords } from "./NoRecords/NoRecords";
 import { UsersTableHeader } from "./UsersTableHeader/UsersTableHeader";
 import { UsersTableRow } from "./UsersTableRow/UsersTableRow";
 
 interface UsersTableProps {
-  onDeleteClick: (adId: string) => Promise<void>;
-  isDeleting: boolean;
-  isUserListLoading: boolean;
-  userData?: UserData[];
+  users?: UserData[];
+  currentUserId: string;
+  isLoading: boolean;
+  isSaving: boolean;
+  onUpdate: (id: string, user: UserUpdate) => void;
+  onDelete: (id: string) => void;
 }
 
 export const UsersTable = ({
-  onDeleteClick,
-  isDeleting,
-  userData,
-  isUserListLoading,
+  users,
+  currentUserId,
+  isLoading,
+  isSaving,
+  onUpdate,
+  onDelete,
 }: UsersTableProps) => {
   return (
     <Table>
       <UsersTableHeader />
       <TableBody>
-        {userData?.length ? (
-          userData.map(({ username, email, id }, idx) => (
+        {users?.length ? (
+          users.map((user) => (
             <UsersTableRow
-              username={username}
-              email={email}
-              id={id}
-              isDeleting={isDeleting}
-              key={id + idx}
-              onDeleteClick={onDeleteClick}
+              key={user.id}
+              user={user}
+              // Administrators cannot lock themselves out
+              disabled={isSaving || user.id === currentUserId}
+              onUpdate={(values) => onUpdate(user.id, values)}
+              onDelete={() => onDelete(user.id)}
             />
           ))
         ) : (
-          <NoRecords isListLoading={isUserListLoading} />
+          <NoRecords isListLoading={isLoading} />
         )}
       </TableBody>
     </Table>

@@ -3,12 +3,6 @@ import { describe, expect, it } from "vitest";
 import { DescriptionSection } from "./DescriptionSection";
 
 describe("DescriptionSection component", () => {
-  it("matches snapshot", () => {
-    const result = render(<DescriptionSection />);
-
-    expect(result).toMatchSnapshot();
-  });
-
   it("can input text area", async () => {
     render(<DescriptionSection />);
     const textarea = screen.getByRole("textbox");

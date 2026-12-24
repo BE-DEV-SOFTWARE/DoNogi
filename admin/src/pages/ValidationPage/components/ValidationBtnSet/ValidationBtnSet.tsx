@@ -1,7 +1,7 @@
-import { AdDTO } from "@/api/requests/types/get.types";
+import { AdDTO } from "@/api/types";
 import { Button } from "@/components/ui/button.tsx";
 import { EditAdModal } from "@/pages/AdsTablePage/components/EditAdModal/EditAdModal";
-import styles from "./ValidationButtonSet.module.scss";
+import styles from "./ValidationButtonSet.module.css";
 import { cn } from "@/utils";
 
 interface ValidationBtnSetProps {
@@ -28,7 +28,7 @@ export const ValidationBtnSet = ({
         disabled={disabled}
         onClick={onAcceptClick}
         variant="ghost"
-        className="right-0 bg-green-400 text-green-900 mx-2 w-[21.5625rem] h-[3.875rem] text-xl font-medium hover:bg-green-300"
+        className="right-0 bg-green-400 text-green-900 mx-2 w-86.25 h-15.5 text-xl font-medium hover:bg-green-300"
       >
         <img src="/check-regular.svg" className="px-4" />
         Accept
@@ -37,7 +37,7 @@ export const ValidationBtnSet = ({
         disabled={disabled}
         onClick={onRefuseClick}
         variant="destructive"
-        className=" bg-red-400 text-red-900 mx-2 w-[21.5625rem] h-[3.875rem]] text-xl font-medium"
+        className=" bg-red-400 text-red-900 mx-2 w-86.25 h-15.5 text-xl font-medium"
       >
         <img src="/xmark-regular.svg" className="px-4" />
         Refuse

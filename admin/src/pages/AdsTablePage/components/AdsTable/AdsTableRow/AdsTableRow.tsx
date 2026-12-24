@@ -1,17 +1,16 @@
-import { AdDTO } from "@/api/requests/types/get.types";
+import { AdDTO } from "@/api/types";
 import { TableCell, TableRow } from "@/components/Table/Table";
 import { AdModal } from "../../AdModal/AdModal";
-import styles from "./AdsTableRow.module.scss";
+import styles from "./AdsTableRow.module.css";
 import { AdType } from "@/helpers/enums";
 import { Tag } from "@/components/Tag/Tag";
 
 type AdsTableRowProps = AdDTO;
 
 export const AdsTableRow = (props: AdsTableRowProps) => {
-  console.log(props);
   return (
     <TableRow className="p-3">
-      <TableCell className="font-bold text-[--brown-dark]">
+      <TableCell className="font-bold text-(--brown-dark)">
         <p>ID: {props.id}</p>
       </TableCell>
       <TableCell>
@@ -20,7 +19,7 @@ export const AdsTableRow = (props: AdsTableRowProps) => {
         </p>
       </TableCell>
       <TableCell>
-        <p>{props.validatedBy || "COMING SOON"}</p>
+        <p>{props.isVerified ? "Published" : "Waiting for validation"}</p>
       </TableCell>
       <TableCell>
         {props.adType === AdType.LostMyPet ? <Tag text="pet" /> : null}

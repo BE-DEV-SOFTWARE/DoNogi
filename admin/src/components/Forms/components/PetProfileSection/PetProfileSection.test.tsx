@@ -3,12 +3,6 @@ import { describe, expect, it } from "vitest";
 import { PetProfileSection } from "./PetProfileSection";
 
 describe("PetProfileSection component", () => {
-  // it("matches snapshot", () => {
-  //   const result = render(<PetProfileSection />);
-
-  //   expect(result).toMatchSnapshot();
-  // });
-
   it("has fields", () => {
     render(<PetProfileSection />);
     const petType = screen.getByText("Choose pet's type");
@@ -23,12 +17,4 @@ describe("PetProfileSection component", () => {
     expect(petSize).toBeInTheDocument();
     expect(petBreed).toBeInTheDocument();
   });
-
-  //   it("has pet type values", () => {
-  //     render(<PetProfileSection />);
-  //     const petType = screen.getByText("Choose pet's type")
-  //     fireEvent.click(petType, {target: {value: "Cat"}})
-  //     const options = screen.getAllByPlaceholderText("Choose pet's type")
-  //     console.log(options)
-  // })
 });

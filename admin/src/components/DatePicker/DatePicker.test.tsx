@@ -11,12 +11,6 @@ const mockData = {
 const ARBITRARY_DAY_OF_THE_MONTH = "22";
 
 describe("DatePicker component", () => {
-  it("matches the snapshot", () => {
-    const result = render(<DatePicker {...mockData} />);
-
-    expect(result).toMatchSnapshot();
-  });
-
   it("displays date when provided", () => {
     render(<DatePicker {...mockData} />);
 

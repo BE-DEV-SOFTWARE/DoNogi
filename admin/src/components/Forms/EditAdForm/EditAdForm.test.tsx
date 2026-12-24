@@ -1,40 +1,45 @@
-// import { render } from "@/test/utils";
-// import { describe, expect, it } from "vitest";
-// import { EditAdForm } from "./EditAdForm";
-// import { AdType, PetType, PetGender, PetSize, PetColor } from "@/helpers/enums";
+import * as requests from "@/api/requests";
+import { Dialog } from "@/components/ui/dialog";
+import { mockAdObject } from "@/test/helpers";
+import { render, screen, userEvent } from "@/test/utils";
+import { beforeEach, expect, it, vi } from "vitest";
+import { EditAdForm } from "./EditAdForm";
 
-// temporary imports until we make tests for this component
-import { screen } from "@/test/utils";
-import { describe, it } from "vitest";
+vi.mock("@/api/requests");
+beforeEach(() => {
+  vi.clearAllMocks();
+  URL.createObjectURL = () => "blob:";
+  URL.revokeObjectURL = () => {};
+});
 
-describe("EditAdForm component", () => {
-  it("matches snapshot", () => {
-    // const mockData = {
-    //   id: "0987654321",
-    //   postedBy: "Tom Riddle",
-    //   adType: AdType.LostMyPet,
-    //   petType: PetType.Dog,
-    //   gender: PetGender.Male,
-    //   petSize: PetSize.Big,
-    //   colors: [PetColor.Red],
-    //   breed: "doggo",
-    //   date: new Date("December 17, 1995 03:24:00").toLocaleString(),
-    //   creationDate: new Date("December 17, 1995 03:24:00").toLocaleString(),
-    //   coordinates: { lng: 1, lat: 1 },
-    //   isVerified: false,
-    //   isResearch: false,
-    //   pictures: [""],
-    //   updatedDate: new Date("December 17, 1995 03:24:00").toLocaleString(),
-    //   address: "",
-    //   externalAdLink: "",
-    //   deletedDate: "",
-    //   description:
-    //     "This defines the ability for a flex item to grow if necessary. It accepts a unitless value that serves as a proportion. It dictates what amount of the available space inside the flex container the item should take up.",
-    // };
+const setup = () => {
+  const setIsOpen = vi.fn();
+  render(
+    <Dialog>
+      <EditAdForm {...mockAdObject} setIsOpen={setIsOpen} />
+    </Dialog>,
+  );
+  return setIsOpen;
+};
 
-    // const result = render(<EditAdForm ad={mockData} />);
+it("saves the ad without sending the existing photos again", async () => {
+  const setIsOpen = setup();
+  await userEvent.click(screen.getByText("Save"));
+  await vi.waitFor(() => expect(setIsOpen).toHaveBeenCalledWith(false));
+  const [id, ad] = vi.mocked(requests.putAd).mock.calls[0];
+  expect(id).toBe(mockAdObject.id);
+  expect(ad.coordinates).toEqual(mockAdObject.coordinates);
+  expect(requests.postAdPictures).not.toHaveBeenCalled();
+});
 
-    // expect(result).toMatchSnapshot();
-    screen.debug();
-  });
+it("sends the new photos", async () => {
+  setup();
+  const file = new File(["a"], "a.jpg", { type: "image/jpeg" });
+  await userEvent.upload(screen.getByLabelText("Photos"), file);
+  await userEvent.click(screen.getByText("Save"));
+  await vi.waitFor(() =>
+    expect(requests.postAdPictures).toHaveBeenCalledWith(mockAdObject.id, [
+      file,
+    ]),
+  );
 });

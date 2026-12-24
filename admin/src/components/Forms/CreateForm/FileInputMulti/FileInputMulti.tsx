@@ -1,53 +1,52 @@
-import { FormikErrors } from "formik";
-import { useState } from "react";
+import { useEffect, useMemo } from "react";
 import { FieldError } from "../../components/FieldError/FieldError";
-import { AdFormValues } from "../../types/AdForm.types";
-
-const guardMaxImgNo = (files: File[]) => {
-  return [...files].slice(0, 4);
-};
 
 interface FileInputMultiProps {
+  files: File[];
+  max: number;
   onFileSelect: (files: File[]) => void;
-  errors?: FormikErrors<AdFormValues>;
+  error?: string;
 }
 
 export const FileInputMulti = ({
+  files,
+  max,
   onFileSelect,
-  errors,
+  error,
 }: FileInputMultiProps) => {
-  const [files, setFiles] = useState<File[]>([]);
-
-  const renderPreview = () => {
-    return (
-      <div className="flex flex-warp shrink gap-3">
-        {[...files].map((f, i) => (
-          <img
-            key={i}
-            src={URL.createObjectURL(f)}
-            className="max-h-[6.875rem]  border-black border-solid border rounded-xl"
-          />
-        ))}
-      </div>
-    );
-  };
+  const previews = useMemo(
+    () => files.map((file) => URL.createObjectURL(file)),
+    [files],
+  );
+  useEffect(() => () => previews.forEach(URL.revokeObjectURL), [previews]);
 
   return (
     <div>
-      {errors?.file ? <FieldError error={errors.file} /> : null}
+      {error ? <FieldError error={error} /> : null}
       <input
         className="pb-3"
         type="file"
-        accept="image/*"
+        aria-label="Photos"
+        accept="image/jpeg,image/png,image/webp"
         multiple
-        onChange={(e) => {
-          onFileSelect(guardMaxImgNo([...(e.target.files || [])]));
-          setFiles(guardMaxImgNo([...(e.target.files || [])]));
-        }}
+        disabled={max <= 0}
+        onChange={(event) =>
+          onFileSelect([...(event.target.files ?? [])].slice(0, max))
+        }
       />
-      {/* {renderFileList()} */}
-      {renderPreview()}
-      <p>Number of files selected: {files.length}</p>
+      <div className="flex flex-wrap shrink gap-3">
+        {previews.map((url) => (
+          <img
+            key={url}
+            src={url}
+            alt=""
+            className="max-h-[6.875rem] border-black border rounded-xl"
+          />
+        ))}
+      </div>
+      <p>
+        {files.length} of {Math.max(max, 0)} new photos selected
+      </p>
     </div>
   );
 };

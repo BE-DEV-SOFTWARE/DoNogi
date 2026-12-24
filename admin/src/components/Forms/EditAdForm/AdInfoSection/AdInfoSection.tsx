@@ -6,11 +6,12 @@ import { AdType } from "@/helpers/enums";
 import { FormikErrors } from "formik";
 import { FieldError } from "@/components/Forms/components/FieldError/FieldError";
 import { AdFormValues } from "@/components/Forms/types/AdForm.types";
-import styles from "./AdInfoSection.module.scss";
+import styles from "./AdInfoSection.module.css";
 import { cn } from "@/utils";
 
 interface AdInfoSectionProps {
   adId: string;
+  authorEmail?: string;
   adType: AdType;
   errors?: FormikErrors<AdFormValues>;
   setValue?: (
@@ -21,6 +22,7 @@ interface AdInfoSectionProps {
 
 export const AdInfoSection = ({
   adId,
+  authorEmail,
   adType,
   errors,
   setValue,
@@ -31,7 +33,7 @@ export const AdInfoSection = ({
         <p>{adId}</p>
       </AdInfoRow>
       <AdInfoRow label="posted by:">
-        <p className={styles.textGradient}>MISSING</p>
+        <p className={styles.textGradient}>{authorEmail || "MISSING"}</p>
       </AdInfoRow>
       <span className="grid grid-rows-2 gap-4">
         <div className="grid grid-cols-[1fr_1fr]">

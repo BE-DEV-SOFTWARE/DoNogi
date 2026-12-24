@@ -20,7 +20,7 @@ export const AdminInfoSection = ({
         External links:
       </div>
       <Input
-        className="h-[3.5rem]"
+        className="h-14"
         placeholder="External link"
         defaultValue={externalAdLink}
         onChange={(val) => {

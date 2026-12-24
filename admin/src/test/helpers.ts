@@ -22,13 +22,12 @@ export const mockAdObject = {
   adType: AdType.LostMyPet,
   status: "lost",
   date: "2023-12-08T10:15:48.866Z",
-  creationDate: "2023-12-08T10:15:48.866Z",
+  createdAt: "2023-12-08T10:15:48.866Z",
   isVerified: true,
-  isResearch: true,
-  updatedDate: "2023-12-08T10:15:48.866Z",
+  updatedAt: "2023-12-08T10:15:48.866Z",
   description:
     "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit... test",
   address: "address",
   externalAdLink: "link",
-  deletedDate: "2023-12-08T10:15:48.866Z",
+  archivedAt: null,
 };
